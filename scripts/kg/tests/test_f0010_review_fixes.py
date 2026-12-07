@@ -8,12 +8,10 @@ import sys
 import pytest
 
 KG = Path(__file__).resolve().parents[1]
-FRAMEWORK = KG.parents[1]
+PRODUCT = KG.parents[1]
 sys.path.insert(0, str(KG))
-sys.path.insert(0, str(FRAMEWORK / "agents/scripts"))
 import extraction_contract as contract
 import kg_common as kg
-import kg_generation_receipts as receipts
 import reconcile
 import routing
 
@@ -97,27 +95,6 @@ def test_planning_recall_scores_existing_modified_files_only():
     assert reconcile.planning_recall(docs, "F0002", records)["planning_recall"] is None
 
 
-def test_generation_fingerprint_tolerates_symlinks(tmp_path):
-    for rel in ["planning-mds/kg-source", "planning-mds/schemas/kg-source", "scripts/kg",
-                "planning-mds/features", "planning-mds/knowledge-graph", "node_modules/.bin"]:
-        (tmp_path / rel).mkdir(parents=True)
-    for name in ["canonical-nodes.yaml", "feature-mappings.yaml", "code-index.yaml", "solution-ontology.yaml"]:
-        (tmp_path / "planning-mds/knowledge-graph" / name).write_text("{}")
-    for name in ["REGISTRY.md", "ROADMAP.md"]:
-        (tmp_path / "planning-mds/features" / name).write_text("")
-    (tmp_path / ".gitattributes").write_text("")
-    (tmp_path / "node_modules/.bin/tool").symlink_to("../x")
-    (tmp_path / "docs-link").symlink_to("planning-mds")
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=F", "-c", "user.email=f@example.invalid",
-                    "commit", "-q", "--allow-empty", "-m", "x"], check=True)
-    first = receipts.compile_fingerprint(tmp_path, ["python3", "scripts/kg/compile.py"])
-    assert first is not None
-    (tmp_path / "docs-link").unlink()
-    (tmp_path / "docs-link").symlink_to("scripts")
-    assert receipts.compile_fingerprint(tmp_path, ["python3", "scripts/kg/compile.py"])[0] != first[0]
-
-
 def _run_lookup(cwd: Path, root: Path):
     env = {**os.environ, "NEBULA_PRODUCT_ROOT": str(root)}
     return subprocess.run([sys.executable, str(KG / "lookup.py"), "--help"], cwd=cwd, env=env,
@@ -127,10 +104,10 @@ def _run_lookup(cwd: Path, root: Path):
 def test_ambient_root_for_another_product_is_refused_inside_own_repo(tmp_path):
     other = tmp_path / "other"
     (other / "planning-mds/knowledge-graph").mkdir(parents=True)
-    refused = _run_lookup(FRAMEWORK, other)
+    refused = _run_lookup(PRODUCT, other)
     assert refused.returncode != 0 and "Refusing to read or write another product" in refused.stderr
     assert _run_lookup(tmp_path, other).returncode == 0       # explicit cross-product use from outside
-    assert _run_lookup(FRAMEWORK, FRAMEWORK).returncode == 0  # matching selection
+    assert _run_lookup(PRODUCT, PRODUCT).returncode == 0  # matching selection
 
 
 def test_directories_matched_by_globstar_are_not_binding_gaps(ranked):
@@ -138,3 +115,21 @@ def test_directories_matched_by_globstar_are_not_binding_gaps(ranked):
     payload = routing.build_routes("F0001", ranked, max_items=None)
     assert payload["binding_gaps"] == 0
     assert {"src/core.py", "src/zeta.py"} <= {r["file"] for r in payload["routes"]}
+
+
+def test_stale_prebuilt_csharp_extractor_is_not_used(tmp_path, monkeypatch):
+    import symbols
+    root = tmp_path / "csharp-symbols"
+    dll = root / "bin/Release/net10.0/CSharpSymbols.dll"
+    dll.parent.mkdir(parents=True)
+    (root / "CSharpSymbols.csproj").write_text("<Project/>")
+    (root / "Program.cs").write_text("")
+    dll.write_text("")
+    monkeypatch.setattr(symbols, "CS_EXTRACTOR_ROOT", root)
+    monkeypatch.setattr(symbols.shutil, "which", lambda _: "/usr/bin/dotnet")
+    os.utime(dll, (1, 1))                                  # built before its sources
+    assert symbols.CsExtractor().command[1] == "run"
+    os.utime(dll, None)
+    os.utime(root / "Program.cs", (1, 1))
+    os.utime(root / "CSharpSymbols.csproj", (1, 1))
+    assert symbols.CsExtractor().command == ["/usr/bin/dotnet", str(dll)]

@@ -611,6 +611,11 @@ class CsExtractor(SubprocessExtractor):
         built = list(
             (CS_EXTRACTOR_ROOT / "bin" / "Release").glob("net*/CSharpSymbols.dll")
         )
+        # An ignored build left over from an older copy of the extractor speaks
+        # the old protocol; only trust a DLL at least as new as its sources.
+        sources = [project, *CS_EXTRACTOR_ROOT.glob("*.cs")]
+        newest_source = max(p.stat().st_mtime for p in sources)
+        built = [p for p in built if p.stat().st_mtime >= newest_source]
         if built:
             self.command = [dotnet, str(built[0])]
         else:

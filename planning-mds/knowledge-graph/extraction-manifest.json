@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "implementation": "eb7eca49ca538b7e5f62423be23f5c7fe052b2036ab9ae2bf5b71d269321250f",
+  "implementation": "b8cc96260ddedaae7cf2a60d82d66acb3fdd854df451d1bc0cb55dee192af50b",
   "inputs": {
     "agents/product-manager/scripts/tests/test_contract_compat.py": "2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac",
     "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": "621147d8f672960c74a1bca45012f21162b3f587c017c89aa964f6d9211dc404",
@@ -14,7 +14,7 @@
     "agents/scripts/tests/test_capture_run_telemetry.py": "27f93ab1d2ac333bdf02b0b48715b2e352163cb9164651bf6ef3f1c9edaccd84",
     "agents/scripts/tests/test_contract_conformance.py": "df212c8964df3aecb781425dcc37cfe5beaee3b637532ca4ce3189fbb74beaa6",
     "agents/scripts/tests/test_init_run.py": "e2f94dffc32fee99eea4ea07d5d80d6a4bde8d958960a1fe1ae92c14d8b80c8f",
-    "agents/scripts/tests/test_kg_generation_receipts.py": "9f5dc1349feaf776026fd61f30d67d6cf8a0479dc65691d7844967d8b57750a3",
+    "agents/scripts/tests/test_kg_generation_receipts.py": "d7b06c644d63b578ad990db5818694d8120296451b7e6a022f775d2435e0e37f",
     "agents/scripts/tests/test_kg_telemetry_attribution.py": "182da790407a4fe41e060d3861f456a19cbf4fbdd9426db6964e88806c62e825",
     "agents/scripts/tests/test_run_gate.py": "3f4b0f7129c8fb658c7dfcebe8b6c434e14a585c49b350ee6a859fa0cb3c284d",
     "agents/scripts/tests/test_validate_action_specs.py": "d57b81eb0567cef03ff37e26ebc4d7126b57fea4f529812ed139b443b0485d92",
@@ -154,7 +154,7 @@
     "scripts/kg/risk.py": "644e6e72c69220b19d1eeb5915e160f2f3b947c94a751cdedca742ef25895329",
     "scripts/kg/routing.py": "ffb417fc81522688a7a3a029760412e4c5111fb49f3c185e69c1d4670457ca15",
     "scripts/kg/shard_validate.py": "32f007fff894e61422b993f807d6882111034bc47b1864bc0e1c8c8fdaa0ce5b",
-    "scripts/kg/symbols.py": "89f3253c22b769e5787c9afe2084499a62ba47e6d212ff05d7606291612d6a45",
+    "scripts/kg/symbols.py": "4fe745776a1ecdf730fa499e2e86cda45ee24d06cbdfa7c9ac73b51df85d0a3f",
     "scripts/kg/telemetry_rotate.py": "116054e6c890edd98724e02a220d6fffe64a8ff24dda71da8fc4dd24ba22b9a3",
     "scripts/kg/tests/conftest.py": "8b4e2e616b5e5b1e89a9ba255382d013c91fdbc6ec6550ae7b8358be376b0a40",
     "scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs": "a5e0e8094c0e8d005bc471a676d1a423d7ba741c8845c429cabf6c39c13c8768",
@@ -171,7 +171,7 @@
     "scripts/kg/tests/test_decompile.py": "74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff",
     "scripts/kg/tests/test_eval_source.py": "697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153",
     "scripts/kg/tests/test_extraction_contract.py": "48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46",
-    "scripts/kg/tests/test_f0010_review_fixes.py": "fa920fce51b2304b1ef5f2f58d587751331eb0006ed48bd3c1b8e161336a624c",
+    "scripts/kg/tests/test_f0010_review_fixes.py": "a75a41728116c2cacb9334c29969d7a5717fbf5a57868b2b9a6c6558f5267ca6",
     "scripts/kg/tests/test_kg_usage.py": "fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5",
     "scripts/kg/tests/test_lookup_tier.py": "74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14",
     "scripts/kg/tests/test_mcp_server.py": "bfa17587a429388e528df3b19cfa1c173abc4240b2a66640a9eb908f3162baf0",
@@ -797,7 +797,7 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "57265881215170bcb215b2f852317723e41f9de7fb1a713d7fff4c463e548cee",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "0e6975b7a2fa5cf090474dff76ba2d0b89eed6f8ffa71da7e6b6b939a654b779",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",

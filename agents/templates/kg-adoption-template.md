@@ -10,7 +10,8 @@ No consumer is upgraded by the framework release. Retain committed symbols and e
    `planning-mds/schemas/kg-routing-v1.schema.json` and the matching source schemas; merge product customization explicitly.
    Upgrade action specs, renderer, validators and published policy together. Keep historical bundles unchanged.
 2. Python-only products need Python 3.12+, PyYAML and jsonschema. TypeScript products additionally install the locked
-   `scripts/kg/ts-symbols/pnpm-lock.yaml` dependencies with Node 22+ and pnpm (`pnpm install --frozen-lockfile`). C# needs .NET SDK 10 and the declared Roslyn package.
+   `scripts/kg/ts-symbols/pnpm-lock.yaml` dependencies with Node 22+ and pnpm (`pnpm install --frozen-lockfile`). C# needs .NET SDK 10 and the declared Roslyn package;
+   `symbols.py` ignores a prebuilt `csharp-symbols/bin/Release` DLL older than its sources and rebuilds it.
    Use the product's own bindings and compilation roots. Missing required tooling blocks generation even with a warm cache.
 3. Run `portable.py --product-root <absolute-root>`, compile authoritative shards, regenerate symbols, then validate
    `--check-symbols`, `--check-reproducible` and `--check-drift`. Verify fresh-process routing for an existing module,
