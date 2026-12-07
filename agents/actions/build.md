@@ -144,3 +144,5 @@ Before running the build action:
 - Critical issues block a feature's own approval inside its feature run; the build-level B4.5 gate is a holistic review of the aggregated per-feature closeouts and does not override any per-feature verdict.
 - On B4.5 refusal, HALT and restart the affected features at B1 — do not proceed to B5.
 - Reset context between features (see the Context Reset Checkpoint) to keep per-turn cost flat across `BUILD_SCOPE`.
+
+Retrieval follows [the shared F0010 contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010): query existing routes, verify raw artifacts, use scoped searches, and repair missing bindings in authored shards. Proposed future paths stay in the assembly plan.

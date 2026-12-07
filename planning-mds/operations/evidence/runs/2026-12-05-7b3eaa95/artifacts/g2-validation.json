@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "validator": "validate-feature-evidence",
+  "stage": "G2",
+  "product_root": "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+  "effective_date": "2026-05-19",
+  "features_validated": 0,
+  "features_skipped_pre_contract_archived": 0,
+  "features_skipped_active_done_pre_contract": 0,
+  "features_skipped_retired_abandoned": 0,
+  "features_skipped_retired_superseded": 0,
+  "errors": [
+    {
+      "rule_id": "manifest_role_results_mismatch_fails",
+      "message": "role_results['Quality Engineer'].required_artifacts must include ['test-plan.md', 'test-execution-report.md', 'coverage-report.md']",
+      "feature": "F0010",
+      "run_id": "2026-12-05-7b3eaa95",
+      "path": "/home/gajap/uSandbox/repos/nebula/nebula-agents/planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95"
+    },
+    {
+      "rule_id": "manifest_role_results_mismatch_fails",
+      "message": "role_results['DevOps'].required_artifacts must include ['deployability-check.md']",
+      "feature": "F0010",
+      "run_id": "2026-12-05-7b3eaa95",
+      "path": "/home/gajap/uSandbox/repos/nebula/nebula-agents/planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95"
+    }
+  ],
+  "warnings": [],
+  "info": []
+}

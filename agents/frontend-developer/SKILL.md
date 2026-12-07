@@ -179,7 +179,7 @@ Your responsibility is to implement the **user-facing layer** ({NEBULA_PRODUCT_R
 - Collect objective evidence (lint/build/test/coverage/visual checks, as applicable) before handoff
 
 ### 12. Knowledge-Graph Closeout
-- Before marking a story done, update `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/code-index.yaml` with bindings for any new source files created during implementation (components, pages, hooks, feature slices, API modules).
+- Before marking a story done, request Architect-owned `planning-mds/kg-source/bindings/**` shard updates and run `compile.py` for bindings for any new source files created during implementation (components, pages, hooks, feature slices, API modules).
 - Each binding maps a file glob or path to the canonical node it implements (e.g., `{NEBULA_PRODUCT_ROOT}/experience/src/features/orders/**` → `capability:order-list`).
 - Run `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py` after adding bindings to confirm no broken references or drift.
 - If new UI concepts were introduced that don't have canonical nodes yet, flag this to the architect for ontology expansion — do not invent canonical nodes without architect approval.
@@ -361,7 +361,7 @@ Also run `lookup.py --symbol <name>` (or `hint.py --symbol <name>`) before editi
 - [ ] `pnpm --dir {NEBULA_PRODUCT_ROOT}/experience test` passes
 - [ ] Coverage artifact path is known when coverage is part of the project validation flow
 - [ ] `pnpm --dir {NEBULA_PRODUCT_ROOT}/experience test:visual:theme` passes when styling/theme behavior changed
-- [ ] Code-index bindings added for new source files (`code-index.yaml`)
+- [ ] Architect-owned binding shards cover new source files; `compile.py` regenerates code-index.yaml
 - [ ] `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py` exits 0
 - [ ] Feature-specific UI/hooks/types/API code is co-located in a feature slice (or a documented shared reuse reason exists)
 - [ ] Environment variables documented
@@ -496,3 +496,5 @@ Solution-specific references:
 ---
 
 **Frontend Developer** builds the user interface layer ({NEBULA_PRODUCT_ROOT}/experience/) that users interact with. You implement screens, not invent features.
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

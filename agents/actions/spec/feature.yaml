@@ -9,7 +9,7 @@ action_doc: agents/actions/feature.md
 contract:
   name: Feature Evidence Contract
   scope: feature-completion
-  version: "2026-07-11"
+  version: "2026-12-05"
 
 run_id:
   scheme: contract
@@ -41,7 +41,7 @@ context_load:
   - "agents/agent-map.yaml"
   - "agents/docs/AGENT-USE.md"
   - "agents/actions/feature.md"
-  - "python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --tier {start_tier} --run-id {RUN_ID}"
+  - "python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --view routing --run-id {RUN_ID}"
   - "{FEATURE_PATH}"
 
 ownership:
@@ -59,6 +59,20 @@ gates:
     artifacts: [g0-assembly-plan-validation.md]
     manifest_status_after: in-progress
     operations:
+      - run:
+          id: kg-routing-receipt
+          argv: [python3, "{NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py", "{FEATURE_ID}", --view, routing,
+                 --run-id, "{RUN_ID}", --output, "{RUN_FOLDER}/artifacts/kg-routing.json"]
+          cwd: product
+          timeout_seconds: 120
+          mutates: [run-folder]
+      - run:
+          id: kg-prebuild-snapshot
+          argv: [python3, "{NEBULA_PRODUCT_ROOT}/scripts/kg/reconcile.py", --capture-prebuild,
+                 "{RUN_FOLDER}/artifacts/pre-build-graph.json"]
+          cwd: product
+          timeout_seconds: 120
+          mutates: [run-folder]
       - run:
           id: validate-g0
           argv: [python3, agents/product-manager/scripts/validate-feature-evidence.py,
@@ -207,7 +221,10 @@ gates:
       MUST switch role (read agents/architect/SKILL.md). Bind the as-built source into the SEMANTIC
       graph via kg-source/bindings/** and kg-source/nodes/** shards, then compile.py regenerates the
       projection trio + tracker regions — never hand-edit knowledge-graph/*.yaml. CODE paths only
-      (stable across the G8 archive move). Manifest stays in-progress; record gate_results.kg_reconciliation.
+      (stable across the G8 archive move). Manifest stays in-progress; record gate_results.kg_reconciliation. Run reconcile.py with explicit
+      --base and --head (WORKTREE for uncommitted delivery), --plan-snapshot pointing to the G0 receipt,
+      and --output {RUN_FOLDER}/artifacts/kg-reconciliation.json. Verify every changed source path
+      against current bindings or approved exemptions; unresolved touched source blocks G7.
 
   - id: G8
     title: PM closeout
@@ -361,3 +378,5 @@ notes:
     not-in-scope follow the manifest scope booleans (AI = slice AI/LLM scope; DevOps = deployment_config_
     changed/runtime_bearing; Security = security_sensitive_scope). At G8 the PM verifies the matrix is
     complete and consistent before finalizing story status.
+
+# F0010: query-first retrieval; raw artifacts decide correctness.

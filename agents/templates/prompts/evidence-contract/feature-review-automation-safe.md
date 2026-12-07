@@ -1,8 +1,8 @@
 <!-- GENERATED from agents/actions/spec/feature-review.yaml + _contract.yaml — do not edit; run: python3 agents/scripts/render-prompts.py --action feature-review -->
-<!-- policy_version: 2026-07-11 | renderer_version: 1 -->
+<!-- policy_version: 2026-12-05 | renderer_version: 1 -->
 
 
-CONTRACT: Feature Evidence Contract | SCOPE: read-only-audit | POLICY: 2026-07-11
+CONTRACT: Feature Evidence Contract | SCOPE: read-only-audit | POLICY: 2026-12-05
 
 NEBULA_PRODUCT_ROOT_BINDING: Before setup, discovery, or resume, bind the product root once. NEBULA_PRODUCT_ROOT is the canonical input in both a pasted prompt and the shell environment. An explicit operator value wins over the environment; stop for clarification if explicit selections disagree. Use only NEBULA_PRODUCT_ROOT for the input and all root placeholders. A value supplied in this prompt is valid even when the shell environment is empty; pass it explicitly to the resolver. Resolve relative paths (including ../) against the session's starting directory, normally nebula-agents, before changing directories: run `python3 agents/scripts/_product_root.py --product-root "<supplied path>"` from that directory, or omit the flag to read the environment. Replace the input value with the returned absolute NEBULA_PRODUCT_ROOT and echo it with its source. Pass that same absolute path as --product-root to every product-aware script, including init-run.py and resume-brief.py, and include it in every agent handoff. Do not rely on an export persisting between shell calls. On resume, reuse the recorded absolute root and reject a conflicting selection. If no value is supplied, ask for the product path; never infer it from a feature ID, scan siblings to choose a product, or default to a particular repository.
 

@@ -1,6 +1,6 @@
 # Nebula Agents Planning Blueprint
 
-**Last Updated:** 2026-08-19
+**Last Updated:** 2026-12-05
 
 ## Purpose
 
@@ -70,6 +70,16 @@ Nebula Agents should become an operator cockpit for high-quality agentic deliver
 
 - [F0008 - Agent Cockpit Landing Shell](features/F0008-agent-cockpit-landing-shell/README.md) - Planned / Later
   - _Stories not yet authored (core scaffold; Phase A PRD only). See [PRD](features/F0008-agent-cockpit-landing-shell/PRD.md) &rarr; Proposed Stories._
+
+- [F0010 - Knowledge Graph Reliability and Efficient Retrieval](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/README.md) - Done / Archived 2026-12-06 (run `2026-12-05-7b3eaa95`)
+  - [F0010-S0001 - Reliable symbol extraction and cache](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md) - Done
+  - [F0010-S0002 - Compact routing and symbol ranges](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md) - Done
+  - [F0010-S0003 - Planning scope and retrieval contract](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md) - Done
+  - [F0010-S0004 - As-built binding reconciliation](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md) - Done
+  - [F0010-S0005 - Attributable usage and cost metrics](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md) - Done
+  - [F0010-S0006 - Snapshot-aware maintenance](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md) - Done
+  - [F0010-S0007 - Accuracy and token economics benchmark](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md) - Done
+  - [F0010-S0008 - Portable contract rollout](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md) - Done
 
 ## Validation Policy
 

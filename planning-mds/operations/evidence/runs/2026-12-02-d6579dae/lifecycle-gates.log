@@ -1,0 +1,128 @@
+
+### G3
+Command: python3 agents/scripts/approve-plan.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0010 --run-id 2026-12-02-d6579dae --stage G3
+Stage: G3
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G4
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/compile.py
+Stage: G4
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G4
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py --check-drift
+Stage: G4
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 agents/product-manager/scripts/validate-stories.py /home/gajap/uSandbox/repos/nebula/nebula-agents/planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 agents/product-manager/scripts/generate-story-index.py /home/gajap/uSandbox/repos/nebula/nebula-agents/planning-mds/features/
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 agents/product-manager/scripts/validate-trackers.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --skip-feature-evidence
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py --write-coverage-report
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py --check-drift
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py --check-reproducible
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 agents/scripts/validate_templates.py
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/compile.py
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py --write-coverage-report
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py --check-reproducible
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/validate.py
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 agents/product-manager/scripts/validate-trackers.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --skip-feature-evidence
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G5
+Command: python3 agents/scripts/approve-plan.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0010 --run-id 2026-12-02-d6579dae --stage G5
+Stage: G5
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -

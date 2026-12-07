@@ -1,0 +1,1 @@
+compile --check: committed projections + tracker regions match compile(source)

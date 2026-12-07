@@ -23,6 +23,9 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from extraction_contract import (CONTRACT_VERSION, ExtractionError, ExtractionResult, cache_identity,
+                                 digest, publication_lock, publish_generation, recover_generation, mark_stale, implementation_identity)
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -219,6 +222,7 @@ class PythonAstExtractor(BaseExtractor):
     ) -> list[SymbolRecord]:
         self.last_sidecar = []
         self.last_sidecar_authoritative = False
+        self.parsed_files = []
         records: list[SymbolRecord] = []
 
         for path in files:
@@ -233,8 +237,9 @@ class PythonAstExtractor(BaseExtractor):
                 print(
                     f"[symbols] python parse failed {rel}: {exc}", file=sys.stderr
                 )
-                continue
+                raise ExtractionError(f"python parse failed: {rel}") from exc
 
+            self.parsed_files.append(rel)
             self._walk(tree, rel, node_id, records)
 
         # Compilation-root walk for the sidecar. Best-effort name-matching
@@ -275,38 +280,57 @@ class PythonAstExtractor(BaseExtractor):
             for py in root_path.rglob("*.py"):
                 if any(part in skip_dirs for part in py.parts):
                     continue
+                require_source_path(py)
                 rel = py.relative_to(REPO_ROOT).as_posix()
                 if rel in bound_rels:
                     continue
                 try:
                     source = py.read_text(encoding="utf-8")
                     tree = ast.parse(source, filename=str(py))
-                except (OSError, SyntaxError):
-                    continue
+                except (OSError, SyntaxError) as exc:
+                    raise ExtractionError(f"python compilation input failed: {rel}") from exc
+                modules = {}
+                for bound in bound_rels:
+                    for module in {Path(bound).stem, bound.removesuffix(".py").replace("/", ".")}:
+                        modules.setdefault(module, set()).add(bound)
+                imported_functions, imported_modules = {}, {}
+                for statement in ast.walk(tree):
+                    if isinstance(statement, ast.ImportFrom):
+                        module = statement.module or ""
+                        if statement.level:
+                            parent = Path(rel).parent
+                            for _ in range(statement.level - 1):
+                                parent = parent.parent
+                            module = ".".join([*parent.parts, module]).rstrip(".")
+                        targets = modules.get(module, set())
+                        if len(targets) == 1:
+                            for alias in statement.names:
+                                imported_functions[alias.asname or alias.name] = (next(iter(targets)), alias.name)
+                    elif isinstance(statement, ast.Import):
+                        for alias in statement.names:
+                            targets = modules.get(alias.name, set())
+                            if len(targets) == 1:
+                                imported_modules[alias.asname or alias.name] = next(iter(targets))
+                shadowed = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+                shadowed.update(n.arg for n in ast.walk(tree) if isinstance(n, ast.arg))
                 for child in ast.walk(tree):
                     if not isinstance(child, ast.Call):
                         continue
-                    func = child.func
-                    name: str | None = None
-                    if isinstance(func, ast.Name):
-                        name = func.id
-                    elif isinstance(func, ast.Attribute):
-                        name = func.attr
-                    if not name or name not in bound_names:
+                    func, resolved = child.func, None
+                    if isinstance(func, ast.Name) and func.id not in shadowed:
+                        resolved = imported_functions.get(func.id)
+                    elif isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id not in shadowed:
+                        target_file = imported_modules.get(func.value.id)
+                        if target_file:
+                            resolved = (target_file, func.attr)
+                    if not resolved or resolved[1] not in bound_names:
                         continue
-                    line = getattr(child, "lineno", 0) or 0
-                    key = (rel, line, name)
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    # container=None since the AST extractor can't resolve
-                    # the declaring type without a type checker. The
-                    # orchestrator's by_name fallback resolves the entry.
-                    self.last_sidecar.append({
-                        "source_file": rel,
-                        "source_line": line,
-                        "target": {"name": name, "container": None},
-                    })
+                    target_file, name = resolved
+                    key = (rel, child.lineno, name)
+                    if key not in seen:
+                        seen.add(key)
+                        self.last_sidecar.append({"source_file": rel, "source_line": child.lineno,
+                            "target": {"name": name, "container": None, "file": target_file}})
 
     def _walk(
         self,
@@ -404,11 +428,15 @@ class SubprocessExtractor(BaseExtractor):
                 f"[symbols] {self.language} extractor not available; skipping {len(files)} files",
                 file=sys.stderr,
             )
-            return []
+            raise ExtractionError(f"{self.language} extractor unavailable; install its declared dependencies")
 
         payload = [p.relative_to(REPO_ROOT).as_posix() for p in files]
 
         cli = list(self.command)
+        receipt_path = CACHE_DIR / f"parse-receipt-{self.language}.json"
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        receipt_path.unlink(missing_ok=True)
+        cli.extend(["--receipt", str(receipt_path)])
         for root in self.compilation_roots:
             cli.extend(["--compilation-root", root])
         sidecar_path: Path | None = None
@@ -432,23 +460,23 @@ class SubprocessExtractor(BaseExtractor):
             print(
                 f"[symbols] {self.language} extractor timed out", file=sys.stderr
             )
-            return []
+            raise ExtractionError(f"{self.language} extractor timed out")
         except FileNotFoundError as exc:
             print(
                 f"[symbols] {self.language} extractor not invokable: {exc}",
                 file=sys.stderr,
             )
-            return []
+            raise ExtractionError(f"{self.language} extractor cannot execute") from exc
 
         if result.stderr:
-            for line in result.stderr.splitlines():
-                print(f"[symbols/{self.language}] {line}", file=sys.stderr)
+            # Tool diagnostics can contain source text; preserve only bounded metadata.
+            print(f"[symbols/{self.language}] diagnostic received ({len(result.stderr.encode())} bytes)", file=sys.stderr)
         if result.returncode != 0:
             print(
                 f"[symbols] {self.language} extractor exited {result.returncode}",
                 file=sys.stderr,
             )
-            return []
+            raise ExtractionError(f"{self.language} extractor failed ({result.returncode})")
 
         try:
             raw_items = json.loads(result.stdout or "[]")
@@ -457,10 +485,29 @@ class SubprocessExtractor(BaseExtractor):
                 f"[symbols] {self.language} extractor produced invalid JSON: {exc}",
                 file=sys.stderr,
             )
-            return []
+            raise ExtractionError(f"{self.language} extractor returned invalid JSON") from exc
+
+        try:
+            receipt = json.loads(receipt_path.read_text())
+            if receipt.get("contract_version") != 1 or not isinstance(receipt.get("parsed_files"), list):
+                raise ValueError("invalid parse receipt version/shape")
+            self.parsed_files = receipt["parsed_files"]
+            ExtractionResult(self.language, "success", tuple(payload), tuple(self.parsed_files), ()).require_complete()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ExtractionError(f"{self.language} missing/invalid parse completeness receipt") from exc
+        finally:
+            receipt_path.unlink(missing_ok=True)
+        if not isinstance(raw_items, list):
+            raise ExtractionError(f"{self.language} extractor records must be a list")
 
         records: list[SymbolRecord] = []
         for item in raw_items:
+            if not isinstance(item, dict) or not isinstance(item.get("file"), str) or not isinstance(item.get("name"), str):
+                raise ExtractionError(f"{self.language} invalid symbol record")
+            for field in ["line", "end_line"]:
+                value = item.get(field, 0)
+                if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                    raise ExtractionError(f"{self.language} invalid symbol range")
             rel_file = item.get("file")
             node_id = file_to_node.get(rel_file)
             if not node_id:
@@ -503,20 +550,19 @@ class SubprocessExtractor(BaseExtractor):
                 raw_type_refs=raw_type_refs,
             ))
 
-        if sidecar_path is not None and sidecar_path.exists():
+        if sidecar_path is not None:
             try:
                 loaded = json.loads(sidecar_path.read_text(encoding="utf-8") or "[]")
-                if isinstance(loaded, list):
-                    self.last_sidecar = loaded
-            except json.JSONDecodeError as exc:
-                print(
-                    f"[symbols] {self.language} sidecar parse failed: {exc}",
-                    file=sys.stderr,
-                )
-            try:
-                sidecar_path.unlink()
-            except OSError:
-                pass
+                if not isinstance(loaded, list) or any(not isinstance(x, dict) or
+                        not isinstance(x.get("source_file"), str) or not isinstance(x.get("target"), dict)
+                        or not isinstance(x["target"].get("name"), str) or not x["target"]["name"]
+                        for x in loaded):
+                    raise ValueError("invalid sidecar shape")
+                self.last_sidecar = loaded
+            except (OSError, ValueError) as exc:
+                raise ExtractionError(f"{self.language} missing/invalid required sidecar") from exc
+            finally:
+                sidecar_path.unlink(missing_ok=True)
         # Subprocess completed (with or without sidecar entries); the current
         # state is authoritative for this language.
         self.last_sidecar_authoritative = self.supports_sidecar
@@ -588,6 +634,7 @@ class FileCacheEntry:
     sha256: str
     mtime: float
     symbols: list[dict[str, Any]]  # each dict is SymbolRecord.to_cache_dict()
+    identity: dict[str, Any] | None = None
 
 
 def load_cache() -> dict[str, FileCacheEntry]:
@@ -604,6 +651,7 @@ def load_cache() -> dict[str, FileCacheEntry]:
                 sha256=value["sha256"],
                 mtime=float(value.get("mtime", 0.0)),
                 symbols=list(value.get("symbols", [])),
+                identity=value.get("identity"),
             )
         except (KeyError, TypeError, ValueError):
             continue
@@ -617,6 +665,7 @@ def save_cache(cache: dict[str, FileCacheEntry]) -> None:
             "sha256": entry.sha256,
             "mtime": entry.mtime,
             "symbols": entry.symbols,
+            "identity": entry.identity,
         }
         for rel, entry in cache.items()
     }
@@ -687,12 +736,19 @@ def resolve_files_for_binding(binding: dict[str, Any]) -> list[tuple[Path, str]]
                 continue
             seen.add(rel)
             abs_path = REPO_ROOT / rel
+            require_source_path(abs_path)
             if not abs_path.is_file():
                 continue
             lang = LANGUAGE_BY_EXT.get(abs_path.suffix.lower())
             if lang:
                 out.append((abs_path, lang))
     return out
+
+
+def require_source_path(path: Path) -> None:
+    if not path.resolve().is_relative_to(REPO_ROOT.resolve()) or any(
+            p.is_symlink() for p in [path, *path.parents] if p != REPO_ROOT):
+        raise ExtractionError("source or compilation input escapes root or traverses a symlink")
 
 
 def collect_test_files(bundle: dict[str, Any]) -> set[str]:
@@ -749,6 +805,8 @@ def run_extractor(
     from cache reconstruct via SymbolRecord(**dict) since the cache stores
     SymbolRecord.to_cache_dict() output (which preserves raw_calls).
     """
+    if files and hasattr(extractor, "is_available") and not extractor.is_available():
+        raise ExtractionError(f"{extractor.language} required extractor unavailable; restore its toolchain")
     records: list[SymbolRecord] = []
     to_parse: list[Path] = []
     parse_file_to_node: dict[str, str] = {}
@@ -758,8 +816,11 @@ def run_extractor(
         stats["files"] += 1
         mtime = path.stat().st_mtime
         sha = hash_file(path)
+        identity = asdict(cache_identity(str(path), (file_to_node[rel],), CONTRACT_VERSION,
+                                        getattr(extractor, "toolchain_identity", "python-" + sys.version),
+                                        getattr(extractor, "compilation_digest", "unknown")))
         cached = None if force else cache.get(rel)
-        if cached and cached.sha256 == sha:
+        if cached and cached.sha256 == sha and cached.identity == identity:
             for sym in cached.symbols:
                 records.append(SymbolRecord(**sym))
             new_cache[rel] = cached
@@ -767,10 +828,12 @@ def run_extractor(
             continue
         to_parse.append(path)
         parse_file_to_node[rel] = file_to_node[rel]
-        new_cache[rel] = FileCacheEntry(sha256=sha, mtime=mtime, symbols=[])
+        new_cache[rel] = FileCacheEntry(sha256=sha, mtime=mtime, symbols=[], identity=identity)
 
     if to_parse:
         new_records = extractor.extract(to_parse, parse_file_to_node)
+        ExtractionResult(extractor.language, "success", tuple(parse_file_to_node),
+                         tuple(getattr(extractor, "parsed_files", ())), ()).require_complete()
         records.extend(new_records)
 
         symbols_by_file: dict[str, list[dict[str, Any]]] = {}
@@ -1283,12 +1346,25 @@ def build_symbol_bundle(
     all_records: list[SymbolRecord] = []
     sidecar_by_language: dict[str, list[dict[str, Any]]] = {}
     sidecar_authoritative: set[str] = set()
+    generation_inputs = {}
+    memberships = {}
+    toolchains = {}
+    for binding in bundle.get("bindings", {}).values():
+        for entry in binding.get("declared_paths", []):
+            pattern = entry["pattern"]
+            if Path(pattern).is_absolute() or ".." in Path(pattern).parts:
+                raise ExtractionError("binding pattern escapes product root")
+            memberships[pattern] = sorted(p.relative_to(REPO_ROOT).as_posix() for p in REPO_ROOT.glob(pattern)
+                if p.is_file() and not any(x in p.parts for x in ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"]))
 
     for lang, extractor in extractors.items():
         file_map = work.get(lang) or {}
         if not file_map:
             continue
         files = list(file_map.keys())
+        executable = shutil.which({"python": "python3", "typescript": "node", "csharp": "dotnet"}[lang])
+        if executable:
+            toolchains[{"python": "python3", "typescript": "node", "csharp": "dotnet"}[lang]] = hash_file(Path(executable))
         file_to_node = {
             path.relative_to(REPO_ROOT).as_posix(): node_id
             for path, node_id in file_map.items()
@@ -1296,9 +1372,43 @@ def build_symbol_bundle(
         stats = parse_stats.setdefault(
             lang, {"files": 0, "parsed": 0, "cached": 0}
         )
-        all_records.extend(
-            run_extractor(extractor, files, file_to_node, cache, new_cache, force, stats)
-        )
+        compilation_inputs = sorted(set(files) | {p for r in getattr(extractor, "compilation_roots", [])
+                                   for p in (REPO_ROOT / r).rglob("*")
+                                   if p.is_file()
+                                   and not any(x in p.parts for x in ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"])})
+        for path in compilation_inputs:
+            require_source_path(path)
+        for root in getattr(extractor, "compilation_roots", []):
+            pattern = root.rstrip("/") + "/**/*"
+            memberships[pattern] = sorted(p.relative_to(REPO_ROOT).as_posix() for p in REPO_ROOT.glob(pattern)
+                if p.is_file() and not any(x in p.parts for x in ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"]))
+        implementation = [Path(__file__), Path(__file__).with_name("extraction_contract.py")]
+        command = getattr(extractor, "command", [])
+        for arg in command:
+            candidate = Path(arg)
+            if candidate.is_file():
+                implementation.append(candidate)
+        extractor_root = {"typescript": TS_EXTRACTOR_ROOT, "csharp": CS_EXTRACTOR_ROOT}.get(lang)
+        if extractor_root:
+            implementation.extend(p for p in extractor_root.iterdir() if p.is_file())
+        for path in [*compilation_inputs, *implementation]:
+            if path.is_relative_to(REPO_ROOT):
+                generation_inputs[path.relative_to(REPO_ROOT).as_posix()] = hash_file(path)
+        extractor.compilation_digest = digest({
+            "files": {str(p.relative_to(REPO_ROOT)): hash_file(p) for p in compilation_inputs},
+            "bindings": bundle.get("code_index", {}),
+            "roots": current_roots_by_language[lang],
+        })
+        extractor.toolchain_identity = digest({"python": sys.version, "command": command,
+                                               "implementation": {str(p): hash_file(p) for p in implementation}})
+        language_records = run_extractor(extractor, files, file_to_node, cache, new_cache, force, stats)
+        if lang == "python" and extractor.compilation_roots:
+            extractor.last_sidecar = []
+            extractor._collect_sidecar({r.file for r in language_records}, {r.name for r in language_records})
+            extractor.last_sidecar_authoritative = True
+        all_records.extend(language_records)
+        if lang != "python" and stats["cached"]:
+            extractor.extract(files, file_to_node)
         if getattr(extractor, "last_sidecar_authoritative", False):
             sidecar_authoritative.add(lang)
             sidecar_by_language[lang] = getattr(extractor, "last_sidecar", [])
@@ -1319,6 +1429,11 @@ def build_symbol_bundle(
         "sidecar_authoritative": sorted(sidecar_authoritative),
         "compilation_roots_by_language": current_roots_by_language,
         "compilation_roots_hash_by_language": current_roots_hashes,
+        "file_hashes": {p.relative_to(REPO_ROOT).as_posix(): hash_file(p)
+                        for files in work.values() for p in files},
+        "generation_inputs": generation_inputs,
+        "memberships": memberships,
+        "toolchains": toolchains,
         "test_symbols": sum(1 for r in all_records if r.is_test),
     }
     return all_records, summary, new_cache, current_roots_hashes, sidecar_by_language
@@ -1383,6 +1498,9 @@ def write_unbound_but_referenced(
     stale findings indefinitely.
     """
     if not authoritative_languages:
+        if not UNBOUND_REFS_PATH.exists():
+            UNBOUND_REFS_PATH.parent.mkdir(parents=True, exist_ok=True)
+            UNBOUND_REFS_PATH.write_text("version: 0\ninvocations: []\n")
         return 0
     by_qualified: dict[tuple[str, str], list[SymbolRecord]] = {}
     by_name: dict[str, list[SymbolRecord]] = {}
@@ -1420,6 +1538,8 @@ def write_unbound_but_referenced(
                 matches = by_qualified.get((container, name), [])
             if not matches:
                 matches = by_name.get(name, [])
+            if target.get("file"):
+                matches = [m for m in matches if m.file == target["file"]]
 
             payload: dict[str, Any] = {
                 "source_file": source_file,
@@ -1440,9 +1560,9 @@ def write_unbound_but_referenced(
             invocations.append(payload)
 
     if not invocations:
-        # Remove a stale file if a prior run wrote one and this run is clean.
-        if UNBOUND_REFS_PATH.exists():
-            UNBOUND_REFS_PATH.unlink()
+        # Valid empty is a committed member of the generation, never absence.
+        UNBOUND_REFS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        UNBOUND_REFS_PATH.write_text("version: 0\ninvocations: []\n")
         return 0
 
     invocations.sort(
@@ -1490,6 +1610,9 @@ def write_symbol_index(records: list[SymbolRecord], summary: dict[str, Any]) -> 
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "summary": {
             "total_symbols": summary["total_symbols"],
+            "extraction_contract_version": 1,
+            "extraction_status": "complete",
+            "file_hashes": summary.get("file_hashes", {}),
             "by_language": summary["by_language"],
             "disambiguated_ids": summary.get("disambiguated_ids", 0),
             "compilation_roots_by_language": summary.get(
@@ -1544,34 +1667,65 @@ def main() -> int:
     parser.add_argument("--telemetry-file", type=Path, default=None)
     args = parser.parse_args()
 
+    try:
+        with publication_lock(CACHE_DIR):
+            recover_generation(KG_DIR / "extraction-manifest.json", REPO_ROOT)
+            return _generate(args)
+    except (ExtractionError, OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"[symbols] extraction/publication failed ({type(exc).__name__}); regenerate after repair", file=sys.stderr)
+        emit_telemetry(args.telemetry_file, args.run_id, "symbols", {
+            "outcome": "failed", "extraction_status": "failed", "diagnostic_code": "publication-or-state-failed"})
+        return 1
+
+
+def _generate(args) -> int:
     bundle = load_bundle()
     node_filter = set(args.node) if args.node else None
     language_filter = set(args.language) if args.language else None
 
-    records, summary, new_cache, roots_hashes, sidecar_by_language = build_symbol_bundle(
-        bundle,
-        node_filter=node_filter,
-        language_filter=language_filter,
-        force=args.force,
-    )
+    try:
+        records, summary, new_cache, roots_hashes, sidecar_by_language = build_symbol_bundle(
+            bundle, node_filter=node_filter, language_filter=language_filter, force=args.force)
+    except (ExtractionError, OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"[symbols] {str(exc)[:1000]}", file=sys.stderr)
+        status = "unavailable" if "unavailable" in str(exc).casefold() else "failed"
+        emit_telemetry(args.telemetry_file, args.run_id, "symbols", {
+            "outcome": status, "extraction_status": status, "diagnostic_code": "required-extraction-failed"})
+        if not args.dry_run:
+            mark_stale(KG_DIR / "extraction-manifest.json", REPO_ROOT)
+        return 1
 
     unbound_count = 0
     if not args.dry_run:
-        write_symbol_index(records, summary)
-        save_cache(new_cache)
-        save_roots_hashes(roots_hashes)
-        if node_filter:
-            print(
-                "  Unbound-but-referenced sidecar unchanged "
-                "(node-scoped run is not a full language snapshot)"
-            )
-        else:
-            unbound_count = write_unbound_but_referenced(
-                sidecar_by_language,
-                records,
-                set(summary.get("sidecar_authoritative", []) or []),
-            )
-
+        manifest = KG_DIR / "extraction-manifest.json"
+        recover_generation(manifest, REPO_ROOT)
+        names = ["SYMBOL_INDEX_PATH", "CACHE_PATH", "COMPILATION_ROOTS_PATH", "UNBOUND_REFS_PATH"]
+        originals = {name: globals()[name] for name in names}
+        with tempfile.TemporaryDirectory(prefix="kg-publish-") as tmp:
+            try:
+                for i, (name, path) in enumerate(originals.items()):
+                    staged = Path(tmp) / str(i)
+                    if path.exists():
+                        staged.write_bytes(path.read_bytes())
+                    globals()[name] = staged
+                write_symbol_index(records, summary)
+                save_cache(new_cache)
+                save_roots_hashes(roots_hashes)
+                unbound_count = write_unbound_but_referenced(sidecar_by_language, records,
+                    set() if node_filter else set(summary.get("sidecar_authoritative", [])))
+                outputs = {path: globals()[name].read_bytes() for name, path in originals.items()
+                           if globals()[name].exists()}
+            finally:
+                globals().update(originals)
+            source_files = {r.file for r in records}
+            inputs = {str(p.relative_to(REPO_ROOT)): hash_file(p) for p in
+                      [*(REPO_ROOT / rel for rel in source_files),
+                       KG_DIR / "code-index.yaml", Path(__file__), Path(__file__).with_name("extraction_contract.py")]
+                      if p.is_file() and p.is_relative_to(REPO_ROOT)}
+            inputs.update(summary["generation_inputs"])
+            publish_generation(outputs, manifest, REPO_ROOT, inputs=inputs,
+                               scope="partial" if node_filter or language_filter else "full",
+                               memberships=summary["memberships"], toolchains=summary["toolchains"], implementation=implementation_identity())
     print(f"Symbol index: {summary['total_symbols']} symbols")
     for lang in ("python", "typescript", "csharp"):
         stats = summary["by_language"].get(lang)
@@ -1598,6 +1752,8 @@ def main() -> int:
         args.run_id,
         "symbols",
         {
+            "outcome": "success-empty" if summary["total_symbols"] == 0 else "success",
+            "extraction_status": "complete" if not node_filter and not language_filter else "partial",
             "total_symbols": summary["total_symbols"],
             "by_language": summary["by_language"],
             "nodes_returned": nodes_with_symbols,

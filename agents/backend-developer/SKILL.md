@@ -143,7 +143,7 @@ Your responsibility is to implement the **service layer** ({NEBULA_PRODUCT_ROOT}
 - Test validation rules
 
 ### 9. Knowledge-Graph Closeout
-- Before marking a story done, update `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/code-index.yaml` with bindings for any new source files created during implementation (entities, services, endpoints, migrations, configurations).
+- Before marking a story done, request Architect-owned `planning-mds/kg-source/bindings/**` shard updates and run `compile.py` for bindings for any new source files created during implementation (entities, services, endpoints, migrations, configurations).
 - Each binding maps a file glob or path to the canonical node it implements (e.g., `{NEBULA_PRODUCT_ROOT}/engine/src/**/Entities/Order.cs` → `entity:order`).
 - Run `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py` after adding bindings to confirm no broken references or drift.
 - If new domain concepts were introduced that don't have canonical nodes yet, flag this to the architect for ontology expansion — do not invent canonical nodes without architect approval.
@@ -328,7 +328,7 @@ with the change.
 - [ ] No hardcoded secrets (use configuration)
 - [ ] Structured logging in place
 - [ ] Code follows SOLUTION-PATTERNS.md
-- [ ] Code-index bindings added for new source files (`code-index.yaml`)
+- [ ] Architect-owned binding shards cover new source files; `compile.py` regenerates code-index.yaml
 - [ ] `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py` exits 0
 - [ ] No compiler warnings
 - [ ] README includes setup and run instructions
@@ -453,3 +453,7 @@ Solution-specific references:
 ---
 
 **Backend Developer** builds the service layer ({NEBULA_PRODUCT_ROOT}/engine/) that powers the application. You implement APIs and business logic, not invent requirements.
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

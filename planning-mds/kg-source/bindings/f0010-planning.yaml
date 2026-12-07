@@ -1,0 +1,25 @@
+node_bindings:
+- id: capability:kg-reliability-and-efficient-retrieval
+  paths:
+    tooling:
+    - agents/scripts/capture-run-telemetry.py
+    - agents/scripts/run-gate.py
+    - agents/scripts/kg_generation_receipts.py
+    - agents/scripts/gate_runtime.py
+    - agents/scripts/render-prompts.py
+    - agents/scripts/audit-contract.py
+    - agents/product-manager/scripts/validate-feature-evidence.py
+    contracts:
+    - agents/actions/spec/plan.yaml
+    - agents/actions/spec/feature.yaml
+    - agents/templates/kg-reconciliation-template.md
+    - planning-mds/schemas/kg-routing-v1.schema.json
+    tests:
+    - agents/scripts/tests/test_capture_run_telemetry.py
+    - agents/scripts/tests/test_run_gate.py
+    - agents/scripts/tests/test_kg*.py
+    - agents/scripts/tests/test_contract_conformance.py
+    - agents/scripts/tests/test_init_run.py
+    - agents/scripts/tests/test_validate_action_specs.py
+    - agents/product-manager/scripts/tests/test_contract_compat.py
+    - agents/product-manager/scripts/tests/test_kg_inventory_gate.py

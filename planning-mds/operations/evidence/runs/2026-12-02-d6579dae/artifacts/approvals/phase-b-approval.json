@@ -1,0 +1,101 @@
+{
+  "phase": "B",
+  "authorization_source": "User message in this conversation on 2026-12-05, responding to the kickoff prompt covering both planning phases",
+  "authorization_text": "ok go ahead and do the approvals",
+  "approved_by": "User",
+  "recorded_by": "Codex acting in Architect role",
+  "recorded_at": "2026-12-05T16:07:22.883831+00:00",
+  "scope": "F0010 architecture, ADR-010 and implementation design; no implementation/closeout approval.",
+  "approved_limits": {
+    "default_output_bytes": 16384,
+    "default_max_items": 100,
+    "supported_byte_budget_minimum": 1024,
+    "supported_byte_budget_maximum": 1048576
+  },
+  "documents": [
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md",
+      "sha256": "5e9286ec024154b28c30d0d14f16cbd0c209504b9c63b1e32ff609230a2eb874"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md",
+      "sha256": "90fd7c9d86247b71a4588a70b8c5263bb494d7da4416f20270d510bef1187050"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md",
+      "sha256": "abb22c25d2a6c72a92894736dd8ed5f0e71daecf4c9151b6aa4a8e58ee02632b"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md",
+      "sha256": "4c8cdcf89fc56c103eb371a1e19b73bbb5dc43542d1a8575fc12898aeb653b41"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md",
+      "sha256": "718209a5d2963de76dbbb522fcdadeb6e274334a95100e1e6ab198e2dfd72da5"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md",
+      "sha256": "7e3f63f524f38631209df7f7a2771178530a84bc1c6ecc071de228b188443eca"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md",
+      "sha256": "774ab820f5f3c2594ef8404b24d2ea9b77644e590dc33b065896e6cb0cb60ac0"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md",
+      "sha256": "6e636cde8954f23b9802cef43be6a7c3cd7d5dc5d5baacb4cd65763a7edce2dc"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/GETTING-STARTED.md",
+      "sha256": "e1e103741b852b17af0e104f514f8b657e8c7c5622dabdbd8faab122d0b90e31"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md",
+      "sha256": "26f44475ad3a498203db6a11ef3aea7b28689e3902d11ddddf9b0fd60f29689d"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/README.md",
+      "sha256": "96d71b02157a40406f731db1436e64f66269a6f950e53b060bfd5299c9d3abd9"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/STATUS.md",
+      "sha256": "d4967c5d27bd4e08651b4b504e5e92242ba7da400bbe7e21dfa49b6bd9649445"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/acceptance-criteria-checklist.md",
+      "sha256": "3af05327e6b53b24193ad149f6389189c3f05f087d9e314b9fe4d87fa3c2b912"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/contracts/routing-examples.json",
+      "sha256": "4008d0128d05f9abf01397621e49434d973411ab7d963da6182a99c322bdf7c0"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/contracts/routing-v1.schema.json",
+      "sha256": "b45d9b06029684a2d2c2f8f73871c13eb8022c87e391cc995dd1de550fee60cb"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md",
+      "sha256": "9f74f7eb9790bd8feefef6d52ae96f694979967924d6c34031d9376fba4ac388"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/planning-run.md",
+      "sha256": "ee2e75ff0256f7d483e9fb68da3a6c4a6dc93d9efbdce4c2d4fd2b197a9d0936"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/research-baseline.md",
+      "sha256": "07d985f303378bf8f1f7d1a8e33485eb18e1d8bd799f8ce362ef58d92e762f6e"
+    },
+    {
+      "path": "planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md",
+      "sha256": "c5bb4318cbdfb498ab2f47b1483913f67588df3f9da050db569d4603b18b484a"
+    },
+    {
+      "path": "planning-mds/kg-source/features/F0010.yaml",
+      "sha256": "736f3b31a2421705311d8d9145def2b507c6122e0efa5c778f312f47371a54b4"
+    },
+    {
+      "path": "planning-mds/kg-source/nodes/adrs/f0010.yaml",
+      "sha256": "08f89eec58c2cbc1d40bf24a1af493f17996ae8c26ec55db954b8fce208a5a41"
+    }
+  ]
+}

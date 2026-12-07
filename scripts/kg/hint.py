@@ -16,6 +16,7 @@ Exit code is always 0 (advisory). Produces no output when no bindings match.
 from __future__ import annotations
 
 import argparse
+import routing
 import json
 import sys
 from pathlib import Path
@@ -231,6 +232,7 @@ def main() -> int:
         default=None,
         help="Append one JSONL telemetry event for this invocation.",
     )
+    routing.add_arguments(parser)
     args = parser.parse_args()
 
     if not args.path and not args.symbol_name:
@@ -241,6 +243,15 @@ def main() -> int:
     try:
         bundle = load_bundle()
     except SystemExit:
+        return 0
+
+    if args.view == "routing" or args.output:
+        if not args.path:
+            parser.error("routing/export requires a file or directory path")
+        try:
+            routing.emit_cli(routing.build_routes(args.path, bundle, max_items=None if args.output else args.max_items), args, tool="hint")
+        except ValueError as exc:
+            parser.error(str(exc))
         return 0
 
     if args.symbol_name:

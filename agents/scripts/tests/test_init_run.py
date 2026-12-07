@@ -46,8 +46,8 @@ def test_happy_path_creates_stamped_skeleton(tmp_path):
     run_folder = Path(report["run_folder"])
     assert run_folder.is_dir()
     manifest = json.loads((run_folder / "evidence-manifest.json").read_text())
-    assert manifest["contract_version"] == "2026-07-11"
-    assert manifest["contract_effective_date"] == "2026-07-11"
+    assert manifest["contract_version"] == "2026-12-05"
+    assert manifest["contract_effective_date"] == "2026-12-05"
     assert manifest["status"] == "draft"
     for base in ("README.md", "action-context.md", "commands.log", "lifecycle-gates.log"):
         assert (run_folder / base).exists()

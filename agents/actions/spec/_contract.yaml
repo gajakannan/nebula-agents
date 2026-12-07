@@ -6,7 +6,7 @@
 # and bump active_version to match (validate_action_specs.py enforces this).
 #
 # Structural contract: schema/contract.schema.json
-active_version: 2026-07-11
+active_version: 2026-12-05
 history_dir: history
 description: >-
   Spec-driven orchestration policy. Shared constants consumed by prompt
@@ -14,7 +14,7 @@ description: >-
   validators. Fixed procedure lives here as data, not paraphrased prose.
 
 shared:
-  contract_effective_date: 2026-07-11
+  contract_effective_date: 2026-12-05
   run_id_format: "YYYY-MM-DD-[a-z0-9]{8}"
   run_id_suffix:
     argv: [python3, -c, "import secrets; print(secrets.token_hex(4))"]
@@ -53,3 +53,4 @@ shared:
     kg_reconciliation_required: true
     kg_generated_regen_required: true
     compile_projection_contract: true
+    kg_reliability_contract: true

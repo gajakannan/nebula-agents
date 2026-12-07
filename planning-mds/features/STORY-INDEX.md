@@ -2,7 +2,7 @@
 
 Auto-generated index of all user stories across feature folders.
 
-**Total Stories:** 46
+**Total Stories:** 54
 
 ---
 
@@ -101,6 +101,21 @@ Auto-generated index of all user stories across feature folders.
 
 ---
 
+## F0010 — Knowledge Graph Reliability and Efficient Retrieval
+
+| Story ID | Title | Priority | Phase | Persona |
+|----------|-------|----------|-------|---------|
+| [F0010-S0001](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md) | Reliable symbol extraction and cache | Critical | MVP | framework maintainer |
+| [F0010-S0002](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md) | Compact routing and symbol ranges | High | MVP | implementation agent |
+| [F0010-S0003](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md) | Planning scope and retrieval contract | High | MVP | planning architect |
+| [F0010-S0004](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md) | As-built binding reconciliation | High | MVP | reviewing architect |
+| [F0010-S0005](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md) | Attributable usage and cost metrics | High | MVP | framework operator |
+| [F0010-S0006](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md) | Snapshot-aware maintenance | Medium | MVP | framework maintainer |
+| [F0010-S0007](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md) | Accuracy and token economics benchmark | High | MVP | product owner |
+| [F0010-S0008](./archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md) | Portable contract rollout | High | MVP | consumer repository maintainer |
+
+---
+
 ## Summary by Phase
 
 | Phase | Count |
@@ -108,7 +123,7 @@ Auto-generated index of all user stories across feature folders.
 | Context Engineering | 6 |
 | Framework Hardening | 9 |
 | Future | 5 |
-| MVP | 6 |
+| MVP | 14 |
 | Platform Hardening | 11 |
 | Platform Hardening (Feature Phase A) | 3 |
 | Platform Hardening (Feature Phase B) | 6 |
@@ -119,9 +134,9 @@ Auto-generated index of all user stories across feature folders.
 
 | Priority | Count |
 |----------|-------|
-| Critical | 20 |
-| High | 23 |
-| Medium | 3 |
+| Critical | 21 |
+| High | 29 |
+| Medium | 4 |
 
 ---
 

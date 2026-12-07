@@ -1,0 +1,32 @@
+[
+  {
+    "check": "final-compile",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/final-compile.txt"
+  },
+  {
+    "check": "final-story-index",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/final-story-index.txt"
+  },
+  {
+    "check": "final-reproducibility",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/final-reproducibility.txt"
+  },
+  {
+    "check": "final-trackers",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/final-trackers.txt"
+  },
+  {
+    "check": "final-coverage",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/final-coverage.txt"
+  },
+  {
+    "check": "final-integrity",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/final-integrity.txt"
+  }
+]

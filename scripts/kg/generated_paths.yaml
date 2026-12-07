@@ -23,6 +23,9 @@ generated_paths:
   - path: planning-mds/knowledge-graph/solution-ontology.yaml
     granularity: whole-file
     by: compile.py
+  - path: planning-mds/knowledge-graph/extraction-manifest.json
+    granularity: whole-file
+    by: symbols.py
   - path: planning-mds/knowledge-graph/symbol-index.yaml
     granularity: whole-file
     by: symbols.py

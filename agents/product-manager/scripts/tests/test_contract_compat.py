@@ -27,7 +27,7 @@ REAL_SPEC_DIR = REPO_ROOT / "agents" / "actions" / "spec"
 def test_matrix_reports_zero_disagreement():
     report = cc.dual_read_matrix()
     assert report["ok"], report
-    assert len(report["rows"]) == 10  # 5 cutovers x {explicit, legacy-date}
+    assert len(report["rows"]) == 12  # 6 cutovers x {explicit, legacy-date}
     assert all(not r["disagreements"] for r in report["rows"])
 
 

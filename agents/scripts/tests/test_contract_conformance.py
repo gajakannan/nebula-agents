@@ -55,7 +55,7 @@ def test_real_policy_conformant():
     result, report = cc.run_conformance(REAL_SPEC, REAL_BASELINE)
     assert result.ok, [f.as_dict() for f in result.sorted_findings()]
     assert all(r["verdict"] == "pass" for r in report["baseline_matrix"])
-    assert len(report["baseline_matrix"]) == 5
+    assert len(report["baseline_matrix"]) == 6
 
 
 def test_removing_g7_artifact_fails_independently(tmp_path):

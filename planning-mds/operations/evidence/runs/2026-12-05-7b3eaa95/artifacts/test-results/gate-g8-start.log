@@ -1,0 +1,13 @@
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)
+{
+  "log_refs": [],
+  "message": "MANUAL: VERIFY (do not re-author) the G7 graph, update trackers (STATUS/REGISTRY/ROADMAP/BLUEPRINT + kg-source feature shard), and move the feature folder to its archived path when Done/Completed. \u2014 attest with --attest-checkpoint archive-move",
+  "pending_checkpoint": "archive-move",
+  "requires": [
+    "pm-closeout.md",
+    "signoff-ledger.md",
+    "kg-reconciliation.md"
+  ],
+  "stage": "G8",
+  "status": "paused"
+}

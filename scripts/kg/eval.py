@@ -256,9 +256,13 @@ def telemetry_metrics(events: list[dict[str, Any]], feature_ids: set[str]) -> di
         mode = run_lookup_events[0].get("mode")
         no_escalation = not any(event.get("tool") == "workstate-escalate" for event in run_events)
         bucket_totals[(mode, start_tier)].append(no_escalation)
-        token_costs.append(
-            sum(event.get("payload", {}).get("tokens_estimated", 0) for event in run_events)
-        )
+        # An absence of escalation is descriptive, never evidence of task success.
+        # Retrieval telemetry contains no verified terminal-gate authority.
+        # Until a terminal evidence join is supported, this metric is unknown.
+        completed = False
+        estimates = [event.get("payload", {}).get("tokens_estimated") for event in run_events]
+        if completed and estimates and all(isinstance(v, (int, float)) and v >= 0 for v in estimates):
+            token_costs.append(sum(estimates))
 
     tier_vs_outcome = [
         {

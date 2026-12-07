@@ -101,6 +101,17 @@ features:
     path: planning-mds/features/archive/F0006-compiled-kg-projection-and-integration
     affects:
       - capability:compiled-kg-projection
+  - status: archived-done
+    id: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    depends_on:
+      - feature:F0006
+      - feature:F0007
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
 rules:
   - Mappings must reference canonical IDs declared in canonical-nodes.yaml.
   - Product Manager owns feature and story mapping freshness.
@@ -285,3 +296,67 @@ stories:
     path: planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/F0006-S0009-framework-contract-reconciliation.md
     affects:
       - capability:compiled-kg-projection
+  - id: story:F0010-S0001
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0002
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0003
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0004
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0005
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0006
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0007
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+  - id: story:F0010-S0008
+    feature: feature:F0010
+    path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval

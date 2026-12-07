@@ -527,6 +527,10 @@ def validate_symbol_index(
         return summary
 
     symbols_doc = yaml.safe_load(SYMBOL_INDEX_PATH.read_text(encoding="utf-8")) or {}
+    if required:
+        from extraction_contract import verify_generation
+        for error in verify_generation(KG_DIR / "extraction-manifest.json", REPO_ROOT):
+            report.error(error)
     symbols = symbols_doc.get("symbols", []) or []
     summary["exists"] = True
     summary["symbol_count"] = len(symbols)

@@ -1,0 +1,86 @@
+id: feature:F0010
+name: Knowledge Graph Reliability and Efficient Retrieval
+path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval
+status: archived-done
+registry_section: Archived
+phase: Framework Hardening
+roadmap_section: Completed
+roadmap_order: 10
+rationale: Delivered required extraction reliability, bounded query-first planning/code
+  retrieval, actual binding reconciliation, attributable usage and conservative process-local
+  generation receipts. Consumer adoption and total-economic validation remain explicit
+  separate work.
+validation_gate: independent accuracy fixtures, bounded CLI/MCP parity, extraction/cache
+  recovery, fresh lifecycle checks and an attributable measured or explicitly inconclusive
+  economics report.
+affects:
+- capability:compiled-kg-projection
+- capability:kg-reliability-and-efficient-retrieval
+depends_on:
+- feature:F0006
+- feature:F0007
+governed_by:
+- adr:010-kg-reliability-and-bounded-retrieval
+story_mappings:
+- id: story:F0010-S0001
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0002
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0003
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0004
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0005
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0006
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0007
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+- id: story:F0010-S0008
+  path: planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md
+  affects:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+archived_date: '2026-12-06'
+evidence_reentry_date: '2026-12-06'
+completed_date: '2026-12-06'
+completion_state: All 8 stories Done; user approved G4; independent code/security
+  reviews passed; 796 tests passed with 2 justified skips; 80.74% changed-code coverage.
+  Net token economics inconclusive.

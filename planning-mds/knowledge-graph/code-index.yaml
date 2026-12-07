@@ -22,7 +22,9 @@ node_bindings:
         source:
           - planning-mds/kg-source/**
         tests:
+          - scripts/kg/tests/**/*.cs
           - scripts/kg/tests/**/*.py
+          - scripts/kg/tests/**/*.ts
   - id: capability:deterministic-evidence-summaries
     paths:
       runtime:
@@ -59,6 +61,30 @@ node_bindings:
           - engine/tests/integration/test_artifact_index.py
           - engine/tests/security/test_f0003_boundaries.py
           - engine/tests/unit/test_artifact_identity.py
+  - id: capability:kg-reliability-and-efficient-retrieval
+    paths:
+      contracts:
+        - agents/actions/spec/feature.yaml
+        - agents/actions/spec/plan.yaml
+        - agents/templates/kg-reconciliation-template.md
+        - planning-mds/schemas/kg-routing-v1.schema.json
+      tests:
+        - agents/product-manager/scripts/tests/test_contract_compat.py
+        - agents/product-manager/scripts/tests/test_kg_inventory_gate.py
+        - agents/scripts/tests/test_capture_run_telemetry.py
+        - agents/scripts/tests/test_contract_conformance.py
+        - agents/scripts/tests/test_init_run.py
+        - agents/scripts/tests/test_kg*.py
+        - agents/scripts/tests/test_run_gate.py
+        - agents/scripts/tests/test_validate_action_specs.py
+      tooling:
+        - agents/product-manager/scripts/validate-feature-evidence.py
+        - agents/scripts/audit-contract.py
+        - agents/scripts/capture-run-telemetry.py
+        - agents/scripts/gate_runtime.py
+        - agents/scripts/kg_generation_receipts.py
+        - agents/scripts/render-prompts.py
+        - agents/scripts/run-gate.py
   - id: capability:local-run-registry
     paths:
       runtime:

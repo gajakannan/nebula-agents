@@ -196,3 +196,7 @@ Step N (QE):          {description}
 ## Casbin Policy Sync
 
 {Remind to copy updated policy.csv to the embedded resource location if Casbin policies were changed during architecture.}
+
+## Retrieval receipt
+
+Record existing node IDs, routing fingerprint, returned raw paths, completeness/gaps and any scoped discovery exception. Keep proposed implementation paths separate until they exist. Capture the pre-build graph before implementation; do not reconstruct it from a later squash parent.

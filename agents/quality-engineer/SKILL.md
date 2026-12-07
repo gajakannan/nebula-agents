@@ -475,3 +475,7 @@ When waived, add a Waiver Block (owner/date/scope/reason/follow-up) to `coverage
 waiver flow and the `- [severity] text — owner: X; follow-up: Y` recommendation bullet (severity
 `low`/`medium`/`high`/`critical`; `high`/`critical` need PM mitigation) live in `CONSUMER-CONTRACT.md`
 §10/§15/§18.
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

@@ -1,0 +1,14 @@
+id: capability:kg-reliability-and-efficient-retrieval
+label: Knowledge Graph Reliability and Efficient Retrieval
+notes: >-
+  F0010 implemented and independently reviewed; user approved implementation at G4
+  on 2026-12-06. Required extraction, bounded CLI/MCP routing, anchored reconciliation,
+  attributable usage and conservative process-local generation reuse are backed by
+  run 2026-12-05-7b3eaa95. Net token economics remain inconclusive; no consumer
+  adoption or separate-CLI reuse savings is inferred.
+source_docs:
+- F0010/PRD.md
+- F0010/feature-assembly-plan.md
+related_nodes:
+- capability:compiled-kg-projection
+- adr:010-kg-reliability-and-bounded-retrieval

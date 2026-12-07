@@ -1,0 +1,30 @@
+[validate] regenerating symbol-index via /workspace/scripts/kg/symbols.py
+[symbols/typescript] diagnostic received (84 bytes)
+Symbol index: 2477 symbols
+  python        160 files (160 parsed, 0 cached)
+  typescript      1 files (1 parsed, 0 cached)
+  csharp          2 files (2 parsed, 0 cached)
+  Disambiguated ids: 7
+  Test symbols: 1121
+[validate] regenerating decisions-index via /workspace/scripts/kg/decisions.py
+Decision markers: 0
+  decision       0
+  supersedes     0
+  tradeoff       0
+  why            0
+  resolved nodes       0
+  resolved symbols     0
+Knowledge graph validation
+------------------------------------------------------------
+Features mapped:   4
+Stories mapped:    30
+Feature coverage:  4 mapped, 6 excluded, 0 uncovered
+Code bindings:     14
+Symbol index:      2477 symbols, 2477 on bound nodes (csharp: 28, python: 2448, typescript: 1)
+Decision markers: 0 markers, 0 WHY
+
+Warnings:
+- Declared edge type is unused: validated_by
+- Declared edge type is unused: supersedes
+
+[PASS] knowledge-graph integrity checks passed.

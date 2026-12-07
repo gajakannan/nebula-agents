@@ -1,0 +1,62 @@
+{
+  "reviewed_at_utc": "2026-12-06T20:43:29.436044+00:00",
+  "run_id": "2026-12-05-7b3eaa95",
+  "reviewer": "independent Code Reviewer",
+  "implementation_modified_by_reviewer": false,
+  "source_sha256": {
+    "scripts/kg/extraction_contract.py": "07e73759160f5cb8acf2f7582cfed047ab8501524c4756e9f18080ab4ef9ed90",
+    "scripts/kg/symbols.py": "66ddd5c5f74057c49231059a904c00957478df36174589e177d1d6012ad8c67b",
+    "scripts/kg/routing.py": "3a9fa64826f9b97a6503c6c6ea52885e9091fdc6a8c2d8b6a30faa5c4020f0bf",
+    "scripts/kg/reconcile.py": "edd9d419aca6927436c08f95c5cad74d7bf655d26fc4f92110693dd3c1318634",
+    "scripts/kg/benchmark.py": "5cc4717f99e8314a88edf56ac411a9f10bc648cbb2c7d4af267f3f33fc92f45a",
+    "scripts/kg/portable.py": "da44986b12515fd2f0f59498ce14ea4cc32dfeca081455cbdcb76c1b0bcb8aa0",
+    "scripts/kg/kg_common.py": "e68b6d780011d6fa452599fa011c9472fdce2d693c2be1c6e3177df5299be775",
+    "agents/scripts/kg_generation_receipts.py": "3795e52ec4a04ff5d2c0b1c3bdc41034a9cf85b006ea82a9a51d25fdd36ed1d0",
+    "agents/scripts/gate_runtime.py": "4a152f44b60e7ffe679bc102a6e577fdfe3e800b3e094224f2f158c50fad634e",
+    "agents/scripts/run-gate.py": "01873289ed4c0adffcf49f7e1b433ced3fb23e6f95716af91502c4910c59d4aa",
+    "agents/scripts/capture-run-telemetry.py": "7130647a5117eccf1c55bfecd86373cccd06da0da9615317659e47851574acb4",
+    "agents/product-manager/scripts/validate-feature-evidence.py": "edf4e0154452c3cb0330eb934851685a060f1c023552e7d906a4240a6a1513f9",
+    "scripts/kg/csharp-symbols/Program.cs": "282d7d5cade682b77855e7e72bd4559cc363b5eadb3bba3aaecb50de3eeebc36",
+    "scripts/kg/ts-symbols/extract.js": "bc1cb00bf7ee5e03709a7f4888d1718cddbf83e12a438a22b9594177752cc34f"
+  },
+  "independent_focused_tests": {
+    "broad_focused": {
+      "passed": 61,
+      "seconds": 1.11
+    },
+    "dated_boundary_reuse_benchmark": {
+      "passed": 9,
+      "seconds": 0.33
+    },
+    "final_failure_event_validator_reuse": {
+      "passed": 18,
+      "seconds": 0.61
+    }
+  },
+  "final_full_suite_artifact": "artifacts/test-results/final-reviewed-suite.log",
+  "final_full_suite": {
+    "passed": 796,
+    "skipped": 2,
+    "exit_code": 0
+  },
+  "independently_recomputed_changed_statement_coverage": {
+    "covered": 897,
+    "statements": 1111,
+    "percent": 80.73807380738074,
+    "missing_collected_production_files": [],
+    "base_ref": "840e724b72fdbaf8157dacfee579488252e1a193"
+  },
+  "continuation_replay": {
+    "file": {
+      "exit_code": 0,
+      "artifact": "artifacts/test-results/independent-followup-file.json"
+    },
+    "feature": {
+      "exit_code": 0,
+      "artifact": "artifacts/test-results/independent-followup-feature.json"
+    }
+  },
+  "real_extractor_evidence": "artifacts/test-results/independent-extractors/review-summary.json",
+  "verdict": "APPROVED WITH RECOMMENDATIONS",
+  "g4_user_approval_granted": false
+}

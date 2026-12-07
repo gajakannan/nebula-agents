@@ -89,3 +89,5 @@ role SKILLs). Each role owns the matching `plan-review-report.md` section.
 - **Alternative:** [validate action](./validate.md) — broad artifact alignment.
 - **After passing:** [feature action](./feature.md) — build a vertical slice.
 - **After findings:** return to [plan action](./plan.md) or direct owning-role rework for targeted repairs.
+
+Retrieval follows [the shared F0010 contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010): query existing routes, verify raw artifacts, use scoped searches, and repair missing bindings in authored shards. Proposed future paths stay in the assembly plan.

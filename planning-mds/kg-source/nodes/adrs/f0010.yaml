@@ -1,0 +1,7 @@
+adrs:
+- id: adr:010-kg-reliability-and-bounded-retrieval
+  label: Reliable extraction and bounded graph retrieval (Accepted 2026-12-05)
+  path: planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md
+  related_nodes:
+  - capability:compiled-kg-projection
+  - capability:kg-reliability-and-efficient-retrieval

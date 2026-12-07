@@ -155,3 +155,7 @@ re-run; a non-zero diff is a signal to route, not something to hand-edit away.
 | Validation fails post-merge | Halt; `ConstraintViolation` with validator output; nothing pushed |
 | Gate 2 validation fails | Recorded as fail; treated as a bounce; prepared merge discarded or held per maintainer decision |
 | Any need to edit a source-authored file | Abort + self-report (contract violation path) |
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

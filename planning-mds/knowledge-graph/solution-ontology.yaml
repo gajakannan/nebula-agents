@@ -16,7 +16,8 @@ authority:
   drift_policy:
     - Do not silently let ontology mappings outrank raw artifacts.
     - If a source document is wrong, fix the source document first.
-    - If the source document is correct and the ontology is stale, repair the ontology in the same change set.
+    - If the source document is correct and the ontology is stale, repair authored kg-source shards and compile in the same change set.
+    - Query bounded routing before broad reads; verify raw paths and use scoped searches when routes are incomplete.
 
 ownership:
   architect:

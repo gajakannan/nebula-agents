@@ -1,0 +1,67 @@
+{
+  "reviewer": "Codex / independent Code Reviewer",
+  "scope": "S0001 real extractor compilation and parse-completeness smoke fixtures; no feature-wide final verdict",
+  "csharp_build": "PASS, zero warnings/errors",
+  "typescript_restore": "PASS, frozen pnpm-lock.yaml",
+  "results": [
+    {
+      "language": "typescript",
+      "case": "empty",
+      "exit_code": 0,
+      "receipt_exists": true,
+      "result": "PASS"
+    },
+    {
+      "language": "typescript",
+      "case": "function",
+      "exit_code": 0,
+      "receipt_exists": true,
+      "result": "PASS"
+    },
+    {
+      "language": "typescript",
+      "case": "invalid",
+      "exit_code": 1,
+      "receipt_exists": false,
+      "result": "PASS"
+    },
+    {
+      "language": "typescript",
+      "case": "missing",
+      "exit_code": 1,
+      "receipt_exists": false,
+      "result": "PASS"
+    },
+    {
+      "language": "csharp",
+      "case": "empty",
+      "exit_code": 0,
+      "receipt_exists": true,
+      "result": "PASS"
+    },
+    {
+      "language": "csharp",
+      "case": "function",
+      "exit_code": 0,
+      "receipt_exists": true,
+      "result": "PASS"
+    },
+    {
+      "language": "csharp",
+      "case": "invalid",
+      "exit_code": 1,
+      "receipt_exists": false,
+      "result": "PASS"
+    },
+    {
+      "language": "csharp",
+      "case": "missing",
+      "exit_code": 1,
+      "receipt_exists": false,
+      "result": "PASS"
+    }
+  ],
+  "network": "Dependency restore only; fixture executions used --network none",
+  "source_edits": false,
+  "source_snapshot": "input-hashes.json"
+}

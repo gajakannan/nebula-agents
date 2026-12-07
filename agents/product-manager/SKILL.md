@@ -127,10 +127,10 @@ When any prioritization framework is used, include:
 6) **Post-session knowledge capture**
 - Before ending the session, review decisions made, scope changes, and non-obvious context that future sessions would need.
 - Capture non-trivial scoping decisions, stakeholder constraints, and gotchas in the appropriate committed artifact:
-  - **Feature-mapping `notes` fields** in `feature-mappings.yaml` for feature/story-level context not in the PRD (e.g., "stakeholder vetoed real-time notifications for MVP").
+  - **Feature-mapping `notes` fields** in `kg-source/features/F####.yaml` for feature/story-level context not in the PRD (e.g., "stakeholder vetoed real-time notifications for MVP").
   - **`STATUS.md`** in the feature folder for deferred scope and phase 2 decisions.
   - **`GETTING-STARTED.md`** in the feature folder for setup or dependency gotchas.
-  - **Edge provenance annotations** in `feature-mappings.yaml` for speculative cross-feature dependencies (e.g., `{id: feature:F0008, provenance: inferred, confidence: 0.6}`).
+  - **Edge provenance annotations** in `kg-source/features/F####.yaml` for speculative cross-feature dependencies (e.g., `{id: feature:F0008, provenance: inferred, confidence: 0.6}`).
 - If an existing note covers the same topic, update it rather than duplicating.
 - Do not duplicate information already in PRDs, BLUEPRINT.md, or story files — capture only the non-obvious context that lives between the lines.
 
@@ -400,3 +400,7 @@ When `evidence-manifest.json` `waivers.validator_defect` is present, `pm-closeou
 ### Severity Scale (§15)
 
 Recommendations in role reports use `low` / `medium` / `high` / `critical` severities (case-insensitive). `high` and `critical` are blocking unless a PM Acceptance Line with the `mitigation:` keyword closes them.
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

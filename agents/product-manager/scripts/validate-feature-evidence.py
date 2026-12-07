@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import subprocess
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -3597,6 +3598,35 @@ def validate_cross_artifact_consistency(
     validate_omissions_filesystem(row, manifest, run_folder, result)
     validate_command_artifact_filesystem(row, manifest, run_folder, result)
     validate_phase2b_additional_rules(row, manifest, manifest_path, run_folder, stage, result)
+    validate_kg_inventory(row, manifest, run_folder, stage, result)
+
+
+def validate_kg_inventory(row, manifest, run_folder, stage, result) -> None:
+    # F0010 is date-gated; immutable older runs keep their original contract.
+    if str(manifest.get("contract_effective_date", "")) >= "2026-12-05" and stage in {"G7", "G8", "closeout"}:
+        inventory_path = run_folder / "artifacts/kg-reconciliation.json"
+        try:
+            import importlib.util
+            kg_path = result.product_root / "scripts/kg"
+            sys.path.insert(0, str(kg_path))
+            spec = importlib.util.spec_from_file_location("feature_kg_reconcile", kg_path / "reconcile.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            inventory = json.loads(inventory_path.read_text())
+            base = manifest.get("scm", {}).get("base_ref")
+            if not base:
+                raise ValueError("run SCM base is required")
+            with module.kg.selected_root(result.product_root):
+                bundle = module.kg.load_bundle()
+                errors = module.verify_inventory(inventory, bundle, expected_base=base)
+                errors.extend(module.verify_feature_discoverability(row.feature_id, bundle,
+                    manifest.get("waivers", {}).get("kg_migration")))
+            if errors:
+                raise ValueError("; ".join(errors)[:1000])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, ImportError, subprocess.CalledProcessError) as exc:
+            result.add_error("kg_changed_path_inventory_fails",
+                f"Verified changed-path reconciliation required: {exc}", feature=row.feature_id,
+                run_id=manifest.get("run_id"), path=str(inventory_path))
 
 
 # --------------------------------------------------------------------------- #

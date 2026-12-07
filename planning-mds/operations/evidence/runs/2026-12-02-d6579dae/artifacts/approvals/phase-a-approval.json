@@ -1,0 +1,51 @@
+{
+  "phase": "A",
+  "authorization_source": "User message in this conversation on 2026-12-05, following the F0010 implementation kickoff prompt",
+  "authorization_text": "ok go ahead and do the approvals",
+  "approved_by": "User",
+  "recorded_by": "Codex acting in Product Manager role",
+  "recorded_at": "2026-12-05T16:05:34.430256+00:00",
+  "scope": "F0010 requirements, eight stories and acceptance criteria; implementation is not complete or approved for closeout.",
+  "documents": [
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md",
+      "sha256": "ee2aab78445d5ed57961becd3fa92ea45c0f5ace07b6cda66386db445933ffa6"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md",
+      "sha256": "5366d60c448470ee983bbcccebd9173d2d486ab452c6f1e87959920926c79b65"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md",
+      "sha256": "5b27495bbe7cb68f70c3855292f16aeeb6bf230c4e25503d1e4de0adad5b4173"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md",
+      "sha256": "464a6d173977225038161e45cb7043efdf2ce1e415d282d1847319ccdc536411"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md",
+      "sha256": "dad155a9d8c77812608df4e4795064950dc34862de9dcafe8412d8fe46106936"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md",
+      "sha256": "e8ea07635b40cc2071f46878363302f10939d8da745192bbfd8d1003966640e2"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md",
+      "sha256": "ebbcc28ef57f05ae6134defdda938e4612ab26a41511b9c6730ba7b37d2d0373"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md",
+      "sha256": "41f0d259ff628520247a3a42bcee90c216e18b87e97b753a8a29561501a119f4"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md",
+      "sha256": "c69589bc5f5ca0cea31e8ccb7c4631bae801281ccddc28dc1d2b196a17c416ec"
+    },
+    {
+      "path": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/acceptance-criteria-checklist.md",
+      "sha256": "3a13a8b738583f56728fc785fcf74e47eef4882642b7be648cf457f6242c95c2"
+    }
+  ]
+}

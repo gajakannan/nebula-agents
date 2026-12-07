@@ -1,0 +1,13 @@
+{
+  "invalid.cs": "6b009ad9cda94bc099c816659e9c8dc5a3cab13ecc5d5fe4c3972b7ce79f4382",
+  "function.cs": "a6a81ada711ebb701c43a7be92928847067be60e5507b3ea90e96750b3753671",
+  "empty.cs": "1be36bce24ad850b2d709ca03dc0345f60e99ad459782329edd5528980b97db6",
+  "invalid.ts": "a3fb1bf706e21f00ff73d9143b409bc650fc8c59d1f35d5e1a9e349f7c2d721c",
+  "function.ts": "53cd3fee7fd444c0b49f3d6fa673b57f7b4c0845ae8df8a9de556ddee8270646",
+  "empty.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+  "csharp/CSharpSymbols.csproj": "ad886d4ee51ddf839209c790096973f5e26b0dd1335a3a6e65e48db7c2ce0e8f",
+  "csharp/Program.cs": "282d7d5cade682b77855e7e72bd4559cc363b5eadb3bba3aaecb50de3eeebc36",
+  "typescript/pnpm-lock.yaml": "ab6d6289b544ea13e8bb071c24b379546652637eca3c97f82e022c1980b04828",
+  "typescript/package.json": "a2374751ca583cda67074f25d91307a529435794d98a5ea8942900d3a918762b",
+  "typescript/extract.js": "bc1cb00bf7ee5e03709a7f4888d1718cddbf83e12a438a22b9594177752cc34f"
+}

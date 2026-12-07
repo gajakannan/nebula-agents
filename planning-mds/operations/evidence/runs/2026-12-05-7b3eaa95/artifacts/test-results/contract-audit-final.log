@@ -1,0 +1,5 @@
+── contract audit (F0006-S0009) ──
+ownership invariant: OK
+stale-behavior sweep over 13 authoring surfaces: 0 match(es)
+
+audit: contract clean — no authoring role writes a generated projection; no stale phrases.

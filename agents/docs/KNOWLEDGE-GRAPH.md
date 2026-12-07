@@ -6,6 +6,49 @@ what populates it, and how agents query it during planning and implementation.
 This is the single source of truth for the KG model. Role SKILLs, action
 docs, ROUTER, and AGENT-USE link here instead of restating it.
 
+## Reliable and bounded retrieval (F0010)
+
+During planning, query existing concepts before proposing new paths: `python3 scripts/kg/lookup.py F#### --view routing`.
+During implementation or review, use `hint.py <path> --view routing` before searching and `blast.py <node> --view routing`
+before shared changes. Returned file paths route raw reads and targeted `rg`; source and approved contracts decide correctness.
+Proposed implementation paths belong in the assembly plan until they exist, not in live bindings. Author only
+`kg-source/**` shards, then compile. Never load entire generated YAML files into model context by default.
+
+Routing v1 is optional; legacy output is the CLI/MCP default for compatibility. `--view routing` has a 16,384-byte
+UTF-8 budget and a 100-item total budget (routes + ranges + references). Tier controls detail, not implementation
+visibility: file routes are available immediately. The response carries completeness, graph fingerprint, omissions,
+and continuation. Partial, unmapped, stale, and unavailable extraction cannot establish complete coverage.
+Missing paths, ambiguous ownership and stale indexes require scoped discovery, raw verification, and same-change repair.
+Broader search is allowed when routed discovery cannot establish scope; record why it was necessary in the retrieval receipt.
+
+Fresh line ranges require a successful complete extraction manifest with matching source, binding, implementation,
+compilation-input and membership hashes. Missing required tooling, parse failures and malformed output fail generation;
+a valid empty file succeeds. Failure preserves prior tracked content and marks it stale. A recoverable publication
+marker and lock prevent mixed generations from being accepted. Legacy committed indexes remain readable but their
+completeness is unknown until regenerated. Scoped generation is explicitly partial. Keep symbol indexes committed.
+
+Use `--max-output-bytes` (1,024–1,048,576) and `--max-items` (1–10,000) explicitly to change limits. Full output
+requires explicit `--output .kg-state/exports/context.json` or an evidence run's `artifacts/` path; source and symlink
+destinations are rejected. MCP `kg_context`, path `kg_hint`, and `kg_blast` support the same routing options.
+Retrieval receipts record target, actual returned paths, fingerprint, completeness, and discovery exceptions;
+they do not replace judgment or preauthorize edits. New feature runs capture routing and the pre-build graph at G0.
+
+At G7, `reconcile.py --base <recorded-base> --head WORKTREE --plan-snapshot <G0-artifact> --output
+<run>/artifacts/kg-reconciliation.json` verifies actual touched source paths against bindings. Bound, approved-exempt,
+unresolved, deleted and renamed paths are explicit. Unresolved touched source blocks new-policy closeout. A Git parent
+alone is not a pre-build plan; planning recall remains unknown without an observed snapshot and independently scored scope.
+
+Trusted in-process compile receipts reuse only a successful identical operation in the same run and stage, with complete input and output
+fingerprints. Symbols, decisions, coverage, final validation, approvals and role judgment always execute. Changed source,
+graph, tools, trackers, stage or run invalidate reuse. Failed operations never authorize reuse. The disk JSONL is audit-only and cannot authorize reuse after process restart. Older policy bundles stay immutable.
+
+Run context propagates `NEBULA_RUN_ID`, feature, action and gate to subprocesses; explicit CLI identity wins, environment
+is next, and ad-hoc identity is last. Token reports count only identified, deduplicated turns inside the run window.
+Whole-session usage is separately labelled. Unknown attribution yields null cost and inconclusive economics. Byte/character
+estimates and weighted usage proxies are not billed tokens or dollars. Absence of escalation never establishes task success.
+The offline benchmark compares independently scored tasks and reports retrieval size separately from total economics;
+optional measured model trials require controlled model/cache settings and at least three paired trials.
+
 ## Compiled projection (Phase B — F0006)
 
 The knowledge graph is a **compiled database projection**, not a hand-maintained set of files.

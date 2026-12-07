@@ -656,12 +656,15 @@ function collectSidecar(sourceFile, sourceRel, boundRelsSet, sidecar) {
 function parseArgs(argv) {
   const compilationRoots = [];
   let sidecarPath = null;
+  let receiptPath = null;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--compilation-root" && i + 1 < argv.length) {
       for (const part of argv[++i].split(",")) {
         const t = part.trim();
         if (t) compilationRoots.push(t);
       }
+    } else if (argv[i] === "--receipt" && i + 1 < argv.length) {
+      receiptPath = argv[++i];
     } else if (argv[i] === "--sidecar" && i + 1 < argv.length) {
       sidecarPath = argv[++i];
     } else {
@@ -669,11 +672,11 @@ function parseArgs(argv) {
       process.exit(1);
     }
   }
-  return { compilationRoots, sidecarPath };
+  return { compilationRoots, sidecarPath, receiptPath };
 }
 
 async function main() {
-  const { compilationRoots, sidecarPath } = parseArgs(process.argv.slice(2));
+  const { compilationRoots, sidecarPath, receiptPath } = parseArgs(process.argv.slice(2));
 
   let stdinJson;
   try {
@@ -718,10 +721,13 @@ async function main() {
   for (const rel of stdinJson) {
     const abs = toForwardSlash(path.resolve(cwd, rel));
     try {
-      project.addSourceFileAtPath(abs);
+      const source = project.addSourceFileAtPath(abs);
+      if (project.getProgram().compilerObject.getSyntacticDiagnostics(source.compilerNode).length) {
+        throw new Error("bound file has syntax errors");
+      }
       sourceFileMeta.set(abs, { isBound: true });
     } catch (e) {
-      process.stderr.write(`failed to add bound ${rel}: ${e.message}\n`);
+      throw new Error(`failed to parse bound ${rel}`);
     }
   }
 
@@ -758,6 +764,7 @@ async function main() {
     }
   }
 
+  if (receiptPath) fs.writeFileSync(receiptPath, JSON.stringify({contract_version: 1, parsed_files: stdinJson}));
   process.stdout.write(JSON.stringify(outputs));
 
   if (sidecarPath) {

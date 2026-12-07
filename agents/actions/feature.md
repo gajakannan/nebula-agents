@@ -974,3 +974,5 @@ Agent Runtime: "Required signoffs are complete, PM closeout and tracker sync pas
 - DevOps deployability check is included; use `build` action for broader infra redesign across multiple features
 - Critical findings block approval; high findings require explicit mitigation justification if approved
 - Signoff must pass before PM closeout, and PM closeout must finish before final tracker sync
+
+Retrieval follows [the shared F0010 contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010): query existing routes, verify raw artifacts, use scoped searches, and repair missing bindings in authored shards. Proposed future paths stay in the assembly plan.

@@ -1,0 +1,50 @@
+[
+  {
+    "contract_version": 1,
+    "target": "F0010",
+    "status": "complete",
+    "complete": true,
+    "graph_fingerprint": "fixture-graph",
+    "routes": [
+      {
+        "file": "scripts/kg/lookup.py",
+        "node_ids": [
+          "capability:compiled-kg-projection"
+        ],
+        "symbols": [
+          {
+            "id": "symbol:fixture:lookup",
+            "line": 1,
+            "end_line": 40
+          }
+        ]
+      }
+    ],
+    "source_refs": [
+      "planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md"
+    ],
+    "omitted": {
+      "routes": 0,
+      "symbols": 0,
+      "source_refs": 0
+    },
+    "continuation": null,
+    "index_completeness": "complete"
+  },
+  {
+    "contract_version": 1,
+    "target": "F0010",
+    "status": "partial",
+    "complete": false,
+    "graph_fingerprint": "fixture-graph",
+    "routes": [],
+    "source_refs": [],
+    "omitted": {
+      "routes": 2,
+      "symbols": 3,
+      "source_refs": 0
+    },
+    "continuation": "lookup.py F0010 --view routing --max-output-bytes 32768",
+    "index_completeness": "complete"
+  }
+]

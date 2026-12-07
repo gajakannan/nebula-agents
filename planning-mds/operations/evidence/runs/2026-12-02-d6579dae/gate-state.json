@@ -1,0 +1,111 @@
+{
+  "action": "plan",
+  "contract_version": "2026-07-11",
+  "project_context": {
+    "action": "plan",
+    "manifest_hash": null,
+    "product_root": "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+    "scope": {
+      "plan_scope": "feature",
+      "target": "F0010"
+    }
+  },
+  "run_id": "2026-12-02-d6579dae",
+  "schema_version": 1,
+  "stages": {
+    "G1": {
+      "attestations": [],
+      "completed_operations": [],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G2": {
+      "attestations": [],
+      "completed_operations": [],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G3": {
+      "attestations": [
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Codex recording user approval",
+          "checkpoint_id": "approve-phase-a",
+          "evidence": [
+            {
+              "path": "gate-decisions.md",
+              "sha256": "93f351aa23eeb852207ab548a9c5cea084127b6f7a6548af2d9548ce047e892f"
+            },
+            {
+              "path": "artifacts/approvals/phase-a-approval.json",
+              "sha256": "bc388b7da66e6a2c59f10d3525fe042f40fda8c150e374dfdad7df4a3f5522de"
+            }
+          ],
+          "note": "User explicitly instructed: ok go ahead and do the approvals; requirements approved.",
+          "role": "product-manager",
+          "timestamp": "2026-12-05T11:05:34-05:00"
+        }
+      ],
+      "completed_operations": [
+        "checkpoint:approve-phase-a",
+        "approve-plan-phase-a"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G4": {
+      "attestations": [],
+      "completed_operations": [
+        "kg-compile",
+        "kg-check-drift"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G5": {
+      "attestations": [
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Codex recording user approval",
+          "checkpoint_id": "approve-phase-b",
+          "evidence": [
+            {
+              "path": "gate-decisions.md",
+              "sha256": "b85eb73e640c697a98d29a0991d598055ff2fe07cced3948f93a0a33ab5585bd"
+            },
+            {
+              "path": "artifacts/approvals/phase-b-approval.json",
+              "sha256": "61b15f44bbbabd3b7ae775ed672291ba3774cb125c36d325b024160524637418"
+            }
+          ],
+          "note": "User explicitly authorized both approvals; G5 exit checks passed; ADR-010 and numeric limits approved as design.",
+          "role": "architect",
+          "timestamp": "2026-12-05T11:07:34-05:00"
+        }
+      ],
+      "completed_operations": [
+        "validate-stories",
+        "generate-story-index",
+        "validate-trackers",
+        "kg-write-coverage",
+        "kg-check-drift-exit",
+        "kg-check-reproducible",
+        "validate-templates",
+        "checkpoint:approve-phase-b",
+        "kg-compile-post-approval",
+        "kg-write-coverage-post-approval",
+        "kg-check-reproducible-post-approval",
+        "kg-validate-post-approval",
+        "validate-trackers-post-approval",
+        "approve-plan"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "action": "feature",
+  "contract_version": "2026-07-11",
+  "project_context": {
+    "action": "feature",
+    "manifest_hash": null,
+    "product_root": "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+    "scope": {
+      "plan_scope": "feature",
+      "target": "F0010"
+    }
+  },
+  "run_id": "2026-12-05-7b3eaa95",
+  "schema_version": 1,
+  "stages": {
+    "G0": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g0"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G1": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g1"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G2": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g2"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G3": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g3"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G4": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g4"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G5": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g5"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G6": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g6",
+        "validate-trackers-g6"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G7": {
+      "attestations": [],
+      "completed_operations": [
+        "kg-compile",
+        "kg-symbols-decisions",
+        "kg-check-drift"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G8": {
+      "attestations": [
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Codex / Product Manager",
+          "checkpoint_id": "archive-move",
+          "evidence": [
+            {
+              "path": "pm-closeout.md",
+              "sha256": "cf2f2c6df9e5dfa807ad8e8f88cae8d3370a11fe4f5bfb3721eefcc43464b80f"
+            },
+            {
+              "path": "signoff-ledger.md",
+              "sha256": "e84280f35b036507022655e4882870c13ea465c5b249815ae8289232e1d74f48"
+            },
+            {
+              "path": "kg-reconciliation.md",
+              "sha256": "4536ce092ea27413af90c91e60d20f22a1f67dad87c8a90d6ae6899f238785e0"
+            },
+            {
+              "path": "artifacts/archive-transition.json",
+              "sha256": "88195679919f147c3b2ea5ffec25e66557d031d283a8ab1ea5cc370b9de60974"
+            },
+            {
+              "path": "archived-feature-folder",
+              "sha256": "1d5c251e5ea84f6677e5f712bc41c7a1e5952492d9aadb427488607059081619"
+            }
+          ],
+          "note": "Verified G7 graph; user approved G4; all eight stories Done, roles signed, feature archived and tracker-only validation passed.",
+          "role": "product-manager",
+          "timestamp": "2026-12-06T19:02:15-05:00"
+        }
+      ],
+      "completed_operations": [
+        "checkpoint:archive-move",
+        "kg-compile-closeout",
+        "patch-prior-manifest",
+        "write:latest-run.json",
+        "kg-write-coverage",
+        "kg-check-drift-closeout",
+        "capture-run-telemetry",
+        "validate-closeout",
+        "validate-trackers-closeout",
+        "kg-validate-closeout"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    }
+  }
+}

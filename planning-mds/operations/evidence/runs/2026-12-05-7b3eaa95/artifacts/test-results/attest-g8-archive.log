@@ -1,0 +1,28 @@
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)
+{
+  "attested": "archive-move",
+  "evidence": [
+    {
+      "path": "pm-closeout.md",
+      "sha256": "cf2f2c6df9e5dfa807ad8e8f88cae8d3370a11fe4f5bfb3721eefcc43464b80f"
+    },
+    {
+      "path": "signoff-ledger.md",
+      "sha256": "e84280f35b036507022655e4882870c13ea465c5b249815ae8289232e1d74f48"
+    },
+    {
+      "path": "kg-reconciliation.md",
+      "sha256": "4536ce092ea27413af90c91e60d20f22a1f67dad87c8a90d6ae6899f238785e0"
+    },
+    {
+      "path": "artifacts/archive-transition.json",
+      "sha256": "88195679919f147c3b2ea5ffec25e66557d031d283a8ab1ea5cc370b9de60974"
+    },
+    {
+      "path": "archived-feature-folder",
+      "sha256": "1d5c251e5ea84f6677e5f712bc41c7a1e5952492d9aadb427488607059081619"
+    }
+  ],
+  "ok": true,
+  "stage": "G8"
+}

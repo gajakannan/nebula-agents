@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/csharp-symbols/CSharpSymbols.csproj"
+    }
+  ]
+}

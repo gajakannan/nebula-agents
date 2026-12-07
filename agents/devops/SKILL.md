@@ -470,3 +470,7 @@ contracts/migrations/startup/topology) — the manifest `required_roles[]` must 
 migrations/rollback, env/config contract, manifest boolean cross-check, build/start/smoke results, and
 runtime warnings. Recommendation bullet + severity rules per `CONSUMER-CONTRACT.md` §15
 (`- [severity] text — owner: X; follow-up: Y`; `high`/`critical` need PM mitigation in `pm-closeout.md`).
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

@@ -10,7 +10,7 @@ action_doc: agents/actions/feature-review.md
 contract:
   name: Feature Evidence Contract
   scope: read-only-audit
-  version: "2026-07-11"
+  version: "2026-12-05"
 
 run_id:
   scheme: contract

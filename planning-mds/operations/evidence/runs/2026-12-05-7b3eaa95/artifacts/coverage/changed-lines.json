@@ -1,0 +1,392 @@
+{
+  "base_ref": "840e724b72fdbaf8157dacfee579488252e1a193",
+  "method": "changed executable production Python statements; tests excluded; every changed file included, absent coverage counts uncovered",
+  "coverage_artifact": "planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/coverage/framework.json",
+  "covered": 897,
+  "statements": 1111,
+  "percent": 80.73807380738074,
+  "floor": 80,
+  "passed": true,
+  "files": [
+    {
+      "file": "agents/product-manager/scripts/validate-feature-evidence.py",
+      "covered": 23,
+      "statements": 24,
+      "missing_lines": [
+        3618
+      ],
+      "collected": true
+    },
+    {
+      "file": "agents/scripts/audit-contract.py",
+      "covered": 0,
+      "statements": 4,
+      "missing_lines": [
+        82,
+        88,
+        89,
+        90
+      ],
+      "collected": true
+    },
+    {
+      "file": "agents/scripts/capture-run-telemetry.py",
+      "covered": 36,
+      "statements": 55,
+      "missing_lines": [
+        389,
+        570,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        593,
+        595,
+        596,
+        597,
+        598,
+        599
+      ],
+      "collected": true
+    },
+    {
+      "file": "agents/scripts/gate_runtime.py",
+      "covered": 1,
+      "statements": 1,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "agents/scripts/kg_generation_receipts.py",
+      "covered": 77,
+      "statements": 83,
+      "missing_lines": [
+        30,
+        32,
+        45,
+        65,
+        68,
+        89
+      ],
+      "collected": true
+    },
+    {
+      "file": "agents/scripts/run-gate.py",
+      "covered": 8,
+      "statements": 9,
+      "missing_lines": [
+        482
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/benchmark.py",
+      "covered": 90,
+      "statements": 108,
+      "missing_lines": [
+        49,
+        66,
+        69,
+        77,
+        78,
+        80,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        152
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/blast.py",
+      "covered": 3,
+      "statements": 8,
+      "missing_lines": [
+        409,
+        410,
+        445,
+        446,
+        502
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/diff-impact.py",
+      "covered": 0,
+      "statements": 6,
+      "missing_lines": [
+        16,
+        300,
+        423,
+        424,
+        426,
+        427
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/eval.py",
+      "covered": 0,
+      "statements": 4,
+      "missing_lines": [
+        262,
+        263,
+        264,
+        265
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/extraction_contract.py",
+      "covered": 144,
+      "statements": 157,
+      "missing_lines": [
+        44,
+        86,
+        114,
+        127,
+        155,
+        160,
+        165,
+        181,
+        193,
+        196,
+        199,
+        210,
+        211
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/hint.py",
+      "covered": 1,
+      "statements": 10,
+      "missing_lines": [
+        235,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/kg_common.py",
+      "covered": 34,
+      "statements": 36,
+      "missing_lines": [
+        27,
+        732
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/lookup.py",
+      "covered": 3,
+      "statements": 16,
+      "missing_lines": [
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        860,
+        861,
+        862,
+        863,
+        864
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/mcp_server.py",
+      "covered": 16,
+      "statements": 32,
+      "missing_lines": [
+        98,
+        101,
+        105,
+        106,
+        130,
+        131,
+        132,
+        133,
+        136,
+        137,
+        139,
+        183,
+        186,
+        187,
+        189,
+        190
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/portable.py",
+      "covered": 51,
+      "statements": 56,
+      "missing_lines": [
+        21,
+        26,
+        29,
+        33,
+        37
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/reconcile.py",
+      "covered": 138,
+      "statements": 148,
+      "missing_lines": [
+        54,
+        55,
+        109,
+        113,
+        124,
+        125,
+        126,
+        128,
+        180,
+        191
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/risk.py",
+      "covered": 0,
+      "statements": 4,
+      "missing_lines": [
+        41,
+        541,
+        554,
+        555
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/routing.py",
+      "covered": 150,
+      "statements": 170,
+      "missing_lines": [
+        42,
+        70,
+        71,
+        83,
+        90,
+        110,
+        111,
+        112,
+        121,
+        145,
+        153,
+        164,
+        166,
+        167,
+        168,
+        170,
+        172,
+        180,
+        206,
+        208
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/symbols.py",
+      "covered": 118,
+      "statements": 176,
+      "missing_lines": [
+        290,
+        291,
+        301,
+        302,
+        303,
+        304,
+        431,
+        436,
+        437,
+        438,
+        439,
+        463,
+        469,
+        473,
+        479,
+        488,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        499,
+        500,
+        501,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        553,
+        556,
+        560,
+        561,
+        562,
+        563,
+        565,
+        1356,
+        1382,
+        1383,
+        1388,
+        1389,
+        1390,
+        1393,
+        1406,
+        1407,
+        1408,
+        1411,
+        1502,
+        1503,
+        1542,
+        1674,
+        1675,
+        1676,
+        1678
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/validate.py",
+      "covered": 4,
+      "statements": 4,
+      "missing_lines": [],
+      "collected": true
+    }
+  ]
+}

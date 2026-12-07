@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-05-7b3eaa95",
+  "captured_on": "2026-12-07T00:02:54+00:00",
+  "agent_tool": "codex",
+  "session_file": "rollout-2026-11-30T22-11-55-01a22f96-6535-7ac3-8bf7-157f4eeeee70.jsonl",
+  "models": [
+    "gpt-6.1-sol"
+  ],
+  "run_window": {
+    "start": "2026-12-05T16:30:28+00:00",
+    "end": "2026-12-07T00:02:52+00:00"
+  },
+  "session_window": {
+    "start": "2026-12-01T03:16:15.086000+00:00",
+    "end": "2026-12-07T00:02:46.671000+00:00"
+  },
+  "compactions": 1,
+  "totals": {
+    "turns": 0,
+    "context_tokens": null,
+    "uncached_input_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "cache_creation_1h_input_tokens": null,
+    "cache_creation_5m_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "cache_hit_ratio": null,
+    "avg_context_tokens": null,
+    "max_context_tokens": null
+  },
+  "session_totals": {
+    "turns": 326,
+    "context_tokens": 74727268,
+    "uncached_input_tokens": 1948004,
+    "cached_input_tokens": 72779264,
+    "cache_creation_input_tokens": null,
+    "cache_creation_1h_input_tokens": null,
+    "cache_creation_5m_input_tokens": null,
+    "output_tokens": 263326,
+    "reasoning_output_tokens": 79576,
+    "cache_hit_ratio": 0.9739,
+    "avg_context_tokens": 229225,
+    "max_context_tokens": 449219
+  },
+  "session_context": [
+    {
+      "tool": "codex",
+      "file": "rollout-2026-11-30T22-11-55-01a22f96-6535-7ac3-8bf7-157f4eeeee70.jsonl",
+      "totals": {
+        "turns": 326,
+        "context_tokens": 74727268,
+        "uncached_input_tokens": 1948004,
+        "cached_input_tokens": 72779264,
+        "cache_creation_input_tokens": null,
+        "cache_creation_1h_input_tokens": null,
+        "cache_creation_5m_input_tokens": null,
+        "output_tokens": 263326,
+        "reasoning_output_tokens": 79576,
+        "cache_hit_ratio": 0.9739,
+        "avg_context_tokens": 229225,
+        "max_context_tokens": 449219
+      }
+    },
+    {
+      "tool": "codex",
+      "file": "rollout-2026-12-05T11-34-21-01a2470e-7b8e-75f2-a3b2-e0b847a45aaa.jsonl",
+      "totals": {
+        "turns": 143,
+        "context_tokens": 25751443,
+        "uncached_input_tokens": 316179,
+        "cached_input_tokens": 25435264,
+        "cache_creation_input_tokens": null,
+        "cache_creation_1h_input_tokens": null,
+        "cache_creation_5m_input_tokens": null,
+        "output_tokens": 44875,
+        "reasoning_output_tokens": 17335,
+        "cache_hit_ratio": 0.9877,
+        "avg_context_tokens": 180080,
+        "max_context_tokens": 449794
+      }
+    },
+    {
+      "tool": "codex",
+      "file": "rollout-2026-12-05T11-34-27-01a2470e-946b-72d3-b0c4-33549db745e0.jsonl",
+      "totals": {
+        "turns": 129,
+        "context_tokens": 17971621,
+        "uncached_input_tokens": 263205,
+        "cached_input_tokens": 17708416,
+        "cache_creation_input_tokens": null,
+        "cache_creation_1h_input_tokens": null,
+        "cache_creation_5m_input_tokens": null,
+        "output_tokens": 43117,
+        "reasoning_output_tokens": 17377,
+        "cache_hit_ratio": 0.9854,
+        "avg_context_tokens": 139315,
+        "max_context_tokens": 448813
+      }
+    }
+  ],
+  "attribution": {
+    "method": "explicit-run-identity-and-closed-window",
+    "selected_turns": 0,
+    "excluded": {
+      "outside_window": 96,
+      "unknown_identity": 502,
+      "different_run": 0,
+      "duplicate": 0
+    },
+    "complete": false,
+    "economics": "inconclusive",
+    "source_coverage": "all-discovered-overlapping-sessions"
+  }
+}

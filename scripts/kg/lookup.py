@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import routing
 import json
 import re
 import sys
@@ -302,7 +303,8 @@ def emit_lookup_telemetry(
         "nodes_returned": nodes_returned,
         "nodes_count": len(nodes_returned),
         "ambiguous_count": ambiguous_count,
-        "empty_scope": bool(payload.get("scope") is None or not nodes_returned),
+        "empty_scope": bool(payload.get("reason") == "unmapped" or (not nodes_returned and not payload.get("target"))),
+        "target": payload.get("target", {}).get("id") if isinstance(payload.get("target"), dict) else None,
         "hint_emitted": hint_emitted,
         "confidence_band": confidence_band(payload),
         "tokens_estimated": estimate_tokens(payload),
@@ -816,6 +818,7 @@ def main() -> int:
         default=None,
         help="Append one JSONL telemetry event for this invocation.",
     )
+    routing.add_arguments(parser)
     args = parser.parse_args()
 
     mode_values = (
@@ -844,6 +847,21 @@ def main() -> int:
         )
 
     bundle = load_bundle()
+    if args.view == "routing" or args.output:
+        reference = args.target or args.file_path
+        if not reference:
+            parser.error("routing/export requires a feature, story, node or --file")
+        try:
+            if args.view == "routing":
+                payload = routing.build_routes(reference, bundle, max_items=None if args.output else args.max_items)
+            elif args.file_path:
+                payload = lookup_by_file(reference, bundle)
+            else:
+                payload = lookup_by_target(reference, bundle, tier=args.tier, fields=args.fields, allow_missing=args.allow_missing)
+            routing.emit_cli(payload, args, tool="lookup")
+        except ValueError as exc:
+            parser.error(str(exc))
+        return 0
 
     if args.callers_only_id:
         payload = lookup_callers_only(args.callers_only_id, bundle)

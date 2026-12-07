@@ -1,0 +1,8 @@
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)
+{
+  "log_refs": [],
+  "message": "MANUAL: write latest-run.json",
+  "pending_write": "latest-run.json",
+  "stage": "G8",
+  "status": "paused"
+}

@@ -60,6 +60,12 @@ adrs:
       - capability:runtime-metrics-and-learning-review
       - entity:learning-proposal
       - workflow:learning-proposal-review
+  - id: adr:010-kg-reliability-and-bounded-retrieval
+    label: Reliable extraction and bounded graph retrieval (Accepted 2026-12-05)
+    path: planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md
+    related_nodes:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
 capabilities:
   - id: capability:compiled-kg-projection
     label: Compiled knowledge-graph projection
@@ -104,6 +110,18 @@ capabilities:
     source_docs:
       - planning-mds/architecture/decisions/ADR-006-f0003-artifact-identity-and-index.md
       - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0004-evidence-artifact-store-and-retrieval-index.md
+  - id: capability:kg-reliability-and-efficient-retrieval
+    label: Knowledge Graph Reliability and Efficient Retrieval
+    notes: F0010 implemented and independently reviewed; user approved implementation at G4 on 2026-12-06.
+      Required extraction, bounded CLI/MCP routing, anchored reconciliation, attributable usage and conservative
+      process-local generation reuse are backed by run 2026-12-05-7b3eaa95. Net token economics remain
+      inconclusive; no consumer adoption or separate-CLI reuse savings is inferred.
+    related_nodes:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - capability:compiled-kg-projection
+    source_docs:
+      - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
+      - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
   - id: capability:local-run-registry
     label: Local run registry
     notes: Persists typed run state and append-only runtime events in the product-local filesystem.

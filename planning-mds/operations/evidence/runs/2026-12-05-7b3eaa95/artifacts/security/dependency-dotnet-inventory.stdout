@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "parameters": "--include-transitive",
+  "projects": [
+    {
+      "path": "/tmp/f0010-audit-x4ylbs75/CSharpSymbols.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "topLevelPackages": [
+            {
+              "id": "Microsoft.CodeAnalysis.CSharp",
+              "requestedVersion": "4.12.0",
+              "resolvedVersion": "4.12.0"
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "Microsoft.CodeAnalysis.Analyzers",
+              "resolvedVersion": "3.3.4"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Common",
+              "resolvedVersion": "4.12.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
