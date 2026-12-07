@@ -133,3 +133,17 @@ def test_stale_prebuilt_csharp_extractor_is_not_used(tmp_path, monkeypatch):
     os.utime(root / "Program.cs", (1, 1))
     os.utime(root / "CSharpSymbols.csproj", (1, 1))
     assert symbols.CsExtractor().command == ["/usr/bin/dotnet", str(dll)]
+
+
+def test_target_specific_node_outranks_one_every_feature_shares(ranked):
+    # The shared file wins every other tie-break: exact path and a one-file binding.
+    root = routing.kg.REPO_ROOT
+    (root / "shared").mkdir()
+    (root / "shared/auth.py").write_text("def check():\n    pass\n")
+    ranked["all_nodes"]["feature:F0001"]["affects"] = ["capability:core", "capability:authz"]
+    ranked["bindings"]["capability:authz"] = {"declared_paths": [{"pattern": "shared/auth.py"}]}
+    for n in range(2, 6):          # authz is cross-cutting: every feature references it
+        ranked["all_nodes"][f"feature:F000{n}"] = {"id": f"feature:F000{n}", "affects": ["capability:authz"]}
+    files = [r["file"] for r in routing.build_routes("F0001", ranked, max_items=None)["routes"]]
+    assert files.index("src/core.py") < files.index("shared/auth.py")
+    assert files.index("src/zeta.py") < files.index("shared/auth.py")

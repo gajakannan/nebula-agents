@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-07T02:30:48+00:00'
+generated_at: '2026-12-07T02:36:29+00:00'
 summary:
-  total_symbols: 2567
+  total_symbols: 2569
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -28,7 +28,7 @@ summary:
     scripts/kg/reconcile.py: 143e1547091b18336b0d7d0562aa14845683acf758e96c6c14aa4dc3637dddd2
     scripts/kg/reproducibility.py: 5a5a2d4e7dcdacb22d6de9f9bbfc981a9cf79cd924f06e76382be5c6f5b36fbd
     scripts/kg/risk.py: 644e6e72c69220b19d1eeb5915e160f2f3b947c94a751cdedca742ef25895329
-    scripts/kg/routing.py: ffb417fc81522688a7a3a029760412e4c5111fb49f3c185e69c1d4670457ca15
+    scripts/kg/routing.py: 818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49
     scripts/kg/shard_validate.py: 32f007fff894e61422b993f807d6882111034bc47b1864bc0e1c8c8fdaa0ce5b
     scripts/kg/symbols.py: 4fe745776a1ecdf730fa499e2e86cda45ee24d06cbdfa7c9ac73b51df85d0a3f
     scripts/kg/telemetry_rotate.py: 116054e6c890edd98724e02a220d6fffe64a8ff24dda71da8fc4dd24ba22b9a3
@@ -49,7 +49,7 @@ summary:
     scripts/kg/tests/test_decompile.py: 74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff
     scripts/kg/tests/test_eval_source.py: 697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153
     scripts/kg/tests/test_extraction_contract.py: 48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46
-    scripts/kg/tests/test_f0010_review_fixes.py: a75a41728116c2cacb9334c29969d7a5717fbf5a57868b2b9a6c6558f5267ca6
+    scripts/kg/tests/test_f0010_review_fixes.py: 3c2581f4e14ae67bb165ee4de98110e251f873f81c442dab88135506f157bf85
     scripts/kg/tests/test_kg_usage.py: fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5
     scripts/kg/tests/test_lookup_tier.py: 74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14
     scripts/kg/tests/test_mcp_server.py: bfa17587a429388e528df3b19cfa1c173abc4240b2a66640a9eb908f3162baf0
@@ -183,8 +183,8 @@ summary:
       cached: 0
     typescript:
       files: 1
-      parsed: 1
-      cached: 0
+      parsed: 0
+      cached: 1
     csharp:
       files: 2
       parsed: 2
@@ -2936,6 +2936,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:reconcile.planning-recall
   - symbol:capability-compiled-kg-projection:reconcile.verify-feature-discoverability
   - symbol:capability-compiled-kg-projection:routing.build-routes
+  - symbol:capability-compiled-kg-projection:routing.feature-sharing
   callees:
   - symbol:capability-compiled-kg-projection:kg-common.edge-ref-id
 - id: symbol:capability-compiled-kg-projection:kg-common.edge-ref-provenance
@@ -6574,11 +6575,11 @@ symbols:
   kind: function
   name: build_routes
   file: scripts/kg/routing.py
-  line: 84
+  line: 98
   signature: 'def build_routes(target: str, bundle: dict, *, max_items: int | None=DEFAULT_ITEMS)'
   visibility: public
   language: python
-  end_line: 168
+  end_line: 188
   callers:
   - symbol:capability-compiled-kg-projection:benchmark.run
   - symbol:capability-compiled-kg-projection:hint.main
@@ -6588,6 +6589,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-budget-keeps-outer-ranges-of-top-routes-before-dropping-files
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-directories-matched-by-globstar-are-not-binding-gaps
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-routes-rank-relevance-not-alphabet
+  - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-target-specific-node-outranks-one-every-feature-shares
   - symbol:capability-compiled-kg-projection:test-routing.test-budget-is-actual-utf8-and-omissions-cannot-be-complete
   - symbol:capability-compiled-kg-projection:test-routing.test-item-cap-and-no-source-bodies
   - symbol:capability-compiled-kg-projection:test-routing.test-mcp-cli-builder-parity
@@ -6601,6 +6603,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:kg-common.match-bindings-for-path
   - symbol:capability-compiled-kg-projection:kg-common.normalize-target-id
   - symbol:capability-compiled-kg-projection:routing.by-priority
+  - symbol:capability-compiled-kg-projection:routing.feature-sharing
   - symbol:capability-compiled-kg-projection:routing.fingerprint
   - symbol:capability-compiled-kg-projection:routing.limit-items
   - symbol:capability-compiled-kg-projection:routing.route-key
@@ -6610,11 +6613,11 @@ symbols:
   kind: function
   name: _by_priority
   file: scripts/kg/routing.py
-  line: 64
+  line: 78
   signature: 'def _by_priority(symbols: list[dict])'
   visibility: private
   language: python
-  end_line: 74
+  end_line: 88
   callers:
   - symbol:capability-compiled-kg-projection:routing.build-routes
   callees: []
@@ -6623,11 +6626,11 @@ symbols:
   kind: function
   name: emit_cli
   file: scripts/kg/routing.py
-  line: 295
+  line: 315
   signature: 'def emit_cli(payload: dict, args, *, tool: str=''routing'')'
   visibility: public
   language: python
-  end_line: 315
+  end_line: 335
   callers:
   - symbol:capability-compiled-kg-projection:blast.main
   - symbol:capability-compiled-kg-projection:diff-impact.main
@@ -6668,11 +6671,11 @@ symbols:
   kind: function
   name: export
   file: scripts/kg/routing.py
-  line: 273
+  line: 293
   signature: 'def export(path: Path, payload: dict)'
   visibility: public
   language: python
-  end_line: 292
+  end_line: 312
   callers:
   - symbol:capability-compiled-kg-projection:benchmark.main
   - symbol:capability-compiled-kg-projection:reconcile.capture-prebuild
@@ -6683,16 +6686,30 @@ symbols:
   callees:
   - symbol:capability-compiled-kg-projection:extraction-contract.atomic-write
   - symbol:capability-compiled-kg-projection:routing.encode
+- id: symbol:capability-compiled-kg-projection:routing.feature-sharing
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _feature_sharing
+  file: scripts/kg/routing.py
+  line: 66
+  signature: 'def _feature_sharing(bundle: dict)'
+  visibility: private
+  language: python
+  end_line: 75
+  callers:
+  - symbol:capability-compiled-kg-projection:routing.build-routes
+  callees:
+  - symbol:capability-compiled-kg-projection:kg-common.edge-ref-ids
 - id: symbol:capability-compiled-kg-projection:routing.finalize
   node: capability:compiled-kg-projection
   kind: function
   name: finalize
   file: scripts/kg/routing.py
-  line: 77
+  line: 91
   signature: 'def finalize(payload: dict)'
   visibility: public
   language: python
-  end_line: 81
+  end_line: 95
   callers:
   - symbol:capability-compiled-kg-projection:routing.emit-cli
   - symbol:capability-compiled-kg-projection:routing.serialize-bounded
@@ -6734,11 +6751,11 @@ symbols:
   kind: function
   name: limit_items
   file: scripts/kg/routing.py
-  line: 227
+  line: 247
   signature: 'def limit_items(payload: dict, maximum: int)'
   visibility: public
   language: python
-  end_line: 232
+  end_line: 252
   callers:
   - symbol:capability-compiled-kg-projection:routing.build-routes
   callees:
@@ -6749,11 +6766,11 @@ symbols:
   kind: function
   name: _omit_one
   file: scripts/kg/routing.py
-  line: 197
+  line: 217
   signature: 'def _omit_one(payload: dict)'
   visibility: private
   language: python
-  end_line: 209
+  end_line: 229
   callers:
   - symbol:capability-compiled-kg-projection:routing.limit-items
   - symbol:capability-compiled-kg-projection:routing.serialize-bounded
@@ -6766,11 +6783,11 @@ symbols:
   kind: function
   name: _omit_route
   file: scripts/kg/routing.py
-  line: 183
+  line: 203
   signature: 'def _omit_route(payload: dict, *, tests_only: bool, keep: int)'
   visibility: private
   language: python
-  end_line: 194
+  end_line: 214
   callers:
   - symbol:capability-compiled-kg-projection:routing.omit-one
   callees:
@@ -6780,11 +6797,11 @@ symbols:
   kind: function
   name: _omit_source_ref
   file: scripts/kg/routing.py
-  line: 212
+  line: 232
   signature: 'def _omit_source_ref(payload: dict)'
   visibility: private
   language: python
-  end_line: 217
+  end_line: 237
   callers:
   - symbol:capability-compiled-kg-projection:routing.omit-one
   callees: []
@@ -6793,11 +6810,11 @@ symbols:
   kind: function
   name: _omit_symbol
   file: scripts/kg/routing.py
-  line: 171
+  line: 191
   signature: 'def _omit_symbol(payload: dict, *, cap: int, tests: bool | None=None)'
   visibility: private
   language: python
-  end_line: 180
+  end_line: 200
   callers:
   - symbol:capability-compiled-kg-projection:routing.omit-one
   callees:
@@ -6807,11 +6824,11 @@ symbols:
   kind: function
   name: _partial
   file: scripts/kg/routing.py
-  line: 220
+  line: 240
   signature: 'def _partial(payload: dict)'
   visibility: private
   language: python
-  end_line: 224
+  end_line: 244
   callers:
   - symbol:capability-compiled-kg-projection:routing.limit-items
   - symbol:capability-compiled-kg-projection:routing.serialize-bounded
@@ -6822,10 +6839,11 @@ symbols:
   name: _route_key
   file: scripts/kg/routing.py
   line: 57
-  signature: 'def _route_key(route: dict, rank: int, exact: bool, node_size: int)'
+  signature: 'def _route_key(route: dict, rank: int, exact: bool, node_size: int,
+    sharing: int=0)'
   visibility: private
   language: python
-  end_line: 61
+  end_line: 63
   callers:
   - symbol:capability-compiled-kg-projection:routing.build-routes
   callees:
@@ -6848,11 +6866,11 @@ symbols:
   kind: function
   name: serialize_bounded
   file: scripts/kg/routing.py
-  line: 235
+  line: 255
   signature: 'def serialize_bounded(payload: dict, *, max_output_bytes: int=DEFAULT_BYTES)'
   visibility: public
   language: python
-  end_line: 244
+  end_line: 264
   callers:
   - symbol:capability-compiled-kg-projection:benchmark.run
   - symbol:capability-compiled-kg-projection:mcp-server.build-context
@@ -6871,12 +6889,12 @@ symbols:
   kind: function
   name: summarize
   file: scripts/kg/routing.py
-  line: 247
+  line: 267
   signature: 'def summarize(payload: dict, *, max_output_bytes: int=DEFAULT_BYTES,
     max_items: int=DEFAULT_ITEMS)'
   visibility: public
   language: python
-  end_line: 270
+  end_line: 290
   callers:
   - symbol:capability-compiled-kg-projection:decisions.main
   - symbol:capability-compiled-kg-projection:mcp-server.build-blast
@@ -8941,6 +8959,20 @@ symbols:
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:symbols.cs-extractor
+- id: symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-target-specific-node-outranks-one-every-feature-shares
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_target_specific_node_outranks_one_every_feature_shares
+  file: scripts/kg/tests/test_f0010_review_fixes.py
+  line: 138
+  signature: def test_target_specific_node_outranks_one_every_feature_shares(ranked)
+  visibility: public
+  language: python
+  end_line: 149
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:routing.build-routes
 - id: symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-toolchain-version-is-provenance-not-freshness
   node: capability:compiled-kg-projection
   kind: function
