@@ -21,8 +21,17 @@ and continuation. Partial, unmapped, stale, and unavailable extraction cannot es
 Missing paths, ambiguous ownership and stale indexes require scoped discovery, raw verification, and same-change repair.
 Broader search is allowed when routed discovery cannot establish scope; record why it was necessary in the retrieval receipt.
 
+Routes are ordered by relevance: files of the target node, then of nodes it `affects` (and its schemas, contracts,
+roles), then `governed_by`, then `depends_on`; within a tier production before tests, code before docs, exact-path
+bindings and narrower nodes before broad globs. Over budget, detail is shed in that order: test ranges, ranges
+beyond 10 per file (outermost declarations are kept first), test files, ranges beyond 3 per file, least relevant
+files, then the last ranges and references. Ranges are presented in source order.
+
 Fresh line ranges require a successful complete extraction manifest with matching source, binding, implementation,
-compilation-input and membership hashes. Missing required tooling, parse failures and malformed output fail generation;
+compilation-input and membership hashes. Membership and inputs count only files Git can see (tracked or untracked
+but not ignored) with Python-version-independent `**` matching, so a fresh clone, CI and a developer machine agree.
+Toolchain versions are recorded as provenance only: they do not make a matching index stale, and a reader does not
+need a toolchain installed to use current ranges. Missing required tooling, parse failures and malformed output fail generation;
 a valid empty file succeeds. Failure preserves prior tracked content and marks it stale. A recoverable publication
 marker and lock prevent mixed generations from being accepted. Legacy committed indexes remain readable but their
 completeness is unknown until regenerated. Scoped generation is explicitly partial. Keep symbol indexes committed.
@@ -33,10 +42,16 @@ destinations are rejected. MCP `kg_context`, path `kg_hint`, and `kg_blast` supp
 Retrieval receipts record target, actual returned paths, fingerprint, completeness, and discovery exceptions;
 they do not replace judgment or preauthorize edits. New feature runs capture routing and the pre-build graph at G0.
 
-At G7, `reconcile.py --base <recorded-base> --head WORKTREE --plan-snapshot <G0-artifact> --output
-<run>/artifacts/kg-reconciliation.json` verifies actual touched source paths against bindings. Bound, approved-exempt,
+At G7, `reconcile.py --base <recorded-base> --head WORKTREE --plan-snapshot <G0-artifact> --feature F#### --output
+<run>/artifacts/kg-reconciliation.json` verifies actual touched source paths against bindings and scores
+`plan_snapshot.planning_recall`: the share of existing source files the build modified that the pre-build slice named. Bound, approved-exempt,
 unresolved, deleted and renamed paths are explicit. Unresolved touched source blocks new-policy closeout. A Git parent
-alone is not a pre-build plan; planning recall remains unknown without an observed snapshot and independently scored scope.
+alone is not a pre-build plan; planning recall stays null without an observed, hash-verified pre-build snapshot.
+
+`NEBULA_PRODUCT_ROOT` selects the product for shared tooling. A product's own `scripts/kg` command run from
+inside that product refuses an ambient `NEBULA_PRODUCT_ROOT` naming a different product (an explicit
+`--product-root` argument, or running from outside the product, is deliberate and allowed). Do not export it
+globally in a shell profile.
 
 Trusted in-process compile receipts reuse only a successful identical operation in the same run and stage, with complete input and output
 fingerprints. Symbols, decisions, coverage, final validation, approvals and role judgment always execute. Changed source,
@@ -44,7 +59,10 @@ graph, tools, trackers, stage or run invalidate reuse. Failed operations never a
 
 Run context propagates `NEBULA_RUN_ID`, feature, action and gate to subprocesses; explicit CLI identity wins, environment
 is next, and ad-hoc identity is last. Token reports count only identified, deduplicated turns inside the run window.
-Whole-session usage is separately labelled. Unknown attribution yields null cost and inconclusive economics. Byte/character
+When no turn in the window carries a run identity (current Codex and Claude Code transcripts never do) and no other
+run is identified there, the report falls back to all deduplicated turns in the closed run window, labelled
+`closed-window-without-turn-identity` / `window-estimate`; it assumes one run per session during the window and is
+never reported as measured economics. Whole-session usage is separately labelled. Unknown attribution yields null cost and inconclusive economics. Byte/character
 estimates and weighted usage proxies are not billed tokens or dollars. Absence of escalation never establishes task success.
 The offline benchmark compares independently scored tasks and reports retrieval size separately from total economics;
 optional measured model trials require controlled model/cache settings and at least three paired trials.

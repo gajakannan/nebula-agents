@@ -37,41 +37,103 @@ def _safe_file(rel: str) -> Path | None:
     return p if p.is_relative_to(kg.REPO_ROOT.resolve()) and p.is_file() else None
 
 
+# Relevance of a referenced node to the target: the target itself, then what it
+# changes, then what governs it, then what it merely depends on. Lower is closer.
+_FIELD_RANK = {"affects": 1, "uses_schema": 1, "uses_api_contract": 1, "restricted_to_role": 1,
+               "governed_by": 2, "depends_on": 3}
+CODE_SUFFIXES = {".py", ".cs", ".ts", ".tsx", ".js", ".jsx"}
+
+
+def is_test_path(rel: str) -> bool:
+    path = Path(rel)
+    name = path.name.lower()
+    if any(part.lower() in {"test", "tests", "__tests__", "spec", "specs"} or part.endswith(".Tests")
+           for part in path.parts[:-1]):
+        return True
+    return (name.startswith("test_") or name.endswith(("_test.py", ".test.ts", ".test.tsx", ".spec.ts",
+            ".spec.tsx", ".test.js", ".spec.js", "tests.cs", "test.cs")) or name == "conftest.py")
+
+
+def _route_key(route: dict, rank: int, exact: bool, node_size: int) -> tuple:
+    """Closest node first, production before tests, code before docs, then files
+    named explicitly or owned by a narrower node before broad glob members."""
+    rel = route["file"]
+    return (rank, is_test_path(rel), Path(rel).suffix not in CODE_SUFFIXES, not exact, node_size, rel)
+
+
+def _by_priority(symbols: list[dict]) -> list[dict]:
+    """Outermost declarations first, so trimming keeps a class over its methods."""
+    ordered = sorted(symbols, key=lambda s: (s["line"], -s["end_line"], s["id"]))
+    open_ends: list[int] = []
+    depth = {}
+    for symbol in ordered:
+        while open_ends and open_ends[-1] < symbol["line"]:
+            open_ends.pop()
+        depth[symbol["id"]] = len(open_ends)
+        open_ends.append(symbol["end_line"])
+    return sorted(ordered, key=lambda s: (depth[s["id"]], s["line"], s["id"]))
+
+
+def finalize(payload: dict) -> dict:
+    """Present each route's surviving ranges in source order."""
+    for route in payload.get("routes", []):
+        route["symbols"] = sorted(route.get("symbols", []), key=lambda s: (s["line"], s["end_line"], s["id"]))
+    return payload
+
+
 def build_routes(target: str, bundle: dict, *, max_items: int | None = DEFAULT_ITEMS) -> dict:
+    """Routes are ordered by relevance (closest node, production before tests, code
+    before docs); symbols stay in trimming-priority order until `finalize`."""
     if max_items is not None and (not isinstance(max_items, int) or isinstance(max_items, bool) or not 1 <= max_items <= 10_000):
         raise ValueError("max_items must be between 1 and 10000")
     normalized = kg.normalize_target_id(target)
     node = bundle.get("all_nodes", {}).get(normalized)
-    refs = {normalized}
+    node_rank = {normalized: 0}
     if node:
         for field in kg.REF_FIELDS:
-            refs.update(kg.edge_ref_ids(node.get(field, [])))
+            for ref in kg.edge_ref_ids(node.get(field, [])):
+                node_rank[ref] = min(node_rank.get(ref, 9), _FIELD_RANK.get(field, 2))
     else:
         # File-centric routing is deliberately explicit and uses the same binding matcher.
-        refs.update(x["id"] for x in kg.match_bindings_for_path(target, bundle))
+        for match in kg.match_bindings_for_path(target, bundle):
+            node_rank[match["id"]] = 0
+    refs = set(node_rank)
     summary = bundle.get("symbols", {}).get("summary", {})
     status = "complete" if summary.get("extraction_status") == "complete" else "unavailable"
     if status == "complete" and verify_generation(kg.KG_DIR / "extraction-manifest.json", kg.REPO_ROOT):
         status = "stale"
     routes: dict[str, dict] = {}
+    route_rank: dict[str, int] = {}
     source_refs = set()
     gaps = 0
+    exact_paths: set[str] = set()
+    route_size: dict[str, int] = {}
     for nid in sorted(refs):
         n = bundle.get("all_nodes", {}).get(nid, {})
         for rel in [n.get("path"), *n.get("source_docs", [])]:
             if isinstance(rel, str):
                 source_refs.add(rel)
-        for entry in bundle.get("bindings", {}).get(nid, {}).get("declared_paths", []):
+        declared = bundle.get("bindings", {}).get(nid, {}).get("declared_paths", [])
+        node_files = {rel for entry in declared for rel in kg.expand_declared_pattern(entry["pattern"])}
+        for entry in declared:
             expanded = kg.expand_declared_pattern(entry["pattern"])
+            if not kg.has_wildcards(entry["pattern"]):
+                exact_paths.update(expanded)
             if not expanded:
                 gaps += 1
             for rel in expanded:
                 if not _safe_file(rel):
-                    gaps += 1
+                    # A directory matched by `**` is not a missing binding; only an
+                    # escaping or absent path is a gap.
+                    candidate = (kg.REPO_ROOT / rel).resolve()
+                    if not (candidate.is_dir() and candidate.is_relative_to(kg.REPO_ROOT.resolve())):
+                        gaps += 1
                     continue
                 item = routes.setdefault(rel, {"file": rel, "node_ids": [], "symbols": []})
                 if nid not in item["node_ids"]:
                     item["node_ids"].append(nid)
+                route_rank[rel] = min(route_rank.get(rel, 9), node_rank.get(nid, 9))
+                route_size[rel] = min(route_size.get(rel, len(node_files)), len(node_files))
     file_hashes = summary.get("file_hashes", {})
     for rel, item in routes.items():
         path = _safe_file(rel)
@@ -88,12 +150,15 @@ def build_routes(target: str, bundle: dict, *, max_items: int | None = DEFAULT_I
                     item["symbols"].append({"id": symbol["id"], "line": start, "end_line": end})
                 else:
                     status = "partial"
+            item["symbols"] = _by_priority(item["symbols"])
     if gaps or (node is not None and not routes):
         status = "partial" if status == "complete" else status
     payload = {"contract_version": 1, "target": target,
                "status": "complete" if status == "complete" else "partial",
                "complete": status == "complete", "index_completeness": status,
-               "graph_fingerprint": fingerprint(bundle), "routes": [routes[k] for k in sorted(routes)],
+               "graph_fingerprint": fingerprint(bundle),
+               "routes": sorted(routes.values(), key=lambda r: _route_key(
+                   r, route_rank.get(r["file"], 9), r["file"] in exact_paths, route_size.get(r["file"], 0))),
                "source_refs": sorted(source_refs), "omitted": {"routes": 0, "symbols": 0, "source_refs": 0},
                "binding_gaps": gaps, "continuation": None}
     if status != "complete":
@@ -103,20 +168,51 @@ def build_routes(target: str, bundle: dict, *, max_items: int | None = DEFAULT_I
     return limit_items(payload, max_items) if max_items is not None else payload
 
 
-def _omit_one(payload: dict) -> bool:
-    # Preserve useful file routes before optional neighborhood detail.
+def _omit_symbol(payload: dict, *, cap: int, tests: bool | None = None) -> bool:
+    """Drop one lowest-priority range from the least relevant route holding more than `cap`."""
     for route in reversed(payload.get("routes", [])):
-        if route.get("symbols"):
+        if tests is not None and is_test_path(route["file"]) != tests:
+            continue
+        if len(route.get("symbols", [])) > cap:
             route["symbols"].pop()
             payload["omitted"]["symbols"] += 1
             return True
+    return False
+
+
+def _omit_route(payload: dict, *, tests_only: bool, keep: int) -> bool:
+    routes = payload.get("routes", [])
+    for index in range(len(routes) - 1, -1, -1):
+        if len(routes) <= keep:
+            return False
+        if tests_only and not is_test_path(routes[index]["file"]):
+            continue
+        dropped = routes.pop(index)
+        payload["omitted"]["routes"] += 1
+        payload["omitted"]["symbols"] += len(dropped.get("symbols", []))
+        return True
+    return False
+
+
+def _omit_one(payload: dict) -> bool:
+    """Shed detail in an order that keeps the most useful routing: test ranges,
+    then deep ranges, then test files, then least relevant files; source refs and
+    the closest file go last. Routes are already ordered by relevance."""
+    return (_omit_symbol(payload, cap=0, tests=True)
+            or _omit_symbol(payload, cap=10, tests=False)
+            or _omit_route(payload, tests_only=True, keep=1)
+            or _omit_symbol(payload, cap=3, tests=False)
+            or _omit_route(payload, tests_only=False, keep=1)
+            or _omit_symbol(payload, cap=1, tests=False)
+            or _omit_symbol(payload, cap=0, tests=False)
+            or _omit_source_ref(payload)
+            or _omit_route(payload, tests_only=False, keep=0))
+
+
+def _omit_source_ref(payload: dict) -> bool:
     if payload.get("source_refs"):
         payload["source_refs"].pop()
         payload["omitted"]["source_refs"] += 1
-        return True
-    if payload.get("routes"):
-        payload["routes"].pop()
-        payload["omitted"]["routes"] += 1
         return True
     return False
 
@@ -139,12 +235,13 @@ def limit_items(payload: dict, maximum: int) -> dict:
 def serialize_bounded(payload: dict, *, max_output_bytes: int = DEFAULT_BYTES) -> bytes:
     if not isinstance(max_output_bytes, int) or isinstance(max_output_bytes, bool) or not MIN_BYTES <= max_output_bytes <= MAX_BYTES:
         raise ValueError(f"max_output_bytes must be between {MIN_BYTES} and {MAX_BYTES}")
+    # Reordering ranges never changes the encoded size, so measure before finalizing.
     bounded = copy.deepcopy(payload)
     while len(_encode(bounded)) > max_output_bytes:
         if not _omit_one(bounded):
             raise ValueError("budget cannot fit the minimum valid response envelope")
         _partial(bounded)
-    return _encode(bounded)
+    return _encode(finalize(bounded))
 
 
 def summarize(payload: dict, *, max_output_bytes: int = DEFAULT_BYTES, max_items: int = DEFAULT_ITEMS) -> dict:
@@ -202,7 +299,7 @@ def emit_cli(payload: dict, args, *, tool: str = 'routing') -> bool:
     import sys
     try:
         if args.output:
-            result = export(args.output, payload)
+            result = export(args.output, finalize(copy.deepcopy(payload)) if "routes" in payload else payload)
             encoded = _encode(result)
         elif 'routes' in payload:
             encoded = serialize_bounded(payload, max_output_bytes=args.max_output_bytes)

@@ -406,8 +406,30 @@ def select_run_turns(sessions: list, *, run_id: str, start_utc: str, end_utc: st
                 continue
             seen.add(key)
             selected.append(turn)
+    if not selected and excluded["unknown_identity"] and not excluded["different_run"]:
+        # Neither Codex nor Claude Code transcripts carry a Nebula run ID, so strict
+        # selection is always empty. Fall back to the closed run window, labelled as
+        # an estimate: it assumes this run was the only one active in these sessions
+        # during the window, and is never "measurable" economics.
+        selected = _window_turns(sessions, start, end)
+        return selected, {"method": "closed-window-without-turn-identity", "selected_turns": len(selected),
+                          "excluded": excluded, "complete": False, "economics": "window-estimate",
+                          "assumption": "one Nebula run active per session during the run window"}
     return sorted(selected, key=lambda t: t.timestamp), {"method": "explicit-run-identity-and-closed-window", "selected_turns": len(selected), "excluded": excluded,
                  "complete": not excluded["unknown_identity"], "economics": "measurable" if selected and not excluded["unknown_identity"] else "inconclusive"}
+
+
+def _window_turns(sessions: list, start, end) -> list:
+    selected, seen = [], set()
+    for session in sessions:
+        for turn in session.turns:
+            if not start <= turn.timestamp <= end:
+                continue
+            key = (session.tool, turn.session_id or session.path.name, turn.msg_id or turn.timestamp.isoformat())
+            if key not in seen:
+                seen.add(key)
+                selected.append(turn)
+    return sorted(selected, key=lambda t: t.timestamp)
 
 
 def build_report(

@@ -31,7 +31,7 @@ def check(root: Path, *, mcp_available: bool | None = None) -> dict:
                     pattern = entry["pattern"]
                     if Path(pattern).is_absolute() or ".." in Path(pattern).parts:
                         raise ValueError("binding pattern escapes root")
-                    for path in root.glob(pattern):
+                    for path in kg_common.glob_paths(root, pattern):
                         if path.is_file():
                             if path.is_symlink() or not path.resolve().is_relative_to(root):
                                 raise ValueError("binding traverses symlink or escapes root")

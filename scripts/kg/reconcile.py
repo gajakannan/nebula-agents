@@ -39,8 +39,50 @@ def changed_paths(base: str, head: str) -> list[dict]:
     return sorted({x["path"]: x for x in changed}.values(), key=lambda r: r["path"])
 
 
+def _snapshot_documents(files: dict) -> dict[str, dict]:
+    """Load the projections a verified pre-build receipt names; accepts raw YAML copies
+    and the `{"content": ...}` JSON wrappers written by --capture-prebuild."""
+    import yaml
+    docs = {}
+    for rel in files:
+        path = kg.REPO_ROOT / rel
+        name = Path(rel).name
+        if name.endswith(".json"):
+            name, text = name[:-5], json.loads(path.read_text())["content"]
+        else:
+            text = path.read_text()
+        docs[name] = yaml.safe_load(text) or {}
+    return docs
+
+
+def planning_recall(docs: dict[str, dict], feature_id: str, records: list[dict]) -> dict:
+    """Share of existing source files the build modified that the plan-time slice
+    (the feature's and its stories' references, resolved through pre-build bindings)
+    already pointed to. New files are excluded: no slice can name them in advance."""
+    import fnmatch
+    fid = kg.normalize_target_id(feature_id)
+    mappings = docs.get("feature-mappings.yaml", {})
+    feature = next((f for f in mappings.get("features", []) if f.get("id") == fid), None)
+    if feature is None:
+        return {"planning_recall": None, "reason": f"{fid} is absent from the pre-build graph"}
+    owners = [feature, *(s for s in mappings.get("stories", []) if s.get("feature") == fid)]
+    slice_ids = {fid, *(o.get("id") for o in owners)}
+    for owner in owners:
+        for field in kg.REF_FIELDS:
+            slice_ids.update(kg.edge_ref_ids(owner.get(field, []) or []))
+    patterns = sorted({entry["pattern"] for item in docs.get("code-index.yaml", {}).get("node_bindings", [])
+                       if item.get("id") in slice_ids for entry in kg._collect_patterns(item.get("paths", {}))})
+    existing = sorted({r.get("previous_path") or r["path"] for r in records if r.get("change") in {"M", "R", "D", "T"}})
+    covered = [rel for rel in existing if any(fnmatch.fnmatch(rel, pattern) for pattern in patterns)]
+    return {"planning_recall": round(len(covered) / len(existing), 4) if existing else None,
+            "existing_files_modified": len(existing), "covered_by_slice": len(covered),
+            "missed": [rel for rel in existing if rel not in covered],
+            "reason": None if existing else "no existing source file was modified"}
+
+
 def build_inventory(base: str, head: str, bundle: dict, *, plan_snapshot: str | None,
-                    dispositions: dict | None = None, source_roots=SOURCE_ROOTS) -> dict:
+                    dispositions: dict | None = None, source_roots=SOURCE_ROOTS,
+                    feature_id: str | None = None) -> dict:
     if head != "WORKTREE":
         raise ValueError("reconciliation verifies current source; --head must be WORKTREE")
     records, errors = [], []
@@ -98,7 +140,14 @@ def build_inventory(base: str, head: str, bundle: dict, *, plan_snapshot: str | 
                     valid = valid and hashlib.sha256(source.read_bytes()).hexdigest() == expected
                 if valid:
                     snapshot["confidence"] = "recorded-pre-build"
-    return {"contract_version": 1, "base": base, "head": head, "graph_fingerprint": fingerprint(bundle),
+                    if feature_id:
+                        recall = planning_recall(_snapshot_documents(files), feature_id, records)
+                        snapshot["planning_recall"] = recall.pop("planning_recall")
+                        snapshot["planning_recall_detail"] = recall
+                    else:
+                        snapshot["planning_recall_detail"] = {"reason": "pass --feature to score the plan-time slice"}
+    return {"contract_version": 1, "base": base, "head": head, "feature_id": feature_id,
+            "graph_fingerprint": fingerprint(bundle),
             "source_roots": list(source_roots), "source_suffixes": sorted(SOURCE_SUFFIXES),
             "plan_snapshot": snapshot, "paths": records, "errors": errors, "complete": not errors}
 
@@ -113,7 +162,8 @@ def verify_inventory(inventory: dict, bundle: dict, *, expected_base: str | None
         return ["reconciliation base does not match the run SCM base"]
     dispositions = {r["path"]: r for r in inventory.get("paths", []) if r.get("disposition") == "exempt"}
     actual = build_inventory(inventory["base"], inventory["head"], bundle,
-        plan_snapshot=inventory.get("plan_snapshot", {}).get("reference"), dispositions=dispositions)
+        plan_snapshot=inventory.get("plan_snapshot", {}).get("reference"), dispositions=dispositions,
+        feature_id=inventory.get("feature_id"))
     if actual["paths"] != inventory.get("paths") or actual["errors"] != inventory.get("errors"):
         return ["reconciliation differs from actual changed source paths/bindings"]
     errors = list(inventory.get("errors", []))
@@ -169,6 +219,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--plan-snapshot")
     parser.add_argument("--dispositions", type=Path)
+    parser.add_argument("--feature", help="Feature ID (F####) whose plan-time slice is scored against the build")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
@@ -179,7 +230,8 @@ def main() -> int:
         if not args.base or not args.head:
             parser.error("--base and --head are required for reconciliation")
         dispositions = json.loads(args.dispositions.read_text()) if args.dispositions else None
-        result = build_inventory(args.base, args.head, kg.load_bundle(), plan_snapshot=args.plan_snapshot, dispositions=dispositions)
+        result = build_inventory(args.base, args.head, kg.load_bundle(), plan_snapshot=args.plan_snapshot,
+                                 dispositions=dispositions, feature_id=args.feature)
         print(json.dumps(export(args.output, result) if args.output else result, indent=2))
         return 0 if result["complete"] else 1
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:

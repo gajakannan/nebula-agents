@@ -12,6 +12,8 @@ import subprocess
 _TRUSTED: dict[tuple[str, str], list[dict]] = {}
 
 ELIGIBLE = {"kg-compile", "kg-compile-closeout", "kg-compile-post-approval"}
+_UNWALKED = {".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cache",
+             ".ruff_cache", ".kg-state"}
 # Symbols/coverage/decisions remain ineligible until their full volatile dependencies
 # have an independently tested fingerprint. Final validation is never eligible.
 
@@ -36,14 +38,16 @@ def compile_fingerprint(root: Path, argv: list[str]) -> tuple[str, dict[str, str
         inputs[".gitattributes"] = _digest(root / ".gitattributes")
         # Compiler reference validation and overlap analysis depend on existence
         # outside the shard tree. This is path membership, not a source-content scan.
+        # Dependency/tool caches never hold bound paths; walking them made reuse
+        # impossible (their symlinks) and slow. A symlink elsewhere is recorded by
+        # its target, so retargeting it still invalidates the fingerprint.
         membership = []
         for parent, dirs, names in os.walk(root):
-            dirs[:] = sorted(d for d in dirs if d != ".git")
+            dirs[:] = sorted(d for d in dirs if d not in _UNWALKED)
             for name in [*dirs, *sorted(names)]:
                 p = Path(parent) / name
-                if p.is_symlink():
-                    return None
-                membership.append(str(p.relative_to(root)))
+                rel = str(p.relative_to(root))
+                membership.append(f"{rel} -> {os.readlink(p)}" if p.is_symlink() else rel)
         git = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
         outputs = {}
         for name in ["canonical-nodes.yaml", "feature-mappings.yaml", "code-index.yaml", "solution-ontology.yaml"]:

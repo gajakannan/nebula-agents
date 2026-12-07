@@ -6,7 +6,7 @@
 **Feature Name:** Knowledge Graph Reliability and Efficient Retrieval
 **Priority:** High
 **Phase:** MVP
-**Status:** Approved for implementation — Phase A and Phase B user approval on 2026-12-05
+**Status:** Archived - accepted and delivered 2026-12-06 (Phase A/B approved 2026-12-05; G4 approved 2026-12-06)
 **Author:** Product Manager role
 **Date:** 2026-12-02
 
@@ -48,14 +48,14 @@ Desired behavior is query → inspect relevant authoritative source/ranges → n
 
 ## Acceptance Criteria Overview
 
-- [ ] Required extraction failures block fresh-index acceptance and cannot poison caches.
-- [ ] Initial routing returns useful files/ranges plus honest gaps with bounded CLI/MCP output.
-- [ ] Plans connect existing modified semantics and retain proposed future paths separately.
-- [ ] Reconciliation verifies actual matching paths and explicit dispositions; report assertions are testable.
-- [ ] Events and usage identify runs/outcomes, distinguish estimates, and isolate run windows.
-- [ ] Identical-stage generation reuse is invalidated by every declared dependency change and never substitutes for approval/final freshness.
-- [ ] Paired discovery tasks preserve accuracy; cost statements include maintenance, limitations and observed reuse.
-- [ ] Cold-checkout compatibility, migration, rollback and staged consumer adoption are documented and tested.
+- [x] Required extraction failures block fresh-index acceptance and cannot poison caches.
+- [x] Initial routing returns useful files/ranges plus honest gaps with bounded CLI/MCP output.
+- [x] Plans connect existing modified semantics and retain proposed future paths separately.
+- [x] Reconciliation verifies actual matching paths and explicit dispositions; report assertions are testable.
+- [x] Events and usage identify runs/outcomes, distinguish estimates, and isolate run windows.
+- [x] Identical-stage generation reuse is invalidated by every declared dependency change and never substitutes for approval/final freshness.
+- [x] Paired discovery tasks preserve accuracy; cost statements include maintenance, limitations and observed reuse.
+- [x] Cold-checkout compatibility, migration, rollback and staged consumer adoption are documented and tested.
 
 ## UX / Screens
 
@@ -122,4 +122,4 @@ Reliability and accuracy targets above pass. The route fixture uses existing sym
 
 ## Rollout & Enablement
 
-Use Now/Next/Later for sequencing: proposed **Next**, alongside existing framework hardening without changing the current runtime roadmap. Deliver S0001 first, S0002 next, S0003/S0005 with fixtures, S0004 after planning integration, S0006 after telemetry, then S0007/S0008. Compact view is opt-in during compatibility testing. Promotion requires independent accuracy evidence and PM review of measured/inconclusive economics. Planning was approved on 2026-12-05; implementation, default promotion and delivered status are not implied by that approval.
+Use Now/Next/Later for sequencing: proposed **Next**, alongside existing framework hardening without changing the current runtime roadmap. Deliver S0001 first, S0002 next, S0003/S0005 with fixtures, S0004 after planning integration, S0006 after telemetry, then S0007/S0008. Compact view is opt-in during compatibility testing. Promotion requires independent accuracy evidence and PM review of measured/inconclusive economics. Planning was approved on 2026-12-05 and implementation was accepted at G4 on 2026-12-06. Default promotion of the routing view still requires an explicit PM decision.

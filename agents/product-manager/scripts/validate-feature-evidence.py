@@ -3608,6 +3608,15 @@ def validate_kg_inventory(row, manifest, run_folder, stage, result) -> None:
         try:
             import importlib.util
             kg_path = result.product_root / "scripts/kg"
+            if not (kg_path / "reconcile.py").is_file():
+                # A consumer that bumps its framework pin before adopting the F0010 KG
+                # tooling is still verified, by the framework's reconciler against the
+                # consumer's own graph, instead of failing on a missing script.
+                kg_path = FRAMEWORK_ROOT / "scripts/kg"
+                result.add_warning("kg_inventory_framework_reconciler",
+                    "Product has no scripts/kg/reconcile.py; verified with the framework copy. "
+                    "Adopt the F0010 KG tooling (agents/templates/kg-adoption-template.md).",
+                    feature=row.feature_id, run_id=manifest.get("run_id"))
             sys.path.insert(0, str(kg_path))
             spec = importlib.util.spec_from_file_location("feature_kg_reconcile", kg_path / "reconcile.py")
             module = importlib.util.module_from_spec(spec)

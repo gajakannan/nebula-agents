@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import tempfile
 import shutil
+import subprocess
 from typing import Literal
 
 CONTRACT_VERSION = "1"
@@ -92,6 +93,54 @@ def publication_lock(state_dir: Path):
             yield
         finally:
             fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+TOOLCHAINS = {"python3", "node", "dotnet"}
+EXCLUDED_PARTS = {"node_modules", ".venv", "venv", "bin", "obj", "__pycache__"}
+
+
+def git_visible_files(root: Path) -> set[str] | None:
+    """Tracked plus untracked-but-not-ignored files, or None outside a Git checkout.
+
+    Ignored local artifacts (egg-info, build output) differ between a developer
+    machine and a fresh clone, so they must not decide index freshness."""
+    try:
+        result = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others",
+                                 "--exclude-standard"], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if result.returncode != 0:
+        return None
+    return {p for p in result.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+
+
+def is_visible(rel: str, visible: set[str] | None) -> bool:
+    return not EXCLUDED_PARTS & set(Path(rel).parts) and (visible is None or rel in visible)
+
+
+def membership(root: Path, pattern: str, visible: set[str] | None = None) -> list[str]:
+    """Files a binding pattern selects, identical on every Python version and checkout."""
+    from kg_common import glob_paths
+    root = root.resolve()
+    if visible is None:
+        visible = git_visible_files(root)
+    return sorted(rel for rel in (p.relative_to(root).as_posix() for p in glob_paths(root, pattern) if p.is_file())
+                  if is_visible(rel, visible))
+
+
+def toolchain_version(name: str) -> str | None:
+    """Human-readable version for the manifest's provenance record."""
+    if name not in TOOLCHAINS:
+        raise ValueError(f"unknown toolchain {name}")
+    executable = shutil.which(name)
+    if not executable:
+        return None
+    try:
+        result = subprocess.run([executable, "--version"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    text = (result.stdout or result.stderr).strip().splitlines()
+    return text[0][:80] if result.returncode == 0 and text else None
 
 
 TRACKED = {"planning-mds/knowledge-graph/symbol-index.yaml",
@@ -188,19 +237,17 @@ def verify_generation(manifest: Path, root: Path) -> list[str]:
         errors = []
         if receipt.get("implementation") is not None and receipt["implementation"] != implementation_identity():
             errors.append("extraction implementation changed")
-        for name, expected in receipt.get("toolchains", {}).items():
-            if name not in {"python3", "node", "dotnet"}:
+        # Toolchain versions are provenance, not freshness: identical source parsed by
+        # the pinned extractor packages yields the same ranges on any machine, and a
+        # reader does not need the toolchain installed to use a current index.
+        for name in receipt.get("toolchains", {}):
+            if name not in TOOLCHAINS:
                 return ["invalid extraction toolchain identity"]
-            executable = shutil.which(name)
-            if not executable or hashlib.sha256(Path(executable).read_bytes()).hexdigest() != expected:
-                errors.append(f"extraction toolchain changed or unavailable: {name}")
+        visible = git_visible_files(root)
         for pattern, expected in receipt.get("memberships", {}).items():
             if Path(pattern).is_absolute() or ".." in Path(pattern).parts:
                 return ["invalid extraction membership pattern"]
-            actual = sorted(p.relative_to(root).as_posix() for p in root.glob(pattern)
-                            if p.is_file() and not any(x in p.parts for x in
-                            ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"]))
-            if actual != expected:
+            if membership(root, pattern, visible) != expected:
                 errors.append(f"extraction membership changed: {pattern}")
         for rel, expected in {**receipt["outputs"], **receipt.get("inputs", {})}.items():
             p = (root / rel).resolve()

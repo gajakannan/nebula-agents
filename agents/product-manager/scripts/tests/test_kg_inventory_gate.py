@@ -55,6 +55,16 @@ def test_dated_inventory_gate_uses_explicit_root_and_rejects_forged_or_excluded_
     assert not check({**manifest, "contract_effective_date": "2026-07-11"}).errors
     path.write_text(json.dumps(inventory))
     assert check({**manifest, "scm": {"base_ref": "not-a-revision"}}).errors
+    # A consumer that bumped its framework pin before adopting the KG tooling is
+    # verified with the framework reconciler rather than blocked at G7.
+    tool.unlink()
+    with kg.selected_root(tmp_path):
+        path.write_text(json.dumps(reconcile.build_inventory(base, "WORKTREE", kg.load_bundle(), plan_snapshot=None)))
+    fallback = check()
+    assert not fallback.errors
+    assert [w.rule_id for w in fallback.warnings] == ["kg_inventory_framework_reconciler"]
+    shutil.copy(ROOT / "scripts/kg/reconcile.py", tool)
+    path.write_text(json.dumps(inventory))
     docs["feature-mappings.yaml"] = {"features": [], "coverage": {"excluded_features": [{"id": "feature:F0001"}]}}
     (graph_dir / "feature-mappings.yaml").write_text(json.dumps(docs["feature-mappings.yaml"]))
     with kg.selected_root(tmp_path):

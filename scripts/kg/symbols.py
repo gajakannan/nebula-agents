@@ -25,7 +25,8 @@ import subprocess
 import sys
 import tempfile
 from extraction_contract import (CONTRACT_VERSION, ExtractionError, ExtractionResult, cache_identity,
-                                 digest, publication_lock, publish_generation, recover_generation, mark_stale, implementation_identity)
+                                 digest, publication_lock, publish_generation, recover_generation, mark_stale, implementation_identity,
+                                 git_visible_files, is_visible, membership, toolchain_version)
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -1349,22 +1350,23 @@ def build_symbol_bundle(
     generation_inputs = {}
     memberships = {}
     toolchains = {}
+    visible = git_visible_files(REPO_ROOT)
     for binding in bundle.get("bindings", {}).values():
         for entry in binding.get("declared_paths", []):
             pattern = entry["pattern"]
             if Path(pattern).is_absolute() or ".." in Path(pattern).parts:
                 raise ExtractionError("binding pattern escapes product root")
-            memberships[pattern] = sorted(p.relative_to(REPO_ROOT).as_posix() for p in REPO_ROOT.glob(pattern)
-                if p.is_file() and not any(x in p.parts for x in ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"]))
+            memberships[pattern] = membership(REPO_ROOT, pattern, visible)
 
     for lang, extractor in extractors.items():
         file_map = work.get(lang) or {}
         if not file_map:
             continue
         files = list(file_map.keys())
-        executable = shutil.which({"python": "python3", "typescript": "node", "csharp": "dotnet"}[lang])
-        if executable:
-            toolchains[{"python": "python3", "typescript": "node", "csharp": "dotnet"}[lang]] = hash_file(Path(executable))
+        tool = {"python": "python3", "typescript": "node", "csharp": "dotnet"}[lang]
+        version = toolchain_version(tool)
+        if version:
+            toolchains[tool] = version
         file_to_node = {
             path.relative_to(REPO_ROOT).as_posix(): node_id
             for path, node_id in file_map.items()
@@ -1374,14 +1376,12 @@ def build_symbol_bundle(
         )
         compilation_inputs = sorted(set(files) | {p for r in getattr(extractor, "compilation_roots", [])
                                    for p in (REPO_ROOT / r).rglob("*")
-                                   if p.is_file()
-                                   and not any(x in p.parts for x in ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"])})
+                                   if p.is_file() and is_visible(p.relative_to(REPO_ROOT).as_posix(), visible)})
         for path in compilation_inputs:
             require_source_path(path)
         for root in getattr(extractor, "compilation_roots", []):
             pattern = root.rstrip("/") + "/**/*"
-            memberships[pattern] = sorted(p.relative_to(REPO_ROOT).as_posix() for p in REPO_ROOT.glob(pattern)
-                if p.is_file() and not any(x in p.parts for x in ["node_modules", ".venv", "venv", "bin", "obj", "__pycache__"]))
+            memberships[pattern] = membership(REPO_ROOT, pattern, visible)
         implementation = [Path(__file__), Path(__file__).with_name("extraction_contract.py")]
         command = getattr(extractor, "command", [])
         for arg in command:
@@ -1392,7 +1392,9 @@ def build_symbol_bundle(
         if extractor_root:
             implementation.extend(p for p in extractor_root.iterdir() if p.is_file())
         for path in [*compilation_inputs, *implementation]:
-            if path.is_relative_to(REPO_ROOT):
+            # Ignored build output (the compiled C# extractor) differs per machine;
+            # its tracked source and project files already identify the extractor.
+            if path.is_relative_to(REPO_ROOT) and is_visible(path.relative_to(REPO_ROOT).as_posix(), visible):
                 generation_inputs[path.relative_to(REPO_ROOT).as_posix()] = hash_file(path)
         extractor.compilation_digest = digest({
             "files": {str(p.relative_to(REPO_ROOT)): hash_file(p) for p in compilation_inputs},

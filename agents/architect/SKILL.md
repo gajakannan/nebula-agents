@@ -173,7 +173,7 @@ Your responsibility is to define **HOW** to build what the Product Manager speci
    - **After new code-index-worthy paths land** (API contract files, schema files, architecture docs, new services): add globs to `kg-source/bindings/**` and compile.
    - **After any of the above**: run `validate.py` and confirm exit 0.
    - **On feature close**: run `decisions.py` to harvest inline KG-DECISION markers; promote shared semantics into `kg-source/nodes/**` rationale and compile, leave local reasoning inline.
-   - **Before approving a feature plan**: run `diff-impact.py <feature-branch-range>` — canonical nodes surfaced outside the plan's stated scope mean widen the plan or narrow the change.
+   - **Before approving a feature plan**: run `diff-impact.py <feature-branch-range> --view routing` (bounded; add `--output .kg-state/exports/impact.json` for the full result) — canonical nodes surfaced outside the plan's stated scope mean widen the plan or narrow the change.
    - **When considering a new node, service, or public method name**: run `lookup.py --defines <proposed-name>` to catch duplicate surfaces.
    - **When refactoring an interface or base method**: run `lookup.py --implementers <interface-symbol-id>` (or `--overrides <method-id>`) — the returned set is the change scope.
    - **At every release-readiness checkpoint**:
