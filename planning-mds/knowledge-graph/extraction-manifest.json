@@ -171,7 +171,7 @@
     "scripts/kg/tests/test_decompile.py": "74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff",
     "scripts/kg/tests/test_eval_source.py": "697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153",
     "scripts/kg/tests/test_extraction_contract.py": "48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46",
-    "scripts/kg/tests/test_f0010_review_fixes.py": "3c2581f4e14ae67bb165ee4de98110e251f873f81c442dab88135506f157bf85",
+    "scripts/kg/tests/test_f0010_review_fixes.py": "911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e",
     "scripts/kg/tests/test_kg_usage.py": "fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5",
     "scripts/kg/tests/test_lookup_tier.py": "74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14",
     "scripts/kg/tests/test_mcp_server.py": "bfa17587a429388e528df3b19cfa1c173abc4240b2a66640a9eb908f3162baf0",
@@ -194,7 +194,7 @@
     "scripts/kg/ts-symbols/package.json": "17941f6538da397a86ba5f3d22aa738e7487b5e3d6d0b6b677d3d24b20abf849",
     "scripts/kg/ts-symbols/pnpm-lock.yaml": "8d0c33c20fbe1eb401059bba878a07a44651a6222068dbe3cec000c3563385bb",
     "scripts/kg/ts-symbols/pnpm-workspace.yaml": "bb7b2a72f2bda4cca4cee52d02063bf99671e295d1d26f2533b6871febd7416e",
-    "scripts/kg/validate.py": "838793d3645500c9892fc721f83873287aa895884bbc1a0b66ed20429be3a1bf",
+    "scripts/kg/validate.py": "dca60c11113ad3f07d4570bfaa63f86ec20c93e275b66c381dae230ac8354d29",
     "scripts/kg/workstate.py": "31625725e2edea123e087371863d6e2b3809e39197681e0e107647267f1172dc"
   },
   "memberships": {
@@ -797,7 +797,7 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "30b04b84847fa4bfcf1c81eeb1165f88f5103269a8735cd2ee4e29743a762071",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "d83dde88239754dd4e11339dd48c1286bac86b26211e8b85be5867c22b6d3e72",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",

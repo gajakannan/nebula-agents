@@ -147,3 +147,19 @@ def test_target_specific_node_outranks_one_every_feature_shares(ranked):
     files = [r["file"] for r in routing.build_routes("F0001", ranked, max_items=None)["routes"]]
     assert files.index("src/core.py") < files.index("shared/auth.py")
     assert files.index("src/zeta.py") < files.index("shared/auth.py")
+
+
+def test_coverage_hashes_ignore_git_ignored_local_artifacts(tmp_path, monkeypatch):
+    import validate
+    (tmp_path / "app/__pycache__").mkdir(parents=True)
+    (tmp_path / "app/main.py").write_text("x = 1\n")
+    (tmp_path / "app/__pycache__/main.cpython-314.pyc").write_bytes(b"\0")
+    (tmp_path / "app/local.log").write_text("noise\n")
+    (tmp_path / ".gitignore").write_text("*.log\n")
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(validate, "REPO_ROOT", tmp_path)
+    entry = validate.build_freshness_entry(["app"])
+    assert entry["source_paths"] == ["app/main.py"]
+    (tmp_path / "app/__pycache__/main.cpython-314.pyc").unlink()
+    (tmp_path / "app/local.log").unlink()
+    assert validate.build_freshness_entry(["app"])["source_hash"] == entry["source_hash"]

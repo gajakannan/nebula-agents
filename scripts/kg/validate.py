@@ -172,6 +172,18 @@ def validate_rationale_entry(
         report.error(f"Rationale entry on {node_id} (adr: {adr_ref}) is missing 'summary' field")
 
 
+_VISIBLE_CACHE: dict[Path, set[str] | None] = {}
+
+
+def _visible(rel: str) -> bool:
+    """Ignored local artifacts (bytecode, build output) exist on one machine and not
+    in a fresh clone, so they must not feed content hashes that CI compares."""
+    from extraction_contract import git_visible_files, is_visible
+    if REPO_ROOT not in _VISIBLE_CACHE:
+        _VISIBLE_CACHE[REPO_ROOT] = git_visible_files(REPO_ROOT)
+    return is_visible(rel, _VISIBLE_CACHE[REPO_ROOT])
+
+
 def iter_existing_files(paths: Iterable[str]) -> list[Path]:
     files: list[Path] = []
     seen: set[str] = set()
@@ -186,13 +198,13 @@ def iter_existing_files(paths: Iterable[str]) -> list[Path]:
             nested = sorted(path for path in candidate.rglob("*") if path.is_file())
             for path in nested:
                 rel = path.relative_to(REPO_ROOT).as_posix()
-                if rel not in seen:
+                if rel not in seen and _visible(rel):
                     seen.add(rel)
                     files.append(path)
             continue
 
         rel = candidate.relative_to(REPO_ROOT).as_posix()
-        if rel not in seen:
+        if rel not in seen and _visible(rel):
             seen.add(rel)
             files.append(candidate)
 

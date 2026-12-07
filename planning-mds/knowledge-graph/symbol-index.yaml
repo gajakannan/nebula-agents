@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-07T02:36:29+00:00'
+generated_at: '2026-12-07T02:42:19+00:00'
 summary:
-  total_symbols: 2569
+  total_symbols: 2571
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -34,7 +34,7 @@ summary:
     scripts/kg/telemetry_rotate.py: 116054e6c890edd98724e02a220d6fffe64a8ff24dda71da8fc4dd24ba22b9a3
     scripts/kg/tracker_gen.py: a1d9531ee43d2b336c7abbd248f09d9e1ce6ce1a26c0da6d3100a814fece6e34
     scripts/kg/tracker_merge.py: 9b848af8fcfb1b6520ca77e22916b96efd276150bef5279242c5d7efcf8793cd
-    scripts/kg/validate.py: 838793d3645500c9892fc721f83873287aa895884bbc1a0b66ed20429be3a1bf
+    scripts/kg/validate.py: dca60c11113ad3f07d4570bfaa63f86ec20c93e275b66c381dae230ac8354d29
     scripts/kg/workstate.py: 31625725e2edea123e087371863d6e2b3809e39197681e0e107647267f1172dc
     scripts/kg/tests/conftest.py: 8b4e2e616b5e5b1e89a9ba255382d013c91fdbc6ec6550ae7b8358be376b0a40
     scripts/kg/tests/fixtures/value-benchmark/src/auth.py: 2f230a8568e627c035736a74ff8053db94b44b49eb72320fc43e86cf22ca77f6
@@ -49,7 +49,7 @@ summary:
     scripts/kg/tests/test_decompile.py: 74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff
     scripts/kg/tests/test_eval_source.py: 697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153
     scripts/kg/tests/test_extraction_contract.py: 48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46
-    scripts/kg/tests/test_f0010_review_fixes.py: 3c2581f4e14ae67bb165ee4de98110e251f873f81c442dab88135506f157bf85
+    scripts/kg/tests/test_f0010_review_fixes.py: 911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e
     scripts/kg/tests/test_kg_usage.py: fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5
     scripts/kg/tests/test_lookup_tier.py: 74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14
     scripts/kg/tests/test_mcp_server.py: bfa17587a429388e528df3b19cfa1c173abc4240b2a66640a9eb908f3162baf0
@@ -187,8 +187,8 @@ summary:
       cached: 1
     csharp:
       files: 2
-      parsed: 2
-      cached: 0
+      parsed: 0
+      cached: 2
   disambiguated_ids: 8
   compilation_roots_by_language:
     python: []
@@ -316,6 +316,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:merge3.run-full-validate
   - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.run-lookup
+  - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-coverage-hashes-ignore-git-ignored-local-artifacts
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-returns-unmapped-payload
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-unset-preserves-legacy-error
   - symbol:capability-compiled-kg-projection:test-mcp-server.run-cli
@@ -2259,6 +2260,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:extraction-contract.membership
   - symbol:capability-compiled-kg-projection:extraction-contract.verify-generation
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
+  - symbol:capability-compiled-kg-projection:validate.visible
   callees:
   - symbol:capability-compiled-kg-projection:benchmark.run
 - id: symbol:capability-compiled-kg-projection:extraction-contract.implementation-identity
@@ -2289,6 +2291,7 @@ symbols:
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.membership
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
+  - symbol:capability-compiled-kg-projection:validate.visible
   callees: []
 - id: symbol:capability-compiled-kg-projection:extraction-contract.mark-stale
   node: capability:compiled-kg-projection
@@ -8903,6 +8906,22 @@ symbols:
   callees:
   - symbol:capability-compiled-kg-projection:routing.build-routes
   - symbol:capability-compiled-kg-projection:routing.serialize-bounded
+- id: symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-coverage-hashes-ignore-git-ignored-local-artifacts
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_coverage_hashes_ignore_git_ignored_local_artifacts
+  file: scripts/kg/tests/test_f0010_review_fixes.py
+  line: 152
+  signature: def test_coverage_hashes_ignore_git_ignored_local_artifacts(tmp_path,
+    monkeypatch)
+  visibility: public
+  language: python
+  end_line: 165
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:benchmark.run
+  - symbol:capability-compiled-kg-projection:validate.build-freshness-entry
 - id: symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-directories-matched-by-globstar-are-not-binding-gaps
   node: capability:compiled-kg-projection
   kind: function
@@ -12705,14 +12724,14 @@ symbols:
   kind: function
   name: build_coverage_report
   file: scripts/kg/validate.py
-  line: 231
+  line: 243
   signature: 'def build_coverage_report(bundle: dict[str, Any], mapped_feature_paths:
     set[str], excluded_paths: set[str], uncovered: list[str], symbol_summary: dict[str,
     Any] | None=None, decisions_summary: dict[str, Any] | None=None, hotspot_signals:
     dict[str, dict[str, Any]] | None=None)'
   visibility: public
   language: python
-  end_line: 327
+  end_line: 339
   callers:
   - symbol:capability-compiled-kg-projection:validate.main
   callees:
@@ -12723,12 +12742,13 @@ symbols:
   kind: function
   name: build_freshness_entry
   file: scripts/kg/validate.py
-  line: 220
+  line: 232
   signature: 'def build_freshness_entry(source_paths: Iterable[str])'
   visibility: public
   language: python
-  end_line: 228
+  end_line: 240
   callers:
+  - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-coverage-hashes-ignore-git-ignored-local-artifacts
   - symbol:capability-compiled-kg-projection:validate.build-coverage-report
   callees:
   - symbol:capability-compiled-kg-projection:validate.digest-files
@@ -12739,11 +12759,11 @@ symbols:
   kind: function
   name: digest_files
   file: scripts/kg/validate.py
-  line: 202
+  line: 214
   signature: 'def digest_files(paths: Iterable[Path])'
   visibility: public
   language: python
-  end_line: 210
+  end_line: 222
   callers:
   - symbol:capability-compiled-kg-projection:validate.build-freshness-entry
   callees: []
@@ -12752,25 +12772,26 @@ symbols:
   kind: function
   name: iter_existing_files
   file: scripts/kg/validate.py
-  line: 175
+  line: 187
   signature: 'def iter_existing_files(paths: Iterable[str])'
   visibility: public
   language: python
-  end_line: 199
+  end_line: 211
   callers:
   - symbol:capability-compiled-kg-projection:validate.build-freshness-entry
   callees:
   - symbol:capability-compiled-kg-projection:kg-common.normalize-repo-path
+  - symbol:capability-compiled-kg-projection:validate.visible
 - id: symbol:capability-compiled-kg-projection:validate.latest-modified-date
   node: capability:compiled-kg-projection
   kind: function
   name: latest_modified_date
   file: scripts/kg/validate.py
-  line: 213
+  line: 225
   signature: 'def latest_modified_date(paths: Iterable[Path])'
   visibility: public
   language: python
-  end_line: 217
+  end_line: 229
   callers:
   - symbol:capability-compiled-kg-projection:validate.build-freshness-entry
   callees: []
@@ -12779,11 +12800,11 @@ symbols:
   kind: function
   name: main
   file: scripts/kg/validate.py
-  line: 936
+  line: 948
   signature: def main()
   visibility: public
   language: python
-  end_line: 1348
+  end_line: 1360
   callers:
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
@@ -12856,11 +12877,11 @@ symbols:
   kind: function
   name: _matches_any_glob
   file: scripts/kg/validate.py
-  line: 786
+  line: 798
   signature: 'def _matches_any_glob(path: str, patterns: Iterable[str])'
   visibility: private
   language: python
-  end_line: 787
+  end_line: 799
   callers:
   - symbol:capability-compiled-kg-projection:validate.validate-coverage-gaps
   callees: []
@@ -12869,11 +12890,11 @@ symbols:
   kind: function
   name: normalize_adr_ref
   file: scripts/kg/validate.py
-  line: 588
+  line: 600
   signature: 'def normalize_adr_ref(value: str)'
   visibility: public
   language: python
-  end_line: 592
+  end_line: 604
   callers:
   - symbol:capability-compiled-kg-projection:validate.validate-decision-index
   callees: []
@@ -12882,11 +12903,11 @@ symbols:
   kind: function
   name: parse_casbin_policy_pairs
   file: scripts/kg/validate.py
-  line: 393
+  line: 405
   signature: 'def parse_casbin_policy_pairs(policy_path: Path)'
   visibility: public
   language: python
-  end_line: 403
+  end_line: 415
   callers:
   - symbol:capability-compiled-kg-projection:validate.validate-casbin-drift
   callees: []
@@ -12895,11 +12916,11 @@ symbols:
   kind: function
   name: parse_casbin_role_map
   file: scripts/kg/validate.py
-  line: 406
+  line: 418
   signature: 'def parse_casbin_role_map(policy_path: Path)'
   visibility: public
   language: python
-  end_line: 419
+  end_line: 431
   callers:
   - symbol:capability-compiled-kg-projection:validate.validate-casbin-drift
   callees: []
@@ -12908,11 +12929,11 @@ symbols:
   kind: function
   name: regenerate_decisions
   file: scripts/kg/validate.py
-  line: 922
+  line: 934
   signature: def regenerate_decisions()
   visibility: public
   language: python
-  end_line: 933
+  end_line: 945
   callers:
   - symbol:capability-compiled-kg-projection:validate.main
   callees:
@@ -12922,11 +12943,11 @@ symbols:
   kind: function
   name: regenerate_symbols
   file: scripts/kg/validate.py
-  line: 908
+  line: 920
   signature: def regenerate_symbols()
   visibility: public
   language: python
-  end_line: 919
+  end_line: 931
   callers:
   - symbol:capability-compiled-kg-projection:validate.main
   callees:
@@ -12936,12 +12957,12 @@ symbols:
   kind: function
   name: validate_casbin_drift
   file: scripts/kg/validate.py
-  line: 439
+  line: 451
   signature: 'def validate_casbin_drift(report: ValidationReport, bundle: dict[str,
     Any])'
   visibility: public
   language: python
-  end_line: 502
+  end_line: 514
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-validate
   - symbol:capability-compiled-kg-projection:validate.main
@@ -12956,12 +12977,12 @@ symbols:
   kind: function
   name: validate_coverage_gaps
   file: scripts/kg/validate.py
-  line: 790
+  line: 802
   signature: 'def validate_coverage_gaps(report: ValidationReport, *, excludes: tuple[str,
     ...], as_errors: bool)'
   visibility: public
   language: python
-  end_line: 844
+  end_line: 856
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-validate
   - symbol:capability-compiled-kg-projection:validate.main
@@ -12973,12 +12994,12 @@ symbols:
   kind: function
   name: validate_decision_index
   file: scripts/kg/validate.py
-  line: 642
+  line: 654
   signature: 'def validate_decision_index(report: ValidationReport, bundle: dict[str,
     Any], *, required: bool=False)'
   visibility: public
   language: python
-  end_line: 731
+  end_line: 743
   callers:
   - symbol:capability-compiled-kg-projection:validate.main
   callees:
@@ -13010,12 +13031,12 @@ symbols:
   kind: function
   name: validate_external_memory_drift
   file: scripts/kg/validate.py
-  line: 348
+  line: 360
   signature: 'def validate_external_memory_drift(report: ValidationReport, memory_dir:
     Path)'
   visibility: public
   language: python
-  end_line: 390
+  end_line: 402
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-validate
   - symbol:capability-compiled-kg-projection:validate.main
@@ -13044,12 +13065,12 @@ symbols:
   kind: function
   name: validate_orphans
   file: scripts/kg/validate.py
-  line: 734
+  line: 746
   signature: 'def validate_orphans(report: ValidationReport, bundle: dict[str, Any],
     *, exempt_kinds: frozenset[str], as_errors: bool)'
   visibility: public
   language: python
-  end_line: 783
+  end_line: 795
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-validate
   - symbol:capability-compiled-kg-projection:validate.main
@@ -13111,12 +13132,12 @@ symbols:
   kind: function
   name: validate_symbol_index
   file: scripts/kg/validate.py
-  line: 505
+  line: 517
   signature: 'def validate_symbol_index(report: ValidationReport, bundle: dict[str,
     Any], *, required: bool=False)'
   visibility: public
   language: python
-  end_line: 585
+  end_line: 597
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-validate
   - symbol:capability-compiled-kg-projection:validate.main
@@ -13131,12 +13152,12 @@ symbols:
   kind: function
   name: validate_untested
   file: scripts/kg/validate.py
-  line: 847
+  line: 859
   signature: 'def validate_untested(report: ValidationReport, bundle: dict[str, Any],
     *, exempt_node_ids: frozenset[str], as_errors: bool)'
   visibility: public
   language: python
-  end_line: 905
+  end_line: 917
   callers:
   - symbol:capability-compiled-kg-projection:validate.main
   callees: []
@@ -13145,12 +13166,12 @@ symbols:
   kind: function
   name: validate_why_contradictions
   file: scripts/kg/validate.py
-  line: 617
+  line: 629
   signature: 'def validate_why_contradictions(report: ValidationReport, why_entries:
     list[dict[str, Any]])'
   visibility: public
   language: python
-  end_line: 639
+  end_line: 651
   callers:
   - symbol:capability-compiled-kg-projection:validate.validate-decision-index
   callees:
@@ -13170,16 +13191,31 @@ symbols:
   - symbol:capability-compiled-kg-projection:mcp-server.build-validate
   - symbol:capability-compiled-kg-projection:validate.main
   callees: []
+- id: symbol:capability-compiled-kg-projection:validate.visible
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _visible
+  file: scripts/kg/validate.py
+  line: 178
+  signature: 'def _visible(rel: str)'
+  visibility: private
+  language: python
+  end_line: 184
+  callers:
+  - symbol:capability-compiled-kg-projection:validate.iter-existing-files
+  callees:
+  - symbol:capability-compiled-kg-projection:extraction-contract.git-visible-files
+  - symbol:capability-compiled-kg-projection:extraction-contract.is-visible
 - id: symbol:capability-compiled-kg-projection:validate.why-polarity-key
   node: capability:compiled-kg-projection
   kind: function
   name: why_polarity_key
   file: scripts/kg/validate.py
-  line: 595
+  line: 607
   signature: 'def why_polarity_key(text: str)'
   visibility: public
   language: python
-  end_line: 614
+  end_line: 626
   callers:
   - symbol:capability-compiled-kg-projection:validate.validate-why-contradictions
   callees: []
@@ -13188,11 +13224,11 @@ symbols:
   kind: function
   name: write_coverage_report
   file: scripts/kg/validate.py
-  line: 330
+  line: 342
   signature: 'def write_coverage_report(report_payload: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 334
+  end_line: 346
   callers:
   - symbol:capability-compiled-kg-projection:validate.main
   callees: []
