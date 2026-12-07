@@ -6,8 +6,8 @@ summary:
   features_excluded: 6
   features_uncovered: 0
   code_bindings: 14
-  symbol_count: 2566
-  bound_symbol_count: 2566
+  symbol_count: 2567
+  bound_symbol_count: 2567
   decision_count: 0
   why_count: 0
 coverage:
@@ -866,7 +866,7 @@ freshness:
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
       source_count: 119
       last_modified: '2026-12-07'
-      source_hash: 72df22e2ce95372a
+      source_hash: 55f62d7e93ec9161
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -928,7 +928,7 @@ freshness:
       - agents/scripts/run-gate.py
       source_count: 20
       last_modified: '2026-12-07'
-      source_hash: dbe4ab8aea9d9c1c
+      source_hash: b36b83d71d7792a2
     capability:local-run-registry:
       source_paths:
       - engine/src/nebula_agents/application/authorization.py
@@ -1118,10 +1118,10 @@ freshness:
       last_modified: '2026-09-29'
       source_hash: 81a3fddbcf713226
 symbols:
-  symbol_count: 2566
-  bound_symbol_count: 2566
+  symbol_count: 2567
+  bound_symbol_count: 2567
   by_language:
-    python: 2537
+    python: 2538
     csharp: 28
     typescript: 1
 decisions:

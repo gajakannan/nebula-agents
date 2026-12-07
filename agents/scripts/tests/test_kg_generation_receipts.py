@@ -127,3 +127,24 @@ def test_typed_runner_repeated_generation_reuses_only_same_process_stage(tmp_pat
     assert driver.run_stage(**kwargs, force=True)["status"] == "pass"
     assert (root / "counter").read_text() == "2"
     assert "kg-generation-reuse" in (run / "commands.log").read_text()
+
+
+def test_generation_fingerprint_tolerates_symlinks(tmp_path):
+    for rel in ["planning-mds/kg-source", "planning-mds/schemas/kg-source", "scripts/kg",
+                "planning-mds/features", "planning-mds/knowledge-graph", "node_modules/.bin"]:
+        (tmp_path / rel).mkdir(parents=True)
+    for name in ["canonical-nodes.yaml", "feature-mappings.yaml", "code-index.yaml", "solution-ontology.yaml"]:
+        (tmp_path / "planning-mds/knowledge-graph" / name).write_text("{}")
+    for name in ["REGISTRY.md", "ROADMAP.md"]:
+        (tmp_path / "planning-mds/features" / name).write_text("")
+    (tmp_path / ".gitattributes").write_text("")
+    (tmp_path / "node_modules/.bin/tool").symlink_to("../x")
+    (tmp_path / "docs-link").symlink_to("planning-mds")
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=F", "-c", "user.email=f@example.invalid",
+                    "commit", "-q", "--allow-empty", "-m", "x"], check=True)
+    first = receipts.compile_fingerprint(tmp_path, ["python3", "scripts/kg/compile.py"])
+    assert first is not None
+    (tmp_path / "docs-link").unlink()
+    (tmp_path / "docs-link").symlink_to("scripts")
+    assert receipts.compile_fingerprint(tmp_path, ["python3", "scripts/kg/compile.py"])[0] != first[0]
