@@ -54,11 +54,25 @@ def is_test_path(rel: str) -> bool:
             ".spec.tsx", ".test.js", ".spec.js", "tests.cs", "test.cs")) or name == "conftest.py")
 
 
-def _route_key(route: dict, rank: int, exact: bool, node_size: int) -> tuple:
-    """Closest node first, production before tests, code before docs, then files
-    named explicitly or owned by a narrower node before broad glob members."""
+def _route_key(route: dict, rank: int, exact: bool, node_size: int, sharing: int = 0) -> tuple:
+    """Closest node first, production before tests, code before docs, then files owned
+    by a node few features share (the target's own capability before cross-cutting
+    ones such as authorization), then files named explicitly or owned by a narrower
+    node before broad glob members."""
     rel = route["file"]
-    return (rank, is_test_path(rel), Path(rel).suffix not in CODE_SUFFIXES, not exact, node_size, rel)
+    return (rank, is_test_path(rel), Path(rel).suffix not in CODE_SUFFIXES, sharing, not exact, node_size, rel)
+
+
+def _feature_sharing(bundle: dict) -> dict[str, int]:
+    """How many features reference each node through any relationship field."""
+    counts: dict[str, int] = {}
+    for nid, node in bundle.get("all_nodes", {}).items():
+        if not nid.startswith("feature:"):
+            continue
+        refs = {ref for field in kg.REF_FIELDS for ref in kg.edge_ref_ids(node.get(field, []))}
+        for ref in refs:
+            counts[ref] = counts.get(ref, 0) + 1
+    return counts
 
 
 def _by_priority(symbols: list[dict]) -> list[dict]:
@@ -134,6 +148,11 @@ def build_routes(target: str, bundle: dict, *, max_items: int | None = DEFAULT_I
                     item["node_ids"].append(nid)
                 route_rank[rel] = min(route_rank.get(rel, 9), node_rank.get(nid, 9))
                 route_size[rel] = min(route_size.get(rel, len(node_files)), len(node_files))
+    sharing = _feature_sharing(bundle)
+    # Specificity of a file is that of its most specific node at the file's own rank.
+    route_sharing = {rel: min(sharing.get(n, 0) for n in item["node_ids"]
+                              if node_rank.get(n, 9) == route_rank[rel])
+                     for rel, item in routes.items()}
     file_hashes = summary.get("file_hashes", {})
     for rel, item in routes.items():
         path = _safe_file(rel)
@@ -158,7 +177,8 @@ def build_routes(target: str, bundle: dict, *, max_items: int | None = DEFAULT_I
                "complete": status == "complete", "index_completeness": status,
                "graph_fingerprint": fingerprint(bundle),
                "routes": sorted(routes.values(), key=lambda r: _route_key(
-                   r, route_rank.get(r["file"], 9), r["file"] in exact_paths, route_size.get(r["file"], 0))),
+                   r, route_rank.get(r["file"], 9), r["file"] in exact_paths, route_size.get(r["file"], 0),
+                   route_sharing.get(r["file"], 0))),
                "source_refs": sorted(source_refs), "omitted": {"routes": 0, "symbols": 0, "source_refs": 0},
                "binding_gaps": gaps, "continuation": None}
     if status != "complete":
