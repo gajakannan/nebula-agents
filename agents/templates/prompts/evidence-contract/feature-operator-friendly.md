@@ -95,7 +95,8 @@ graph via kg-source/bindings/** and kg-source/nodes/** shards, then compile.py r
 projection trio + tracker regions — never hand-edit knowledge-graph/*.yaml. CODE paths only
 (stable across the G8 archive move). Manifest stays in-progress; record gate_results.kg_reconciliation. Run reconcile.py with explicit
 --base and --head (WORKTREE for uncommitted delivery), --plan-snapshot pointing to the G0 receipt,
-and --output {RUN_FOLDER}/artifacts/kg-reconciliation.json. Verify every changed source path
+--feature {FEATURE_ID} and --output {RUN_FOLDER}/artifacts/kg-reconciliation.json; report plan_snapshot.planning_recall
+(share of existing source files modified that the pre-build slice named) and its missed files. Verify every changed source path
 against current bindings or approved exemptions; unresolved touched source blocks G7.
 - **G8 — PM closeout** (role: product-manager; artifacts: pm-closeout.md)
     - MANUAL checkpoint `archive-move`: VERIFY (do not re-author) the G7 graph, update trackers (STATUS/REGISTRY/ROADMAP/BLUEPRINT + kg-source feature shard), and move the feature folder to its archived path when Done/Completed. (requires: pm-closeout.md, signoff-ledger.md, kg-reconciliation.md; produces: archived-feature-folder)

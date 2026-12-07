@@ -26,12 +26,23 @@ def test_exact_identity_window_dedup_and_compacted_session(tmp_path):
     assert attribution["economics"] == "inconclusive"
 
 
-def test_unknown_usage_is_null_and_session_context_stays_separate(tmp_path):
-    session = capture.Session(tmp_path / "session.jsonl", "claude", "/repo", turns=[turn(5, run=None)])
+def test_no_turn_identity_falls_back_to_labelled_window_estimate(tmp_path):
+    session = capture.Session(tmp_path / "session.jsonl", "claude", "/repo",
+        turns=[turn(5, run=None), turn(6, run=None, msg="m2"), turn(30, run=None, msg="m3")])
+    report = capture.build_report(run_id="r1", session=session,
+        window=(turn(1).timestamp, turn(20).timestamp), phases=[], strict_attribution=True)
+    assert report["totals"]["turns"] == 2 and report["totals"]["context_tokens"] == 200
+    assert report["session_totals"]["context_tokens"] == 300
+    assert report["attribution"]["method"] == "closed-window-without-turn-identity"
+    assert report["attribution"]["economics"] == "window-estimate" and not report["attribution"]["complete"]
+
+
+def test_other_run_in_window_keeps_strict_null_attribution(tmp_path):
+    session = capture.Session(tmp_path / "session.jsonl", "claude", "/repo",
+        turns=[turn(5, run=None), turn(6, run="other", msg="m2")])
     report = capture.build_report(run_id="r1", session=session,
         window=(turn(1).timestamp, turn(20).timestamp), phases=[], strict_attribution=True)
     assert report["totals"]["context_tokens"] is None
-    assert report["session_totals"]["context_tokens"] == 100
     assert report["attribution"]["economics"] == "inconclusive"
 
 

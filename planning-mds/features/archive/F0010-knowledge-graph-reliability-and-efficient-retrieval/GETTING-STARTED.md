@@ -19,7 +19,7 @@ python3 agents/product-manager/scripts/validate-trackers.py --product-root "$PWD
 python3 scripts/kg/validate.py
 ```
 
-The approved-design compact query flags, reconciliation helper, and benchmark harness in the assembly plan are future interfaces. Do not interpret their examples as executable existing tools. Existing lookup/hint/blast remain available.
+The compact query flags, reconciliation helper and benchmark harness from the assembly plan are implemented; the commands as built are listed under Implementation commands below.
 
 ## Implementation verification
 

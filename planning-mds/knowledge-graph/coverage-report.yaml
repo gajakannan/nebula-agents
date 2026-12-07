@@ -6,8 +6,8 @@ summary:
   features_excluded: 6
   features_uncovered: 0
   code_bindings: 14
-  symbol_count: 2477
-  bound_symbol_count: 2477
+  symbol_count: 2566
+  bound_symbol_count: 2566
   decision_count: 0
   why_count: 0
 coverage:
@@ -155,7 +155,7 @@ freshness:
       - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/F0006-S0008-reproducibility-ci-and-git-policy.md
       - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/README.md
       source_count: 3
-      last_modified: '2026-09-28'
+      last_modified: '2026-12-06'
       source_hash: 4b72a3326240a6c3
       hotspot_rank: 1
       hotspot_score: 1.0
@@ -170,7 +170,7 @@ freshness:
       last_modified: '2026-08-30'
       source_hash: c064a1cc89d04fa4
       hotspot_rank: 8
-      hotspot_score: 0.01
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -194,7 +194,7 @@ freshness:
       last_modified: '2026-08-30'
       source_hash: c9682de4076d2b9d
       hotspot_rank: 10
-      hotspot_score: 0.01
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -203,10 +203,10 @@ freshness:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-06'
-      source_hash: 6c6f2d9762a8d0b5
+      last_modified: '2026-12-07'
+      source_hash: 44873ddb66c56f6a
       hotspot_rank: 2
-      hotspot_score: 0.12
+      hotspot_score: 0.1
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -218,7 +218,7 @@ freshness:
       last_modified: '2026-08-29'
       source_hash: b7c7bd47f37c992c
       hotspot_rank: 4
-      hotspot_score: 0.03
+      hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -230,7 +230,7 @@ freshness:
       last_modified: '2026-08-29'
       source_hash: 152c8cf7958f1661
       hotspot_rank: 11
-      hotspot_score: 0.01
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -253,7 +253,7 @@ freshness:
       last_modified: '2026-09-28'
       source_hash: ff24b5a6e5b00d61
       hotspot_rank: 3
-      hotspot_score: 0.11
+      hotspot_score: 0.05
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -278,7 +278,7 @@ freshness:
       last_modified: '2026-09-28'
       source_hash: 8575e85ad8fb74e6
       hotspot_rank: 9
-      hotspot_score: 0.01
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -315,7 +315,7 @@ freshness:
       last_modified: '2026-09-28'
       source_hash: 97f51f1ed7d75c61
       hotspot_rank: 5
-      hotspot_score: 0.02
+      hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -413,7 +413,7 @@ freshness:
       source_paths:
       - planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md
       source_count: 1
-      last_modified: '2026-12-05'
+      last_modified: '2026-12-07'
       source_hash: 70f535384ff9ceb8
     schema:f0001-launch-descriptor:
       source_paths:
@@ -560,8 +560,8 @@ freshness:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/planning-run.md
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/research-baseline.md
       source_count: 18
-      last_modified: '2026-12-06'
-      source_hash: e531d8802d1d5e4a
+      last_modified: '2026-12-07'
+      source_hash: 3217ec0cc12cc1f6
     story:F0001-S0001:
       source_paths:
       - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0001-provider-auth-and-environment-preflight.md
@@ -698,49 +698,49 @@ freshness:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 4e092f9e511df1fa
     story:F0010-S0002:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 1d34fdf63e23a447
     story:F0010-S0003:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 8e6daa8c33b13213
     story:F0010-S0004:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 97979171dc9e0736
     story:F0010-S0005:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 32cef7101c07a695
     story:F0010-S0006:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 4ecb3975ecfb8209
     story:F0010-S0007:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 6013ea84312210cc
     story:F0010-S0008:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md
       source_count: 1
-      last_modified: '2026-12-06'
+      last_modified: '2026-12-07'
       source_hash: 2088767cc6d2070a
   code_bindings:
     capability:compiled-kg-projection:
@@ -834,6 +834,7 @@ freshness:
       - planning-mds/kg-source/policies/policy_rules.yaml
       - planning-mds/kg-source/projections-meta.yaml
       - scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs
+      - scripts/kg/tests/conftest.py
       - scripts/kg/tests/fixtures/value-benchmark/src/auth.py
       - scripts/kg/tests/fixtures/value-benchmark/src/caller.py
       - scripts/kg/tests/fixtures/value-benchmark/src/duplicate_a.py
@@ -846,6 +847,7 @@ freshness:
       - scripts/kg/tests/test_decompile.py
       - scripts/kg/tests/test_eval_source.py
       - scripts/kg/tests/test_extraction_contract.py
+      - scripts/kg/tests/test_f0010_review_fixes.py
       - scripts/kg/tests/test_kg_usage.py
       - scripts/kg/tests/test_lookup_tier.py
       - scripts/kg/tests/test_mcp_server.py
@@ -862,9 +864,9 @@ freshness:
       - scripts/kg/tests/test_value_benchmark.py
       - scripts/kg/tests/test_workstate_digest.py
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
-      source_count: 117
-      last_modified: '2026-12-06'
-      source_hash: fc05ea774bb2d355
+      source_count: 119
+      last_modified: '2026-12-07'
+      source_hash: 72df22e2ce95372a
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -925,8 +927,8 @@ freshness:
       - agents/scripts/render-prompts.py
       - agents/scripts/run-gate.py
       source_count: 20
-      last_modified: '2026-12-06'
-      source_hash: 062b5bbb4ae60c92
+      last_modified: '2026-12-07'
+      source_hash: dbe4ab8aea9d9c1c
     capability:local-run-registry:
       source_paths:
       - engine/src/nebula_agents/application/authorization.py
@@ -1116,10 +1118,10 @@ freshness:
       last_modified: '2026-09-29'
       source_hash: 81a3fddbcf713226
 symbols:
-  symbol_count: 2477
-  bound_symbol_count: 2477
+  symbol_count: 2566
+  bound_symbol_count: 2566
   by_language:
-    python: 2448
+    python: 2537
     csharp: 28
     typescript: 1
 decisions:

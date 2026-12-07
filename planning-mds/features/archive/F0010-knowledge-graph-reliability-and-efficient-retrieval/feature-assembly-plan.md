@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-02
 **Author:** Architect role
-**Status:** Approved for implementation by the user on 2026-12-05. Planned interfaces below are not implemented commands.
+**Status:** Completed and archived after G8 closeout (2026-12-06). The interfaces below were implemented; see GETTING-STARTED.md for the commands as built and STATUS.md for post-merge corrections.
 
 ## Overview
 

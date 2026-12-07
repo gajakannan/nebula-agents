@@ -22,4 +22,4 @@
 - [x] Usage attribution, estimated versus measured tokens, maintenance and reuse horizon are disclosed.
 - [x] Rollout manifest, consumer smoke instructions and rollback evidence exist.
 
-All boxes remain unfulfilled until implementation and required review evidence are available. Planning validation is not implementation acceptance.
+Boxes were checked at G4 (2026-12-06) against the evidence in run 2026-12-05-7b3eaa95. Defects found by the post-merge review are recorded in STATUS.md under Post-merge review corrections.
