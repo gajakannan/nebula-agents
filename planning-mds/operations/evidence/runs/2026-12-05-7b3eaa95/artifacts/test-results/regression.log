@@ -1,0 +1,29 @@
+.......................................................................s [  9%]
+...................................................ss................... [ 18%]
+........................................................................ [ 27%]
+.F...................................................................... [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 55%]
+........................................................................ [ 64%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+.........s.............................................................. [ 91%]
+.............................................................../usr/local/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module agents/product-manager/scripts/validate-feature-evidence.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+          [100%]
+=================================== FAILURES ===================================
+____________________ test_matrix_reports_zero_disagreement _____________________
+
+>   ???
+E   AssertionError: assert 12 == 10
+E    +  where 12 = len([{'case': '2026-05-19 (explicit)', 'disagreements': {}, 'effective_date': '2026-05-19', 'legacy': {'compile_projection... 'kg_generated_regen_required': False, 'kg_reconciliation_required': True, 'security_scans_required': True}, ...}, ...])
+
+/home/gajap/uSandbox/repos/nebula/nebula-agents/agents/product-manager/scripts/tests/test_contract_compat.py:30: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.14-final-0 _______________
+
+Coverage XML written to file planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/coverage/framework.xml
+Coverage JSON written to file planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/coverage/framework.json
+=========================== short test summary info ============================
+FAILED agents/product-manager/scripts/tests/test_contract_compat.py::test_matrix_reports_zero_disagreement
+1 failed, 778 passed, 4 skipped in 84.43s (0:01:24)

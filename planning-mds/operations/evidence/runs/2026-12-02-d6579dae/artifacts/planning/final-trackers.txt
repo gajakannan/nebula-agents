@@ -1,0 +1,6 @@
+
+Summary:
+  errors: 0
+  warnings: 0
+  result: PASS
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)

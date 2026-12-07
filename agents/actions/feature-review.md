@@ -92,3 +92,5 @@ role SKILLs). Each role owns the matching `feature-review-report.md` section.
 - **Feeds:** [integrate action](./integrate.md) — supplies its I0 `REVIEW_VERDICT_REF`.
 - **Alternative:** [review action](./review.md) — code/security review only; [validate action](./validate.md) — broad artifact alignment.
 - **After findings:** return to [feature](./feature.md), [review](./review.md), [test](./test.md), or direct owning-role rework for targeted repairs.
+
+Retrieval follows [the shared F0010 contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010): query existing routes, verify raw artifacts, use scoped searches, and repair missing bindings in authored shards. Proposed future paths stay in the assembly plan.

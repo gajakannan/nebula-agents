@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /work/csharp/CSharpSymbols.csproj (in 4.02 sec).
+  CSharpSymbols -> /work/csharp/bin/Release/net10.0/CSharpSymbols.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.37

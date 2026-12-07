@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import routing
 import json
 import sys
 from pathlib import Path
@@ -383,6 +384,7 @@ def main() -> int:
         default=None,
         help="Append one JSONL telemetry event for this invocation.",
     )
+    routing.add_arguments(parser)
     args = parser.parse_args()
 
     modes = sum(bool(x) for x in (args.target, args.file_path, args.symbol_name))
@@ -404,6 +406,8 @@ def main() -> int:
             return 1
         query = {"symbol_name": args.symbol_name, "node": args.symbol_node}
         report = build_symbol_blast(matches, bundle, query)
+        if routing.emit_cli(report, args, tool="blast"):
+            return 0
         if args.compact:
             json.dump(report["summary"], sys.stdout, indent=2)
         else:
@@ -438,6 +442,8 @@ def main() -> int:
             return 1
         query = {"symbol_id": args.target}
         report = build_symbol_blast([sym], bundle, query)
+        if routing.emit_cli(report, args, tool="blast"):
+            return 0
         if args.compact:
             json.dump(report["summary"], sys.stdout, indent=2)
         else:
@@ -492,6 +498,8 @@ def main() -> int:
 
     report = build_blast_report(starting_ids, bundle, query)
 
+    if routing.emit_cli(report, args, tool="blast"):
+        return 0
     if args.compact:
         json.dump(report["summary"], sys.stdout, indent=2)
     else:

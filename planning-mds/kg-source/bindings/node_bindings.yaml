@@ -103,6 +103,8 @@ node_bindings:
           - scripts/kg/generated_paths.yaml
         tests:
           - scripts/kg/tests/**/*.py
+          - scripts/kg/tests/**/*.ts
+          - scripts/kg/tests/**/*.cs
         extractors:
           - scripts/kg/csharp-symbols/*.cs
           - scripts/kg/csharp-symbols/*.csproj

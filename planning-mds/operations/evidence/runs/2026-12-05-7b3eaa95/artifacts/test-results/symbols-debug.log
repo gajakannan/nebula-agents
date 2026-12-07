@@ -1,0 +1,8 @@
+[symbols/typescript] diagnostic received (84 bytes)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/scripts/kg/symbols.py", line 1720, in _generate
+    publish_generation(outputs, manifest, REPO_ROOT, inputs=inputs,
+  File "/workspace/scripts/kg/extraction_contract.py", line 119, in publish_generation
+    raise ExtractionError("a generation requires both symbol and sidecar outputs")
+extraction_contract.ExtractionError: a generation requires both symbol and sidecar outputs

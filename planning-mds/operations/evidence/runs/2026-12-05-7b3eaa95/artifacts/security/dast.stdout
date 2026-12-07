@@ -1,0 +1,72 @@
+{
+  "scope": "local CLI/helper dynamic attack probes; no HTTP application in scope",
+  "created": "2026-12-06T20:42:46.855482+00:00",
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "probe": "default-telemetry-symlink",
+      "passed": true
+    },
+    {
+      "probe": "mcp-invalid-routing-inputs",
+      "passed": true
+    },
+    {
+      "probe": "lock-directory-symlink",
+      "passed": true
+    },
+    {
+      "probe": "lock-leaf-symlink",
+      "passed": true
+    },
+    {
+      "probe": "recovery-full-record-validation",
+      "passed": true
+    },
+    {
+      "probe": "publication-output-symlink",
+      "passed": true
+    },
+    {
+      "probe": "manifest-expected-output-set",
+      "passed": true
+    },
+    {
+      "probe": "malformed-completion-records",
+      "passed": true
+    },
+    {
+      "probe": "export-inside-root-alias",
+      "passed": true
+    },
+    {
+      "probe": "export-outside-root-alias",
+      "passed": true
+    },
+    {
+      "probe": "bound-source-symlink",
+      "passed": true
+    },
+    {
+      "probe": "stderr-source-privacy",
+      "passed": true
+    },
+    {
+      "probe": "utf8-budget-and-invalid-budgets",
+      "passed": true
+    },
+    {
+      "probe": "portable-malformed-yaml-privacy",
+      "passed": true
+    },
+    {
+      "probe": "forged-disk-compile-receipt",
+      "passed": true
+    },
+    {
+      "probe": "receipt-command-log-symlink",
+      "passed": true
+    }
+  ]
+}

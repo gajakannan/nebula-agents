@@ -1,0 +1,364 @@
+{
+  "all_nodes": {
+    "capability:implementation": {
+      "id": "capability:implementation",
+      "label": "implementation",
+      "notes": "Fixed fixture for capability:implementation. Source files define behavior. Resolve dependencies and authorization references in raw source before editing. Retain all duplicate-name candidates until source verification disambiguates the task."
+    },
+    "feature:F0001": {
+      "id": "feature:F0001",
+      "name": "implementation",
+      "affects": [
+        "capability:implementation"
+      ],
+      "path": "design.md"
+    },
+    "capability:impact": {
+      "id": "capability:impact",
+      "label": "impact",
+      "notes": "Fixed fixture for capability:impact. Source files define behavior. Resolve dependencies and authorization references in raw source before editing. Retain all duplicate-name candidates until source verification disambiguates the task."
+    },
+    "feature:F0002": {
+      "id": "feature:F0002",
+      "name": "impact",
+      "affects": [
+        "capability:impact"
+      ],
+      "path": "design.md"
+    },
+    "capability:authorization": {
+      "id": "capability:authorization",
+      "label": "authorization",
+      "notes": "Fixed fixture for capability:authorization. Source files define behavior. Resolve dependencies and authorization references in raw source before editing. Retain all duplicate-name candidates until source verification disambiguates the task."
+    },
+    "feature:F0003": {
+      "id": "feature:F0003",
+      "name": "authorization",
+      "affects": [
+        "capability:authorization"
+      ],
+      "path": "design.md"
+    },
+    "capability:collision": {
+      "id": "capability:collision",
+      "label": "collision",
+      "notes": "Fixed fixture for capability:collision. Source files define behavior. Resolve dependencies and authorization references in raw source before editing. Retain all duplicate-name candidates until source verification disambiguates the task."
+    },
+    "feature:F0004": {
+      "id": "feature:F0004",
+      "name": "collision",
+      "affects": [
+        "capability:collision"
+      ],
+      "path": "design.md"
+    },
+    "capability:extension": {
+      "id": "capability:extension",
+      "label": "extension",
+      "notes": "Fixed fixture for capability:extension. Source files define behavior. Resolve dependencies and authorization references in raw source before editing. Retain all duplicate-name candidates until source verification disambiguates the task."
+    },
+    "feature:F0005": {
+      "id": "feature:F0005",
+      "name": "extension",
+      "affects": [
+        "capability:extension"
+      ],
+      "path": "design.md"
+    },
+    "capability:stale": {
+      "id": "capability:stale",
+      "label": "stale",
+      "notes": "Fixed fixture for capability:stale. Source files define behavior. Resolve dependencies and authorization references in raw source before editing. Retain all duplicate-name candidates until source verification disambiguates the task."
+    },
+    "feature:F0006": {
+      "id": "feature:F0006",
+      "name": "stale",
+      "affects": [
+        "capability:stale"
+      ],
+      "path": "design.md"
+    }
+  },
+  "canonical": {
+    "capabilities": [
+      {
+        "id": "capability:implementation",
+        "label": "implementation",
+        "notes": "Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. "
+      },
+      {
+        "id": "capability:impact",
+        "label": "impact",
+        "notes": "Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. "
+      },
+      {
+        "id": "capability:authorization",
+        "label": "authorization",
+        "notes": "Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. "
+      },
+      {
+        "id": "capability:collision",
+        "label": "collision",
+        "notes": "Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. "
+      },
+      {
+        "id": "capability:extension",
+        "label": "extension",
+        "notes": "Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. "
+      },
+      {
+        "id": "capability:stale",
+        "label": "stale",
+        "notes": "Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. Fixture context: raw contracts and source remain authoritative. "
+      }
+    ]
+  },
+  "mappings": {
+    "features": [
+      {
+        "id": "feature:F0001",
+        "name": "implementation",
+        "affects": [
+          "capability:implementation"
+        ],
+        "path": "design.md"
+      },
+      {
+        "id": "feature:F0002",
+        "name": "impact",
+        "affects": [
+          "capability:impact"
+        ],
+        "path": "design.md"
+      },
+      {
+        "id": "feature:F0003",
+        "name": "authorization",
+        "affects": [
+          "capability:authorization"
+        ],
+        "path": "design.md"
+      },
+      {
+        "id": "feature:F0004",
+        "name": "collision",
+        "affects": [
+          "capability:collision"
+        ],
+        "path": "design.md"
+      },
+      {
+        "id": "feature:F0005",
+        "name": "extension",
+        "affects": [
+          "capability:extension"
+        ],
+        "path": "design.md"
+      },
+      {
+        "id": "feature:F0006",
+        "name": "stale",
+        "affects": [
+          "capability:stale"
+        ],
+        "path": "design.md"
+      }
+    ],
+    "stories": []
+  },
+  "code_index": {},
+  "ontology": {
+    "authority": {
+      "raw_artifacts_win": true,
+      "precedence": [
+        "target feature folder and feature-assembly-plan.md for feature-local implementation intent",
+        "planning-mds/architecture/decisions/** for architectural decisions",
+        "planning-mds/api/*.yaml and planning-mds/schemas/*.json for interface and payload contracts",
+        "planning-mds/architecture/data-model.md and planning-mds/domain/glossary.md for domain definitions",
+        "planning-mds/knowledge-graph/*.yaml for compressed retrieval and routing"
+      ],
+      "drift_policy": [
+        "Do not silently let ontology mappings outrank raw artifacts.",
+        "If a source document is wrong, fix the source document first.",
+        "If the source document is correct and the ontology is stale, repair the ontology in the same change set."
+      ]
+    }
+  },
+  "bindings": {
+    "capability:implementation": {
+      "id": "capability:implementation",
+      "declared_paths": [
+        {
+          "pattern": "src/service.py"
+        }
+      ]
+    },
+    "capability:impact": {
+      "id": "capability:impact",
+      "declared_paths": [
+        {
+          "pattern": "src/service.py"
+        },
+        {
+          "pattern": "src/caller.py"
+        }
+      ]
+    },
+    "capability:authorization": {
+      "id": "capability:authorization",
+      "declared_paths": [
+        {
+          "pattern": "src/auth.py"
+        },
+        {
+          "pattern": "src/endpoint.py"
+        }
+      ]
+    },
+    "capability:collision": {
+      "id": "capability:collision",
+      "declared_paths": [
+        {
+          "pattern": "src/duplicate_a.py"
+        },
+        {
+          "pattern": "src/duplicate_b.py"
+        }
+      ]
+    },
+    "capability:extension": {
+      "id": "capability:extension",
+      "declared_paths": [
+        {
+          "pattern": "src/extension.py"
+        },
+        {
+          "pattern": "src/extension.ts"
+        },
+        {
+          "pattern": "src/Extension.cs"
+        }
+      ]
+    },
+    "capability:stale": {
+      "id": "capability:stale",
+      "declared_paths": [
+        {
+          "pattern": "src/missing.py"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "summary": {
+      "extraction_status": "complete",
+      "extraction_contract_version": 1,
+      "file_hashes": {
+        "src/extension.ts": "9b8b9eca31cfa10d27abd8ba4d61446cf826afd77637663f572f0f6c45365149",
+        "src/duplicate_b.py": "ba0c035d3dcd01c22642a6624a024c9ba21df6ebe42f30af906ddb0a2ddf659d",
+        "src/duplicate_a.py": "c17fa52b67d097c793f76548dcc6f38e7c6a0e74e7aec688a3a2b02b667b2149",
+        "src/extension.py": "74b8dcb9e594e11584771a6b9cac33830d431e42243ed7a3b3cf7c8be2e4f790",
+        "src/Extension.cs": "a5e0e8094c0e8d005bc471a676d1a423d7ba741c8845c429cabf6c39c13c8768",
+        "src/unmapped.py": "35bd9065d3d3547705457b4c59ae158c370b58b7e587f62e12fe59df127e40bd",
+        "src/service.py": "f11cef235b55f266d65dc109c4921527d7579bd94f9af345343792cb30fb8561",
+        "src/endpoint.py": "49a31243c5df720230d10ed66a0d2e630a9f72d262e2efcd7d53666b98831c93",
+        "src/auth.py": "2f230a8568e627c035736a74ff8053db94b44b49eb72320fc43e86cf22ca77f6",
+        "src/caller.py": "516a4ef43b249c431c7ad5f8655a78cf9896301efca402246a02ceb1b1a2b2fa"
+      }
+    }
+  },
+  "symbols_by_file": {
+    "src/extension.ts": [
+      {
+        "id": "symbol:src-extension.ts:extension",
+        "node": "capability:extension",
+        "name": "extension_point",
+        "file": "src/extension.ts",
+        "line": 1,
+        "end_line": 1
+      }
+    ],
+    "src/duplicate_b.py": [
+      {
+        "id": "symbol:src-duplicate_b.py:duplicate",
+        "node": "capability:collision",
+        "name": "duplicate",
+        "file": "src/duplicate_b.py",
+        "line": 1,
+        "end_line": 2
+      }
+    ],
+    "src/duplicate_a.py": [
+      {
+        "id": "symbol:src-duplicate_a.py:duplicate",
+        "node": "capability:collision",
+        "name": "duplicate",
+        "file": "src/duplicate_a.py",
+        "line": 1,
+        "end_line": 2
+      }
+    ],
+    "src/extension.py": [
+      {
+        "id": "symbol:src-extension.py:extension_point",
+        "node": "capability:extension",
+        "name": "extension_point",
+        "file": "src/extension.py",
+        "line": 1,
+        "end_line": 2
+      }
+    ],
+    "src/Extension.cs": [
+      {
+        "id": "symbol:src-Extension.cs:extension",
+        "node": "capability:extension",
+        "name": "ExtendPoint",
+        "file": "src/Extension.cs",
+        "line": 1,
+        "end_line": 1
+      }
+    ],
+    "src/service.py": [
+      {
+        "id": "symbol:src-service.py:save",
+        "node": "capability:implementation",
+        "name": "save",
+        "file": "src/service.py",
+        "line": 1,
+        "end_line": 3
+      }
+    ],
+    "src/endpoint.py": [
+      {
+        "id": "symbol:src-endpoint.py:handle",
+        "node": "capability:authorization",
+        "name": "handle",
+        "file": "src/endpoint.py",
+        "line": 4,
+        "end_line": 6
+      }
+    ],
+    "src/auth.py": [
+      {
+        "id": "symbol:src-auth.py:authorize",
+        "node": "capability:authorization",
+        "name": "authorize",
+        "file": "src/auth.py",
+        "line": 3,
+        "end_line": 6
+      }
+    ],
+    "src/caller.py": [
+      {
+        "id": "symbol:src-caller.py:perform",
+        "node": "capability:impact",
+        "name": "perform",
+        "file": "src/caller.py",
+        "line": 3,
+        "end_line": 4
+      }
+    ]
+  },
+  "symbols_by_node": {},
+  "decisions_by_node": {}
+}

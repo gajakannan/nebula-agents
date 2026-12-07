@@ -1,8 +1,8 @@
 <!-- GENERATED from agents/actions/spec/plan.yaml + _contract.yaml — do not edit; run: python3 agents/scripts/render-prompts.py --action plan -->
-<!-- policy_version: 2026-07-11 | renderer_version: 1 -->
+<!-- policy_version: 2026-12-05 | renderer_version: 1 -->
 
 
-This prompt encodes the **Plan (Phase A + B)** (scope `base-run-only`, policy `2026-07-11`).
+This prompt encodes the **Plan (Phase A + B)** (scope `base-run-only`, policy `2026-12-05`).
 
 Before setup, discovery, or resume, bind the product root once. NEBULA_PRODUCT_ROOT is the canonical input in both a pasted prompt and the shell environment. An explicit operator value wins over the environment; stop for clarification if explicit selections disagree. Use only NEBULA_PRODUCT_ROOT for the input and all root placeholders. A value supplied in this prompt is valid even when the shell environment is empty; pass it explicitly to the resolver. Resolve relative paths (including ../) against the session's starting directory, normally nebula-agents, before changing directories: run `python3 agents/scripts/_product_root.py --product-root "<supplied path>"` from that directory, or omit the flag to read the environment. Replace the input value with the returned absolute NEBULA_PRODUCT_ROOT and echo it with its source. Pass that same absolute path as --product-root to every product-aware script, including init-run.py and resume-brief.py, and include it in every agent handoff. Do not rely on an export persisting between shell calls. On resume, reuse the recorded absolute root and reject a conflicting selection. If no value is supplied, ask for the product path; never infer it from a feature ID, scan siblings to choose a product, or default to a particular repository.
 
@@ -36,9 +36,7 @@ First resolve NEBULA_PRODUCT_ROOT explicitly. Run `python3 agents/scripts/projec
 6. `{NEBULA_PRODUCT_ROOT}/planning-mds/features/REGISTRY.md`
 7. `{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md`
 8. `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md`
-9. `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/solution-ontology.yaml`
-10. `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml`
-11. `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml`
+9. `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --view routing --run-id {PLAN_RUN_ID}`
 
 Gates (run each stage through `agents/scripts/run-gate.py`, in order):
 - **G1 — Clarification** (role: product-manager; artifacts: none)
@@ -109,7 +107,7 @@ Forbidden:
 - Produce role reports (g0-*, test-*, code-review-*, etc.) — those belong to the feature action.
 - Create a feature evidence package at FEATURE_INDEX_ROOT during plan.
 - Skip the APPROVAL or ONTOLOGY SYNC gates.
-- Edit canonical-nodes.yaml or solution-ontology.yaml outside the Architect phase.
+- Author canonical or ontology shards outside the Architect phase.
 - Hand-edit the compiled KG projections (canonical-nodes/feature-mappings/code-index/solution-ontology.yaml) or the REGISTRY/ROADMAP/STORY-INDEX generated regions — edit kg-source/** shards and run compile.py (the kg-reproducibility CI gate rejects hand-edited generated files).
 - Treat lookup/KG mappings as authoritative over raw artifacts.
 - Climb past max_auto_tier without recording a workstate.py escalate event.
@@ -125,7 +123,7 @@ Stop conditions:
 Conflict resolution:
 - PRD vs architecture conflict -> resolve in Phase B before architecture approval; do not silently change the PRD.
 - existing assembly plan vs new architecture -> log reconciliation in gate-decisions.md; never silently overwrite.
-- ontology binding conflict -> halt; resolve in canonical-nodes.yaml first.
+- ontology binding conflict -> halt; resolve in kg-source/nodes/** and compile.py first.
 
 Note (dependency_audit): Identify direct/impacted feature dependencies from the PRD, architecture notes, feature-mappings.yaml,
 and KG lookup output; record approved dependency evidence references or "audit pending" notes in

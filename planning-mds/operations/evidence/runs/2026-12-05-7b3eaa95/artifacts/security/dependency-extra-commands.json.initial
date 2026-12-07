@@ -1,0 +1,47 @@
+[
+  {
+    "class": "dependency-pnpm",
+    "started": "2026-12-06T20:13:35.793878+00:00",
+    "argv": [
+      "pnpm",
+      "audit",
+      "--json"
+    ],
+    "cwd": "/tmp/f0010-audit-_37ef8q8",
+    "exit_code": 1,
+    "stdout": "dependency-pnpm.stdout",
+    "stderr": "dependency-pnpm.stderr"
+  },
+  {
+    "class": "dependency-dotnet-restore",
+    "started": "2026-12-06T20:13:36.279531+00:00",
+    "argv": [
+      "dotnet",
+      "restore",
+      "/tmp/f0010-audit-_37ef8q8/CSharpSymbols.csproj"
+    ],
+    "cwd": "/tmp/f0010-audit-_37ef8q8",
+    "exit_code": 0,
+    "stdout": "dependency-dotnet-restore.stdout",
+    "stderr": "dependency-dotnet-restore.stderr"
+  },
+  {
+    "class": "dependency-dotnet-complete",
+    "started": "2026-12-06T20:13:52.602723+00:00",
+    "argv": [
+      "dotnet",
+      "list",
+      "/tmp/f0010-audit-_37ef8q8/CSharpSymbols.csproj",
+      "package",
+      "--vulnerable",
+      "--include-transitive",
+      "--format",
+      "json",
+      "--no-restore"
+    ],
+    "cwd": "/tmp/f0010-audit-_37ef8q8",
+    "exit_code": 0,
+    "stdout": "dependency-dotnet-complete.stdout",
+    "stderr": "dependency-dotnet-complete.stderr"
+  }
+]

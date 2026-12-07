@@ -133,13 +133,13 @@ def test_report_reports_versions_actions_gates_shared():
     result, policy = vas.validate_policy(REAL_SPEC_DIR)
     report = vas.build_report(result, policy)
     assert [v["version"] for v in report["versions"]] == [
-        "2026-05-19", "2026-05-25", "2026-06-01", "2026-07-05", "2026-07-11",
+        "2026-05-19", "2026-05-25", "2026-06-01", "2026-07-05", "2026-07-11", "2026-12-05",
     ]
     feature = next(a for a in report["actions"] if a["action"] == "feature")
     assert [g["id"] for g in feature["gates"]] == [f"G{i}" for i in range(9)]
     assert report["shared"]["coverage_min_pct"] == 80
     assert report["audit"]["selection_source"] == "active"
-    assert report["audit"]["selected_version"] == report["audit"]["newest_history_version"] == "2026-07-11"
+    assert report["audit"]["selected_version"] == report["audit"]["newest_history_version"] == "2026-12-05"
 
 
 # --------------------------------------------------------------------------- #
@@ -313,7 +313,7 @@ def test_cli_validates_real_policy():
     proc = _run("--json")
     assert proc.returncode == 0, proc.stderr
     data = json.loads(proc.stdout)
-    assert data["ok"] and data["active_version"] == "2026-07-11"
+    assert data["ok"] and data["active_version"] == "2026-12-05"
 
 
 def test_cli_resolves_legacy_date():

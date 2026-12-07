@@ -1,0 +1,11 @@
+{
+  "feature_id": "F0010",
+  "run_id": "2026-12-05-7b3eaa95",
+  "gate": "G4",
+  "decision": "approved",
+  "actor": "User",
+  "approval_token": "approve",
+  "source": "Current conversation user message",
+  "recorded_at": "2026-12-06T20:52:50.673255+00:00",
+  "scope": "implementation approval; proceed through signoff, reconciliation and closeout"
+}

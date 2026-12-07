@@ -1,0 +1,14 @@
+Downloading the pnpm 12.26.0 binary for linux-x64...
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /work/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 10, reused 0, downloaded 10, added 9
+Progress: resolved 10, reused 0, downloaded 10, added 10, done
+Packages: +10 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 1.6s using pnpm v12.26.0

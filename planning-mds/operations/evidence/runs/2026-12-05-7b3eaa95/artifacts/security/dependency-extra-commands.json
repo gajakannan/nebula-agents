@@ -1,0 +1,97 @@
+[
+  {
+    "class": "dependency-pnpm",
+    "started": "2026-12-06T20:23:22.770693+00:00",
+    "argv": [
+      "pnpm",
+      "audit",
+      "--json"
+    ],
+    "cwd": "/tmp/f0010-audit-x4ylbs75",
+    "exit_code": 0,
+    "stdout": "dependency-pnpm.stdout",
+    "stderr": "dependency-pnpm.stderr"
+  },
+  {
+    "class": "dependency-node-engines",
+    "started": "2026-12-06T20:23:23.256732+00:00",
+    "argv": [
+      "npm",
+      "view",
+      "minimatch@11.0.8",
+      "engines",
+      "--json"
+    ],
+    "cwd": "/tmp/f0010-audit-x4ylbs75",
+    "exit_code": 0,
+    "stdout": "dependency-node-engines.stdout",
+    "stderr": "dependency-node-engines.stderr"
+  },
+  {
+    "class": "dependency-python-complete",
+    "started": "2026-12-06T20:23:23.713629+00:00",
+    "argv": [
+      "/tmp/f0010-security-venv/bin/pip-audit",
+      "-r",
+      "/home/gajap/uSandbox/repos/nebula/nebula-agents/agents/scripts/requirements.txt",
+      "--format",
+      "json",
+      "--timeout",
+      "15"
+    ],
+    "cwd": "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+    "exit_code": 0,
+    "stdout": "dependency-python-complete.stdout",
+    "stderr": "dependency-python-complete.stderr"
+  },
+  {
+    "class": "dependency-dotnet-restore",
+    "started": "2026-12-06T20:23:27.305425+00:00",
+    "argv": [
+      "dotnet",
+      "restore",
+      "/tmp/f0010-audit-x4ylbs75/CSharpSymbols.csproj"
+    ],
+    "cwd": "/tmp/f0010-audit-x4ylbs75",
+    "exit_code": 0,
+    "stdout": "dependency-dotnet-restore.stdout",
+    "stderr": "dependency-dotnet-restore.stderr"
+  },
+  {
+    "class": "dependency-dotnet-inventory",
+    "started": "2026-12-06T20:23:28.215117+00:00",
+    "argv": [
+      "dotnet",
+      "list",
+      "/tmp/f0010-audit-x4ylbs75/CSharpSymbols.csproj",
+      "package",
+      "--include-transitive",
+      "--format",
+      "json",
+      "--no-restore"
+    ],
+    "cwd": "/tmp/f0010-audit-x4ylbs75",
+    "exit_code": 0,
+    "stdout": "dependency-dotnet-inventory.stdout",
+    "stderr": "dependency-dotnet-inventory.stderr"
+  },
+  {
+    "class": "dependency-dotnet-complete",
+    "started": "2026-12-06T20:23:28.744214+00:00",
+    "argv": [
+      "dotnet",
+      "list",
+      "/tmp/f0010-audit-x4ylbs75/CSharpSymbols.csproj",
+      "package",
+      "--vulnerable",
+      "--include-transitive",
+      "--format",
+      "json",
+      "--no-restore"
+    ],
+    "cwd": "/tmp/f0010-audit-x4ylbs75",
+    "exit_code": 0,
+    "stdout": "dependency-dotnet-complete.stdout",
+    "stderr": "dependency-dotnet-complete.stderr"
+  }
+]

@@ -79,13 +79,15 @@ def check_ownership() -> list[str]:
 
 def sweep() -> list[tuple[str, int, str, str]]:
     hits = []
-    for rel in SWEEP_FILES:
+    for rel in sorted(set(SWEEP_FILES + [str(p.relative_to(ROOT)) for p in (ROOT / "agents").glob("*/SKILL.md")])):
         p = ROOT / rel
         if not p.exists():
             continue
         for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for pat, label in STALE_PATTERNS:
-                if pat.search(line):
+                match = pat.search(line)
+                negated = bool(match and re.search(r"\b(?:never|not|forbidden|avoid)\b[^.;:]*$", line[:match.start()], re.I))
+                if match and not negated:
                     hits.append((rel, i, label, line.strip()[:120]))
     return hits
 

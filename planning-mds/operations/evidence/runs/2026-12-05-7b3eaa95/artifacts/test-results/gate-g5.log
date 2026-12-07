@@ -1,0 +1,9 @@
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)
+{
+  "completed_operations": [
+    "validate-g5"
+  ],
+  "log_refs": [],
+  "stage": "G5",
+  "status": "pass"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "approved",
+  "approved_phases": [
+    "A",
+    "B"
+  ],
+  "stages": {
+    "G1": "completed",
+    "G2": "completed",
+    "G3": "completed",
+    "G4": "completed",
+    "G5": "completed"
+  },
+  "phase_b_attestation_and_document_hashes": "verified",
+  "feature_state": "Planned",
+  "implementation": "Not Started",
+  "feature_completion_pointer_created": false
+}

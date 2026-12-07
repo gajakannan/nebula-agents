@@ -69,6 +69,9 @@ class Turn:
     cache_creation_5m_input_tokens: int | None
     output_tokens: int
     reasoning_output_tokens: int | None
+    run_id: str | None = None
+    msg_id: str | None = None
+    session_id: str | None = None
 
 
 @dataclass
@@ -153,6 +156,9 @@ def read_codex_session(path: Path) -> Session:
         session.turns.append(
             Turn(
                 timestamp=timestamp,
+                run_id=record.get("run_id") or payload.get("run_id"),
+                msg_id=record.get("id") or payload.get("id"),
+                session_id=record.get("session_id"),
                 # Codex input_tokens is already the full context for the turn.
                 context_tokens=total_input,
                 uncached_input_tokens=max(total_input - cached, 0),
@@ -207,6 +213,9 @@ def read_claude_session(path: Path) -> Session:
         breakdown = usage.get("cache_creation") or {}
         turn = Turn(
             timestamp=timestamp,
+            run_id=record.get("run_id") or (record.get("metadata") or {}).get("run_id"),
+            msg_id=message.get("id"),
+            session_id=record.get("sessionId"),
             # Claude input_tokens excludes cache; the real context is the sum.
             context_tokens=uncached + cache_read + cache_creation,
             uncached_input_tokens=uncached,
@@ -374,12 +383,41 @@ def _totals(turns: list[Turn]) -> dict[str, object]:
     }
 
 
+def select_run_turns(sessions: list, *, run_id: str, start_utc: str, end_utc: str) -> tuple[list, dict]:
+    start, end = _parse_ts(start_utc), _parse_ts(end_utc)
+    if start is None or end is None or start > end:
+        raise TelemetryError("invalid UTC run window")
+    selected, seen = [], set()
+    excluded = {"outside_window": 0, "unknown_identity": 0, "different_run": 0, "duplicate": 0}
+    for session in sessions:
+        for turn in session.turns:
+            if not start <= turn.timestamp <= end:
+                excluded["outside_window"] += 1
+                continue
+            if not turn.run_id or not turn.msg_id:
+                excluded["unknown_identity"] += 1
+                continue
+            if turn.run_id != run_id:
+                excluded["different_run"] += 1
+                continue
+            key = (session.tool, turn.session_id or session.path.name, turn.msg_id)
+            if key in seen:
+                excluded["duplicate"] += 1
+                continue
+            seen.add(key)
+            selected.append(turn)
+    return sorted(selected, key=lambda t: t.timestamp), {"method": "explicit-run-identity-and-closed-window", "selected_turns": len(selected), "excluded": excluded,
+                 "complete": not excluded["unknown_identity"], "economics": "measurable" if selected and not excluded["unknown_identity"] else "inconclusive"}
+
+
 def build_report(
     *,
     run_id: str,
     session: Session,
     window: tuple[datetime, datetime],
     phases: list[dict[str, object]],
+    strict_attribution: bool = False,
+    sessions: list[Session] | None = None,
 ) -> dict[str, object]:
     report: dict[str, object] = {
         "schema_version": SCHEMA_VERSION,
@@ -397,6 +435,17 @@ def build_report(
         "compactions": session.compactions,
         "totals": _totals(session.turns),
     }
+    if strict_attribution:
+        sources = sessions or [session]
+        turns, attribution = select_run_turns(sources, run_id=run_id, start_utc=window[0].isoformat(), end_utc=window[1].isoformat())
+        report["session_totals"] = report["totals"]
+        report["session_context"] = [{"tool": s.tool, "file": s.path.name, "totals": _totals(s.turns)} for s in sources]
+        report["totals"] = _totals(turns)
+        if not turns:
+            report["totals"] = {key: (0 if key == "turns" else None) for key in report["totals"]}
+        report["attribution"] = attribution
+    else:
+        report["attribution"] = {"method": "legacy-whole-session", "economics": "inconclusive"}
     sidechain = getattr(session, "sidechain_turns", 0)
     if sidechain:
         report["sidechain_turns"] = sidechain
@@ -518,6 +567,7 @@ def main(argv: list[str] | None = None) -> int:
             if not session_path.is_file():
                 raise TelemetryError(f"--session is not a file: {args.session}")
             session = load_session(session_path)
+            sessions = [session]
             if not session.turns:
                 raise TelemetryError(f"session has no token records: {args.session}")
         else:
@@ -528,10 +578,25 @@ def main(argv: list[str] | None = None) -> int:
             )
             if not candidates:
                 raise TelemetryError("no session transcripts found under the configured roots")
-            session, _ = select_session(candidates, window)
+            sessions = []
+            for path in candidates:
+                try:
+                    candidate = load_session(path)
+                except OSError:
+                    continue
+                if any(window[0] <= turn.timestamp <= window[1] for turn in candidate.turns):
+                    sessions.append(candidate)
+            if not sessions:
+                raise TelemetryError("no session token records overlap the run window")
+            session = sessions[0]
 
-        phases = [] if args.no_gate_phases else gate_phases(run_folder, session.turns)
-        report = build_report(run_id=args.run_id, session=session, window=window, phases=phases)
+        selected, _ = select_run_turns(sessions, run_id=args.run_id,
+            start_utc=window[0].isoformat(), end_utc=window[1].isoformat())
+        phases = [] if args.no_gate_phases else gate_phases(run_folder, selected)
+        report = build_report(run_id=args.run_id, session=session, window=window, phases=phases, strict_attribution=True, sessions=sessions)
+        report["attribution"]["source_coverage"] = "explicit-session-only" if args.session else "all-discovered-overlapping-sessions"
+        if args.session:
+            report["attribution"].update(complete=False, economics="inconclusive")
         payload = json.dumps(report, indent=2) + "\n"
 
         if args.stdout:
@@ -545,8 +610,8 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"[OK] {ARTIFACT_NAME} written for {args.run_id} "
                 f"({session.tool}, {totals['turns']} turns, "
-                f"{totals['context_tokens']:,} context tokens, "
-                f"{totals['cache_hit_ratio']:.1%} cached)"
+                f"{format(totals['context_tokens'], ',') if totals['context_tokens'] is not None else 'unknown'} context tokens, "
+                f"{format(totals['cache_hit_ratio'], '.1%') if totals['cache_hit_ratio'] is not None else 'unknown'} cached)"
             )
             if not args.no_patch_manifest and not patched:
                 print("[WARN] no evidence-manifest.json to patch", file=sys.stderr)

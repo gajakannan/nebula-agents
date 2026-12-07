@@ -463,3 +463,7 @@ A blocking finding must yield `REQUEST CHANGES` or `REJECTED`, not be smuggled i
 ### Validator Defect Waiver Mechanics (§11, §22)
 
 If a validator defect would block closeout, the PM may waive the affected rule(s) via `evidence-manifest.json` `waivers.validator_defect` with a follow-up owner and target date, mirrored in `pm-closeout.md` `Validator Defects`. Code Reviewer should not silently bypass blocking findings; only honest validator defects qualify for this waiver.
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

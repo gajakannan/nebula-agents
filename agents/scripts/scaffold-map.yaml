@@ -47,3 +47,6 @@ files:
   - template: githooks-readme-template.md
     destination: .githooks/README.md
     required: false
+  - template: kg-adoption-template.md
+    destination: planning-mds/operations/KG-ADOPTION.md
+    required: false

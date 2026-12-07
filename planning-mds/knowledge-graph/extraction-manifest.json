@@ -1,0 +1,747 @@
+{
+  "contract_version": 1,
+  "implementation": "276cafed6c7e8ebf622245479d11f3e696e9b619e6d2769d383681b9abac6152",
+  "inputs": {
+    "agents/product-manager/scripts/tests/test_contract_compat.py": "2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac",
+    "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": "1c64479d6ef5ef165861d4654e2db1e11471fc8a2d44f16a4f76573ef74fef5c",
+    "agents/product-manager/scripts/validate-feature-evidence.py": "edf4e0154452c3cb0330eb934851685a060f1c023552e7d906a4240a6a1513f9",
+    "agents/scripts/audit-contract.py": "57d84f340e56a9fa13a3f43bf49f5b5de0cf4bdcc290e117433cfaa5ed4183c9",
+    "agents/scripts/capture-run-telemetry.py": "7130647a5117eccf1c55bfecd86373cccd06da0da9615317659e47851574acb4",
+    "agents/scripts/gate_runtime.py": "4a152f44b60e7ffe679bc102a6e577fdfe3e800b3e094224f2f158c50fad634e",
+    "agents/scripts/kg_generation_receipts.py": "3795e52ec4a04ff5d2c0b1c3bdc41034a9cf85b006ea82a9a51d25fdd36ed1d0",
+    "agents/scripts/render-prompts.py": "0c03a19cb6f3b27d35e720d3be01a15b31c05746ebaa2f462c5ddb974ff8902f",
+    "agents/scripts/run-gate.py": "01873289ed4c0adffcf49f7e1b433ced3fb23e6f95716af91502c4910c59d4aa",
+    "agents/scripts/tests/test_capture_run_telemetry.py": "27f93ab1d2ac333bdf02b0b48715b2e352163cb9164651bf6ef3f1c9edaccd84",
+    "agents/scripts/tests/test_contract_conformance.py": "df212c8964df3aecb781425dcc37cfe5beaee3b637532ca4ce3189fbb74beaa6",
+    "agents/scripts/tests/test_init_run.py": "e2f94dffc32fee99eea4ea07d5d80d6a4bde8d958960a1fe1ae92c14d8b80c8f",
+    "agents/scripts/tests/test_kg_generation_receipts.py": "9f5dc1349feaf776026fd61f30d67d6cf8a0479dc65691d7844967d8b57750a3",
+    "agents/scripts/tests/test_kg_telemetry_attribution.py": "27d6a19ad937022f0b4536610bb8170066b7893adc9232b1c0de34aced1cd076",
+    "agents/scripts/tests/test_run_gate.py": "3f4b0f7129c8fb658c7dfcebe8b6c434e14a585c49b350ee6a859fa0cb3c284d",
+    "agents/scripts/tests/test_validate_action_specs.py": "d57b81eb0567cef03ff37e26ebc4d7126b57fea4f529812ed139b443b0485d92",
+    "engine/src/nebula_agents.egg-info/PKG-INFO": "570108a70987c428529b96af335c30605dc2626b44c808729a7731b74ff57edb",
+    "engine/src/nebula_agents.egg-info/SOURCES.txt": "7d6adfea87f946daa45bc75e640e0cc73c19d1d2ed8a82db76b9ce3ba7561f9a",
+    "engine/src/nebula_agents.egg-info/dependency_links.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "engine/src/nebula_agents.egg-info/entry_points.txt": "0d80ebdc6c284afd371708320b51bc44dc69c71aeec1219750403159a9ac20e0",
+    "engine/src/nebula_agents.egg-info/requires.txt": "7f8670cae21da18ed10ae0205b405fed3619aecd09f8c7d9c2a4be096f3530d9",
+    "engine/src/nebula_agents.egg-info/top_level.txt": "05040a9b63c46c859e3c7f3510d5a45297c8398882b60619be65aceb6c243405",
+    "engine/src/nebula_agents/__init__.py": "37b9b77587453a43e6e48efab09a734abed4649e624af4710edc5b7ca06c76e9",
+    "engine/src/nebula_agents/__main__.py": "a3344f296a498f5b39ab264f5090c0b478174c10a142d7109062a8e118bac346",
+    "engine/src/nebula_agents/application/__init__.py": "4d3f7c768436e214f1a8d09412aca554bcce09ff43984509918093f3790ad311",
+    "engine/src/nebula_agents/application/authorization.py": "b2a4fbaf9261f86be2a925e41d55ad25f3b1158a2a49d5d99e9823bb09657cb6",
+    "engine/src/nebula_agents/application/capabilities.py": "3366f3245371e6ff3dcf3c1b19881e6c4bf3989c5de4b3092a1db9351f5f5e48",
+    "engine/src/nebula_agents/application/commands.py": "d413ae48145058ba183b384ab85d575e7f05860a628bc029cb7d9b42468ab1dc",
+    "engine/src/nebula_agents/application/evidence.py": "04823222fdbcb9b1728960e54ab375b53272e25407aefd6b4f364b9ce96dc236",
+    "engine/src/nebula_agents/application/gates.py": "69687447c0ba6733fbca967a2ee8a8b95fc1faa1461d52e8635c50073d5306e3",
+    "engine/src/nebula_agents/application/learning.py": "0f1174ccd918fd5a0a1f3ca6922ebcd9dc8ce5039a2e2eb936a3c6861a90fd4d",
+    "engine/src/nebula_agents/application/metrics.py": "65762f0a6514c4118d49e649ffac93f5a1bfb2322829c9ea2214da94afbfd9f2",
+    "engine/src/nebula_agents/application/ports.py": "317e8f6cb210e2d4f9f2f770e6fa1216e3569913c291ec07c7f14326b6767b95",
+    "engine/src/nebula_agents/application/preflight.py": "ba89cde393207a8f354828074e3f1378220ffc698790adacf7672eef863ce9d4",
+    "engine/src/nebula_agents/application/queries.py": "1401e454d857a26f64065ff59d9e0c4c01b75f550d06931c3114ed29aec0eb37",
+    "engine/src/nebula_agents/application/runs.py": "950db209e8bf90594a72f9989be6d38b18dbaaebbbf7d9665a3a2a286fdcf489",
+    "engine/src/nebula_agents/application/transcripts.py": "80d13f26a17eae2efbfd96d8df884f192cbe6c232235d14bd7dbeb72d4d27c0b",
+    "engine/src/nebula_agents/bootstrap.py": "48c7ff47e83d811675b57dd33419df84f1464aaddc675844d4d61b371fa3db3f",
+    "engine/src/nebula_agents/domain/__init__.py": "34d586c6bae301ad54ecf2e8fca554232e41c974a7d99ebd1749606bb20e8f77",
+    "engine/src/nebula_agents/domain/artifacts.py": "5c5406993a79a2009eeedd31f4d9a7808ebfb165289803922b72a9e1d864500b",
+    "engine/src/nebula_agents/domain/capabilities.py": "dd35bdfb4db600d48879cc2b3ace95ae157746186f41369d4aae30213cbe5fa0",
+    "engine/src/nebula_agents/domain/enums.py": "9645ca493331a9eb88550ecdecde3be503b69ddfeea4c4e9089dd2e78516ca6b",
+    "engine/src/nebula_agents/domain/errors.py": "bd8297a347df2ab8165a11c366c0c03ed73e0f468398b6bf91df3d073e75ba85",
+    "engine/src/nebula_agents/domain/metrics.py": "e4d55717215f4e86919c4fb18b21bac2a87ffd99f73f1071522808479ba148e2",
+    "engine/src/nebula_agents/domain/models.py": "e600999b29e02b66e57e7398c96f5db45072eb987fe0f1200c1abfcf33e18b15",
+    "engine/src/nebula_agents/domain/path_contracts.py": "b74a6c5cbb23076ea502455ffebcdb83b50b4269ac9fecc02672aacead0dfc50",
+    "engine/src/nebula_agents/domain/proposals.py": "ecccf44effcffea3195740feb73dbbc68335d6feab30a29024621fc43075ac2b",
+    "engine/src/nebula_agents/domain/redaction.py": "4eef7cfa6626840197b1f6418bb9058d112d306fcf037bd99a48f692ea40400e",
+    "engine/src/nebula_agents/domain/summaries.py": "d5d66c068ec95018892f9817ea3612b37dc2eb5763f99736e8c5ecba5e574718",
+    "engine/src/nebula_agents/domain/transitions.py": "796500a08e5fcd00ef414789f1743ef73184b99642a1e5bad262cd086e4a37ca",
+    "engine/src/nebula_agents/infrastructure/__init__.py": "7d7a04a07cc8595d1e1b0eac75c3e39f31a681fb963efb38196df59630efa446",
+    "engine/src/nebula_agents/infrastructure/artifact_index.py": "155d73101a8f6cda27fc9821717dadb3c75c4a3e118d25f4690ebb08f9da3916",
+    "engine/src/nebula_agents/infrastructure/atomic.py": "9eae5d336705cefb60775e2821319e9a38b05929ad2256c3a08f8a74c9e00a12",
+    "engine/src/nebula_agents/infrastructure/capability_probe.py": "04c1e3a7a046ad5c82f5cd98e26a09ea9ad9e6d136aeb59ac358c39a44313743",
+    "engine/src/nebula_agents/infrastructure/config.py": "10432786bfd794911fb345c6ee8bce47b8aa6610fb706bef1f05ac8dd3b62dfe",
+    "engine/src/nebula_agents/infrastructure/filesystem_store.py": "445efa24d966c829d27810e07a1fe669cdd52a690e5e7604bdea9d7fba47bef2",
+    "engine/src/nebula_agents/infrastructure/identity.py": "7207887355b6862b8b98055f7d0fed40d53f59f8fa083e54bf661fca60171862",
+    "engine/src/nebula_agents/infrastructure/policy_store.py": "9c8edb17226255d51770a65702fc37672ff675c53dde22d7bee3e9880104f915",
+    "engine/src/nebula_agents/infrastructure/process.py": "a1b7c0b37c59a3cc98cb1e59101c4e5cf6641df524574719f4e9c29e24f535ce",
+    "engine/src/nebula_agents/infrastructure/proposal_store.py": "590807b658b5273a05f6dec40fa14591a638ddd8a7a8db9dbe80bfb8fd7adbe9",
+    "engine/src/nebula_agents/infrastructure/providers.py": "e4333af672b47f4f800e0de26434bb98e7fb47e1c92a64ad7bb2ef723be024f1",
+    "engine/src/nebula_agents/infrastructure/schema_registry.py": "2fb597750d747e82fa26c2f462cc2f1b4e3aeec0d32930b9d2c80b4e41fb9259",
+    "engine/src/nebula_agents/infrastructure/summarizers.py": "af00d422a3d5723fc4adf1f290f895ba9dfddbdbe37f4f8e5104fa10d1168b47",
+    "engine/src/nebula_agents/infrastructure/tmux.py": "bd3f7438fc39d8e29c2d531462e45020061b26740eb4147f197dd799b9ffadba",
+    "engine/src/nebula_agents/infrastructure/transcript.py": "d91b4ce0093a0daf8257fef3fc58cdbde52eec656592b32fa97b1c2de6987b89",
+    "engine/src/nebula_agents/infrastructure/transcript_filter_entry.py": "515fc6464fba413686a8da67595436f4e7c93d67460ed68ca22b8764830098c1",
+    "engine/src/nebula_agents/infrastructure/watcher.py": "4e701fde1a3b1e4877ad5e6b4618095c122496f794f3d6b4924c0161a7c83f83",
+    "engine/src/nebula_agents/presentation/__init__.py": "f9ab4457e7604f51be8b7daa03516cd4f9094bc6c3e4c59cc375dbf4da7b875a",
+    "engine/src/nebula_agents/presentation/cli.py": "70b6fec16a9dcd258196dba989446f0646d26774d70add8d26250c4993eeab0d",
+    "engine/src/nebula_agents/presentation/formatters.py": "17a6dcc5b97ff0dc3fa7c390591eb634591e907e488d6552fadadbba9573046c",
+    "engine/src/nebula_agents/presentation/interop.py": "ec6b9f69088fc32ad07b660276ce932245718c44d3c42806c90fe3361babac9b",
+    "engine/src/nebula_agents/presentation/mcp_server.py": "4739041001f8bc2092c6ceeb815670ff4be5683fe523a024f08dc924cd9633aa",
+    "engine/src/nebula_agents/presentation/session_entry.py": "69a97892901e51ff10d05bcb72ef10ae1b0bbc4cc85e6130349653802bb8fa19",
+    "engine/src/nebula_agents/presentation/transcript_filter.py": "510108c66f09bd4749506f73577f5e4b6e9884914351601b731740f69f5b778a",
+    "engine/src/nebula_agents/presentation/tui.py": "18d34bcd487c053c39c1d9bc12416fcbd4799c2beecc8710836090ed4b1b4db0",
+    "engine/src/nebula_agents/product_root.py": "c25a9fd775515d54fd19e28004a5bc06b18d183eb6086e425dd8876cc5871016",
+    "engine/tests/conftest.py": "5bcff1ce213c96f4f7fabe7ff5cc4e3ed84e3a5ae9895c1ac5e4ee94a97114ef",
+    "engine/tests/contract/test_cli.py": "b2726fc0efd4017144117bfc308bb22c0ad5351b0d0c8e4d8bbd370b92bfcdbc",
+    "engine/tests/contract/test_cli_edge_contracts.py": "0c58c3faad3c6cfd4b87ca18c2e9b840903acee9ad8f8c4971c8399ec03f8999",
+    "engine/tests/contract/test_contract_files.py": "0a4d9a42af864450db3764a7c75f0a5fd99b2e58ba49b2ec9f3256357fa578d3",
+    "engine/tests/contract/test_evidence_cli.py": "069ca8777dc02c69811777719009e06c42da726bfc774a5a5ff66f3513e5f6d3",
+    "engine/tests/contract/test_f0003_record_schemas.py": "fdbd8db42ab0645728e115d000bda8c08b49cb8ee6dc9a100ad45dedf4f2e825",
+    "engine/tests/contract/test_facade_split.py": "d67d81b88321c2ec8f9b3e92ce488a9a6eb45eb6d1eb6a4cb936505357edf830",
+    "engine/tests/contract/test_formatter_interop_edges.py": "abe74fccc72f8dc6c64160a24539a5a2173b18ea09433d0f6684dae3ccf9dac9",
+    "engine/tests/contract/test_formatters.py": "e2c9c58d4f16d1cfe1f32da68bc4ab1177c1efa768e31a28f518f0fc486f8b4d",
+    "engine/tests/contract/test_json_schemas.py": "6893fe67daa4442069a7315ab1adffbdb1874d31eeb93c41a9221974093d3f90",
+    "engine/tests/contract/test_layering.py": "bf63a3021ce1332e226a6610274c980c5dd68be54511e72d49ccfc26bbd84513",
+    "engine/tests/contract/test_mcp_tools.py": "27c8ca4db6f10f161a3b977a28a334360aa36330964073d84b6d3d3f492abc22",
+    "engine/tests/contract/test_package_contract.py": "488489197a02173de480848c227424e97b43443c10cc893377adddb193ba6d1e",
+    "engine/tests/contract/test_summary_determinism.py": "8cb60aa59f42505059801e4ecd3b66838707b080b8a736f4d20cd41a5b68b9ef",
+    "engine/tests/fixtures/fake_provider.py": "74906f60259a46e39a8b40c1001460b9e727c5cf900022d5753c8c7c3ab1f44b",
+    "engine/tests/fixtures/summaries/command-log.jsonl": "ff3a82c390e4e13deed21f238f73901b077ea02277e155eb1cc51e433a6abe56",
+    "engine/tests/fixtures/summaries/manifest.json": "c9aa1129e1ddf09513e025c98991337a85577cbdab2ac8a9ba1000d056f9d6f3",
+    "engine/tests/fixtures/summaries/secret-bearing.txt": "3a3376c85c1ac20c09bc2d0ea4baa9a39a3e04638b6ce3e343120ecbf95c0376",
+    "engine/tests/fixtures/summaries/transcript.txt": "7244cb9bd92bdb1ac10673648c701b0a71078a6b6c4e39e0d355f14f4eb4896c",
+    "engine/tests/fixtures/summaries/unsupported.bin": "5a67b146f6fe826ba0f3f0c9b17f8fb23d8311b1f96e3a9c57db0735d75517c2",
+    "engine/tests/fixtures/summaries/validator-output.txt": "ee386ca1999d60c096ba1ef94d2f882a8ca3c9b17144b542f29c019d60c74933",
+    "engine/tests/integration/test_artifact_index.py": "2a6107dc1e8da2b3aacbe5829e80fcb6ba5c233c24b66e3bf6fbc17922cd6b3f",
+    "engine/tests/integration/test_bootstrap.py": "164b7498c39908c2ac680c95470af9d3b53bdee5435334051aab712f246460d7",
+    "engine/tests/integration/test_commit_reconciliation.py": "9945bf4210cab2221f39d5186b85491f0a155634bfabb56f3358153face38323",
+    "engine/tests/integration/test_evidence_summarize.py": "f2eadd7be8d03ee323be2aef816d2a3eda3ad602348b7e68a9e7e75433132b28",
+    "engine/tests/integration/test_f0003_lifecycle.py": "361c13768676c92f83f2abd2adbc45327830ee00d6c7795cf2e13a6fe5829128",
+    "engine/tests/integration/test_filesystem_store.py": "ee18dd32d8e902c21e26ba5242ad3095df8c8583cbd9a38491472ea5d35e2073",
+    "engine/tests/integration/test_learning_proposals.py": "85752424a00d4ed64c07edf261b1d6816925436daa551df4abc63843650fba3b",
+    "engine/tests/integration/test_process_and_providers.py": "4690ff574c6899de4966d6e24f846afa98e7e9a418bc46c0ab073c6d88bd816b",
+    "engine/tests/integration/test_real_tmux_lifecycle.py": "39d45f492207ea6304b19c121ee84cc06a3a59fc4ed0ced823a9ba4994a0e0e1",
+    "engine/tests/integration/test_story_validator_descriptor_boundary.py": "59301a2d5144944c41d273b09ffc7fb352c65f8044870e20183a15662e1ae629",
+    "engine/tests/integration/test_transcript_adapter.py": "10c1581f02a1d45c51bd89161079aa4f5b28590a9f7875d5d4bc84eddc8ea2bb",
+    "engine/tests/integration/test_transcript_filter.py": "b95bdb2f76a2206412ccc85ca3d40715683d18b7f00cc225607b46cd2d9b579b",
+    "engine/tests/integration/test_wrap_launch.py": "a2fc1762c1720b616266152a2347f31047528bc16213acc025745eb1d173f5b7",
+    "engine/tests/security/test_f0003_boundaries.py": "63949920acd26bf8ff73768ce8c183dc47c3d402c6648425aafc81a5d226acfe",
+    "engine/tests/security/test_presentation_boundary_edges.py": "c3e9894009ae9a9f98ed79fa137126fdbd63fbfded8d425c4d0bee520ba3ef94",
+    "engine/tests/security/test_redaction.py": "50701e75181d2822f1384c149a156721899e13278577995fec08ee8f02883a44",
+    "engine/tests/security/test_session_entry.py": "63b67f5ede67651cccf5da85d09a20f18d28af4baee3c30e6941f4e864fbcbc6",
+    "engine/tests/security/test_static_execution_boundary.py": "e496b36194cbac7e4efe17c80db29372bdae4130fbadd782da111d5895b6daf4",
+    "engine/tests/unit/test_application_services.py": "c94b91aea4a388a23dc205af7aec0ab0cc0793cd158e43f381caa21c81f82a93",
+    "engine/tests/unit/test_artifact_identity.py": "da483ac440079aaf64656064afa11a7fb2d79fa917920e40c4bd0c3f927ffdad",
+    "engine/tests/unit/test_authorization.py": "2a3455b4fdb46f749675d3bf65c4d1c56487c457f0570d1306afdef04c058471",
+    "engine/tests/unit/test_capability_matrix.py": "5b7d4997bce802e9b9c0660dcce632b5dfa1fc31f33ebd3742a8fec4c15e1202",
+    "engine/tests/unit/test_f0003_domain_records.py": "b56519c8dd27b1a7c636293afd2f1196a921d18b268da01aef1e0a235f2507b4",
+    "engine/tests/unit/test_metrics_derivation.py": "fbf4ab671c0832696d24291e5f1bffe3113791b12f0d77782c1fa6c7ef0d498d",
+    "engine/tests/unit/test_models.py": "918a8d366167c6b7e3d3dae935d7d526bd69ba54adfa9ca1259990467ba3b1ec",
+    "engine/tests/unit/test_preflight.py": "1b3b27ca247253ad3b186cd40a617a5a38844ff9b5966c9c443993495f4f9998",
+    "engine/tests/unit/test_runtime_config_identity_policy.py": "784cf145dab6f615f0c5de354c8cc2e63a691b43a940bf99387f335d9f827e5f",
+    "engine/tests/unit/test_tmux_adapter.py": "1be65ca73b3ca849d9d27d6c709ad1b2ddff39f8d4003171d0698488ae655965",
+    "engine/tests/unit/test_transitions.py": "c35a058469f66341d54cee55e0913defcf24229666041c547e319f0f9de45ada",
+    "engine/tests/unit/test_tui_actions.py": "462766293ea35beead2982edb23c4963c4b6c155b0111890b1bb3f9e6d284e6d",
+    "engine/tests/unit/test_tui_behavioral_coverage.py": "d88a3a1262f37bbc9548746083c5d51657e92558f393e1e30d6ca792f6276826",
+    "engine/tests/unit/test_watcher_validator.py": "d7bf00b122692ed711b47054121d5f67c32d087a6edd92a5a8c07d46a990be64",
+    "planning-mds/knowledge-graph/code-index.yaml": "b9904a0ff800ae250961abd1209e6f5ea0c68c6d4dacfbe041a38d91d09c445c",
+    "scripts/kg/benchmark.py": "5cc4717f99e8314a88edf56ac411a9f10bc648cbb2c7d4af267f3f33fc92f45a",
+    "scripts/kg/blast.py": "20596aab5c5cf06ca2aef57f90b3e3e5a2047624982d2d0ff5e971381ce70bc9",
+    "scripts/kg/cochange.py": "1b9e65674d06042c62d5f4e790a8da511d31d76bbadff9fabb81d055db240937",
+    "scripts/kg/compile.py": "44adb1807ddf2f775b8aa19e2cf7c8397e83eaa0d94ea815549a08b9e0e59149",
+    "scripts/kg/coverage-gaps.py": "cb4a755f78eb9fda617ab3650657d62739c52695d5333876c0cdc14a6e7ee624",
+    "scripts/kg/csharp-symbols/.gitignore": "6c5082c7e6de3e350189c67a1aacf757485ecc26e0a3cf96683528565f3e5f12",
+    "scripts/kg/csharp-symbols/CSharpSymbols.csproj": "ad886d4ee51ddf839209c790096973f5e26b0dd1335a3a6e65e48db7c2ce0e8f",
+    "scripts/kg/csharp-symbols/Program.cs": "282d7d5cade682b77855e7e72bd4559cc363b5eadb3bba3aaecb50de3eeebc36",
+    "scripts/kg/csharp-symbols/bin/Release/net10.0/CSharpSymbols.dll": "a7aa05343acd3ec59ddc649adeed32956982a60627a8f5d0c7acdf31571baab3",
+    "scripts/kg/dead-code.py": "7a0633bb2a85c31c3c756a5a083f62ada21b9bf599133dcf5ed0f118d218acd6",
+    "scripts/kg/decisions.py": "b094badae7bd641bf3fdc41c81ceeac64fc9e67950561d927dfc8ad09aacc43a",
+    "scripts/kg/decompile.py": "93345822643a93c3b3a45e2781735f2438e86fb42eca2aeb3feb09df1b05a6e5",
+    "scripts/kg/diff-impact.py": "eebd15afa8d505d9a6ca0aa4535bbb3b8090228aa3c27f1be098380e9b27bfc5",
+    "scripts/kg/eval.py": "9c681fb1b36bccb6ae4147c30e3e8a6a57573e4659d16f1e520909f528777f4f",
+    "scripts/kg/extraction_contract.py": "07e73759160f5cb8acf2f7582cfed047ab8501524c4756e9f18080ab4ef9ed90",
+    "scripts/kg/hint.py": "0dcc6e549a34feb7d07561ee45acae40b6b9cc7ba9829202664438807f105ca5",
+    "scripts/kg/hotspots.py": "9a5d65a198eacbc7adda050c7a19b8ffeb61ac728092ccd1f73232aa0250a1b5",
+    "scripts/kg/kg_common.py": "e68b6d780011d6fa452599fa011c9472fdce2d693c2be1c6e3177df5299be775",
+    "scripts/kg/kg_usage.py": "f56af92cca64018435bdc99145eed87bc344acfc8546e05f25bf1721dd6781df",
+    "scripts/kg/lookup.py": "5648ab75dc6d80ec2efa515d22ec629a84627c3df3cce838dabde3d373004905",
+    "scripts/kg/mcp_server.py": "b50d138f3173f2750c561348fcc076b2b8b7fb1c6dbb0d021194d7aebe813654",
+    "scripts/kg/merge3.py": "36c66e50b68c3f7d48d3e42118ef1a134c4863556cd2fdeb5ddba4e3b7505abb",
+    "scripts/kg/pagerank.py": "dd9eee782a259454119dce477fe70750da7f04ab463937d9d725b1777d64d3df",
+    "scripts/kg/portable.py": "da44986b12515fd2f0f59498ce14ea4cc32dfeca081455cbdcb76c1b0bcb8aa0",
+    "scripts/kg/reconcile.py": "edd9d419aca6927436c08f95c5cad74d7bf655d26fc4f92110693dd3c1318634",
+    "scripts/kg/reproducibility.py": "5a5a2d4e7dcdacb22d6de9f9bbfc981a9cf79cd924f06e76382be5c6f5b36fbd",
+    "scripts/kg/risk.py": "644e6e72c69220b19d1eeb5915e160f2f3b947c94a751cdedca742ef25895329",
+    "scripts/kg/routing.py": "3a9fa64826f9b97a6503c6c6ea52885e9091fdc6a8c2d8b6a30faa5c4020f0bf",
+    "scripts/kg/shard_validate.py": "32f007fff894e61422b993f807d6882111034bc47b1864bc0e1c8c8fdaa0ce5b",
+    "scripts/kg/symbols.py": "66ddd5c5f74057c49231059a904c00957478df36174589e177d1d6012ad8c67b",
+    "scripts/kg/telemetry_rotate.py": "116054e6c890edd98724e02a220d6fffe64a8ff24dda71da8fc4dd24ba22b9a3",
+    "scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs": "a5e0e8094c0e8d005bc471a676d1a423d7ba741c8845c429cabf6c39c13c8768",
+    "scripts/kg/tests/fixtures/value-benchmark/src/auth.py": "2f230a8568e627c035736a74ff8053db94b44b49eb72320fc43e86cf22ca77f6",
+    "scripts/kg/tests/fixtures/value-benchmark/src/caller.py": "516a4ef43b249c431c7ad5f8655a78cf9896301efca402246a02ceb1b1a2b2fa",
+    "scripts/kg/tests/fixtures/value-benchmark/src/duplicate_a.py": "c17fa52b67d097c793f76548dcc6f38e7c6a0e74e7aec688a3a2b02b667b2149",
+    "scripts/kg/tests/fixtures/value-benchmark/src/duplicate_b.py": "ba0c035d3dcd01c22642a6624a024c9ba21df6ebe42f30af906ddb0a2ddf659d",
+    "scripts/kg/tests/fixtures/value-benchmark/src/endpoint.py": "49a31243c5df720230d10ed66a0d2e630a9f72d262e2efcd7d53666b98831c93",
+    "scripts/kg/tests/fixtures/value-benchmark/src/extension.py": "74b8dcb9e594e11584771a6b9cac33830d431e42243ed7a3b3cf7c8be2e4f790",
+    "scripts/kg/tests/fixtures/value-benchmark/src/extension.ts": "9b8b9eca31cfa10d27abd8ba4d61446cf826afd77637663f572f0f6c45365149",
+    "scripts/kg/tests/fixtures/value-benchmark/src/service.py": "f11cef235b55f266d65dc109c4921527d7579bd94f9af345343792cb30fb8561",
+    "scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py": "35bd9065d3d3547705457b4c59ae158c370b58b7e587f62e12fe59df127e40bd",
+    "scripts/kg/tests/test_compile.py": "253f02b946645191e0375ca59f6662d494199b9d889e182d1bbafbd15f8a1cea",
+    "scripts/kg/tests/test_decompile.py": "74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff",
+    "scripts/kg/tests/test_eval_source.py": "697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153",
+    "scripts/kg/tests/test_extraction_contract.py": "48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46",
+    "scripts/kg/tests/test_kg_usage.py": "fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5",
+    "scripts/kg/tests/test_lookup_tier.py": "74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14",
+    "scripts/kg/tests/test_mcp_server.py": "bfa17587a429388e528df3b19cfa1c173abc4240b2a66640a9eb908f3162baf0",
+    "scripts/kg/tests/test_merge3.py": "1eb968e71bc112cedd803a5a3699057fd7741877f9939e892b73fad89f592f62",
+    "scripts/kg/tests/test_portable.py": "f152a771c822dcd11489881a0442e249ab669a8135185d8ae162ce664868100a",
+    "scripts/kg/tests/test_real_extractors.py": "3aa6f2e7f672381b3dc655c8ff21138bfead4776331380f77f10415c7750675f",
+    "scripts/kg/tests/test_reconciliation.py": "c1370314c04446174e4c6df4bdca593212b429472257ad25034069e3c62bd1a5",
+    "scripts/kg/tests/test_reproducibility.py": "37a252ab7404e60a48672b416dfa0e369e3a7a3b70ff60d6b9fa09d7eaf7a2b7",
+    "scripts/kg/tests/test_routing.py": "8ea96ba7e449eaa4e5988a2aff5a31f662edbcd59d3183a0091f79699408e68f",
+    "scripts/kg/tests/test_shard_validate.py": "d4d6909b11ed2299c40e0a1abb9c7a36c1c6ef15240cde4e91341041373149b3",
+    "scripts/kg/tests/test_symbols_sidecar.py": "faf48786242cd18b943b27e37d66f8f5d25411f16548e7d84d89d265502aaf3f",
+    "scripts/kg/tests/test_tracker_gen.py": "9b5f19a35fe4472fcd7cbb28867cbd65e46adf785c32e8984c94dd4b90aeac52",
+    "scripts/kg/tests/test_tracker_merge.py": "d1a8a47a1930d5d90ff435a560f8707897b24051aad6290bb1cbffbd49e707e0",
+    "scripts/kg/tests/test_value_benchmark.py": "8df3cc23e2cb1c8ef942151598e5c5f9774de5f80dd6d9728009679c4897ed31",
+    "scripts/kg/tests/test_workstate_digest.py": "946e9fa836a3716a0bf252018d0f51347505711a6136b5a5e46086969dafd401",
+    "scripts/kg/tracker_gen.py": "a1d9531ee43d2b336c7abbd248f09d9e1ce6ce1a26c0da6d3100a814fece6e34",
+    "scripts/kg/tracker_merge.py": "9b848af8fcfb1b6520ca77e22916b96efd276150bef5279242c5d7efcf8793cd",
+    "scripts/kg/ts-symbols/.gitignore": "88b6b09796bc021a6f46b5964be1cbe30ef7a25d613ee43f868e720ee4d15587",
+    "scripts/kg/ts-symbols/extract.js": "bc1cb00bf7ee5e03709a7f4888d1718cddbf83e12a438a22b9594177752cc34f",
+    "scripts/kg/ts-symbols/package.json": "17941f6538da397a86ba5f3d22aa738e7487b5e3d6d0b6b677d3d24b20abf849",
+    "scripts/kg/ts-symbols/pnpm-lock.yaml": "8d0c33c20fbe1eb401059bba878a07a44651a6222068dbe3cec000c3563385bb",
+    "scripts/kg/ts-symbols/pnpm-workspace.yaml": "bb7b2a72f2bda4cca4cee52d02063bf99671e295d1d26f2533b6871febd7416e",
+    "scripts/kg/validate.py": "838793d3645500c9892fc721f83873287aa895884bbc1a0b66ed20429be3a1bf",
+    "scripts/kg/workstate.py": "31625725e2edea123e087371863d6e2b3809e39197681e0e107647267f1172dc"
+  },
+  "memberships": {
+    "agents/actions/spec/feature.yaml": [
+      "agents/actions/spec/feature.yaml"
+    ],
+    "agents/actions/spec/plan.yaml": [
+      "agents/actions/spec/plan.yaml"
+    ],
+    "agents/product-manager/scripts/tests/test_contract_compat.py": [
+      "agents/product-manager/scripts/tests/test_contract_compat.py"
+    ],
+    "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": [
+      "agents/product-manager/scripts/tests/test_kg_inventory_gate.py"
+    ],
+    "agents/product-manager/scripts/validate-feature-evidence.py": [
+      "agents/product-manager/scripts/validate-feature-evidence.py"
+    ],
+    "agents/scripts/audit-contract.py": [
+      "agents/scripts/audit-contract.py"
+    ],
+    "agents/scripts/capture-run-telemetry.py": [
+      "agents/scripts/capture-run-telemetry.py"
+    ],
+    "agents/scripts/gate_runtime.py": [
+      "agents/scripts/gate_runtime.py"
+    ],
+    "agents/scripts/kg_generation_receipts.py": [
+      "agents/scripts/kg_generation_receipts.py"
+    ],
+    "agents/scripts/render-prompts.py": [
+      "agents/scripts/render-prompts.py"
+    ],
+    "agents/scripts/run-gate.py": [
+      "agents/scripts/run-gate.py"
+    ],
+    "agents/scripts/tests/test_capture_run_telemetry.py": [
+      "agents/scripts/tests/test_capture_run_telemetry.py"
+    ],
+    "agents/scripts/tests/test_contract_conformance.py": [
+      "agents/scripts/tests/test_contract_conformance.py"
+    ],
+    "agents/scripts/tests/test_init_run.py": [
+      "agents/scripts/tests/test_init_run.py"
+    ],
+    "agents/scripts/tests/test_kg*.py": [
+      "agents/scripts/tests/test_kg_generation_receipts.py",
+      "agents/scripts/tests/test_kg_telemetry_attribution.py"
+    ],
+    "agents/scripts/tests/test_run_gate.py": [
+      "agents/scripts/tests/test_run_gate.py"
+    ],
+    "agents/scripts/tests/test_validate_action_specs.py": [
+      "agents/scripts/tests/test_validate_action_specs.py"
+    ],
+    "agents/templates/kg-reconciliation-template.md": [
+      "agents/templates/kg-reconciliation-template.md"
+    ],
+    "engine/src/**/*": [
+      "engine/src/nebula_agents.egg-info/PKG-INFO",
+      "engine/src/nebula_agents.egg-info/SOURCES.txt",
+      "engine/src/nebula_agents.egg-info/dependency_links.txt",
+      "engine/src/nebula_agents.egg-info/entry_points.txt",
+      "engine/src/nebula_agents.egg-info/requires.txt",
+      "engine/src/nebula_agents.egg-info/top_level.txt",
+      "engine/src/nebula_agents/__init__.py",
+      "engine/src/nebula_agents/__main__.py",
+      "engine/src/nebula_agents/application/__init__.py",
+      "engine/src/nebula_agents/application/authorization.py",
+      "engine/src/nebula_agents/application/capabilities.py",
+      "engine/src/nebula_agents/application/commands.py",
+      "engine/src/nebula_agents/application/evidence.py",
+      "engine/src/nebula_agents/application/gates.py",
+      "engine/src/nebula_agents/application/learning.py",
+      "engine/src/nebula_agents/application/metrics.py",
+      "engine/src/nebula_agents/application/ports.py",
+      "engine/src/nebula_agents/application/preflight.py",
+      "engine/src/nebula_agents/application/queries.py",
+      "engine/src/nebula_agents/application/runs.py",
+      "engine/src/nebula_agents/application/transcripts.py",
+      "engine/src/nebula_agents/bootstrap.py",
+      "engine/src/nebula_agents/domain/__init__.py",
+      "engine/src/nebula_agents/domain/artifacts.py",
+      "engine/src/nebula_agents/domain/capabilities.py",
+      "engine/src/nebula_agents/domain/enums.py",
+      "engine/src/nebula_agents/domain/errors.py",
+      "engine/src/nebula_agents/domain/metrics.py",
+      "engine/src/nebula_agents/domain/models.py",
+      "engine/src/nebula_agents/domain/path_contracts.py",
+      "engine/src/nebula_agents/domain/proposals.py",
+      "engine/src/nebula_agents/domain/redaction.py",
+      "engine/src/nebula_agents/domain/summaries.py",
+      "engine/src/nebula_agents/domain/transitions.py",
+      "engine/src/nebula_agents/infrastructure/__init__.py",
+      "engine/src/nebula_agents/infrastructure/artifact_index.py",
+      "engine/src/nebula_agents/infrastructure/atomic.py",
+      "engine/src/nebula_agents/infrastructure/capability_probe.py",
+      "engine/src/nebula_agents/infrastructure/config.py",
+      "engine/src/nebula_agents/infrastructure/filesystem_store.py",
+      "engine/src/nebula_agents/infrastructure/identity.py",
+      "engine/src/nebula_agents/infrastructure/policy_store.py",
+      "engine/src/nebula_agents/infrastructure/process.py",
+      "engine/src/nebula_agents/infrastructure/proposal_store.py",
+      "engine/src/nebula_agents/infrastructure/providers.py",
+      "engine/src/nebula_agents/infrastructure/schema_registry.py",
+      "engine/src/nebula_agents/infrastructure/summarizers.py",
+      "engine/src/nebula_agents/infrastructure/tmux.py",
+      "engine/src/nebula_agents/infrastructure/transcript.py",
+      "engine/src/nebula_agents/infrastructure/transcript_filter_entry.py",
+      "engine/src/nebula_agents/infrastructure/watcher.py",
+      "engine/src/nebula_agents/presentation/__init__.py",
+      "engine/src/nebula_agents/presentation/cli.py",
+      "engine/src/nebula_agents/presentation/formatters.py",
+      "engine/src/nebula_agents/presentation/interop.py",
+      "engine/src/nebula_agents/presentation/mcp_server.py",
+      "engine/src/nebula_agents/presentation/session_entry.py",
+      "engine/src/nebula_agents/presentation/transcript_filter.py",
+      "engine/src/nebula_agents/presentation/tui.py",
+      "engine/src/nebula_agents/product_root.py"
+    ],
+    "engine/src/nebula_agents/application/authorization.py": [
+      "engine/src/nebula_agents/application/authorization.py"
+    ],
+    "engine/src/nebula_agents/application/capabilities.py": [
+      "engine/src/nebula_agents/application/capabilities.py"
+    ],
+    "engine/src/nebula_agents/application/commands.py": [
+      "engine/src/nebula_agents/application/commands.py"
+    ],
+    "engine/src/nebula_agents/application/evidence.py": [
+      "engine/src/nebula_agents/application/evidence.py"
+    ],
+    "engine/src/nebula_agents/application/gates.py": [
+      "engine/src/nebula_agents/application/gates.py"
+    ],
+    "engine/src/nebula_agents/application/learning.py": [
+      "engine/src/nebula_agents/application/learning.py"
+    ],
+    "engine/src/nebula_agents/application/metrics.py": [
+      "engine/src/nebula_agents/application/metrics.py"
+    ],
+    "engine/src/nebula_agents/application/ports.py": [
+      "engine/src/nebula_agents/application/ports.py"
+    ],
+    "engine/src/nebula_agents/application/preflight.py": [
+      "engine/src/nebula_agents/application/preflight.py"
+    ],
+    "engine/src/nebula_agents/application/queries.py": [
+      "engine/src/nebula_agents/application/queries.py"
+    ],
+    "engine/src/nebula_agents/application/runs.py": [
+      "engine/src/nebula_agents/application/runs.py"
+    ],
+    "engine/src/nebula_agents/application/transcripts.py": [
+      "engine/src/nebula_agents/application/transcripts.py"
+    ],
+    "engine/src/nebula_agents/bootstrap.py": [
+      "engine/src/nebula_agents/bootstrap.py"
+    ],
+    "engine/src/nebula_agents/domain/artifacts.py": [
+      "engine/src/nebula_agents/domain/artifacts.py"
+    ],
+    "engine/src/nebula_agents/domain/capabilities.py": [
+      "engine/src/nebula_agents/domain/capabilities.py"
+    ],
+    "engine/src/nebula_agents/domain/enums.py": [
+      "engine/src/nebula_agents/domain/enums.py"
+    ],
+    "engine/src/nebula_agents/domain/errors.py": [
+      "engine/src/nebula_agents/domain/errors.py"
+    ],
+    "engine/src/nebula_agents/domain/metrics.py": [
+      "engine/src/nebula_agents/domain/metrics.py"
+    ],
+    "engine/src/nebula_agents/domain/models.py": [
+      "engine/src/nebula_agents/domain/models.py"
+    ],
+    "engine/src/nebula_agents/domain/path_contracts.py": [
+      "engine/src/nebula_agents/domain/path_contracts.py"
+    ],
+    "engine/src/nebula_agents/domain/proposals.py": [
+      "engine/src/nebula_agents/domain/proposals.py"
+    ],
+    "engine/src/nebula_agents/domain/redaction.py": [
+      "engine/src/nebula_agents/domain/redaction.py"
+    ],
+    "engine/src/nebula_agents/domain/summaries.py": [
+      "engine/src/nebula_agents/domain/summaries.py"
+    ],
+    "engine/src/nebula_agents/domain/transitions.py": [
+      "engine/src/nebula_agents/domain/transitions.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/artifact_index.py": [
+      "engine/src/nebula_agents/infrastructure/artifact_index.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/atomic.py": [
+      "engine/src/nebula_agents/infrastructure/atomic.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/capability_probe.py": [
+      "engine/src/nebula_agents/infrastructure/capability_probe.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/config.py": [
+      "engine/src/nebula_agents/infrastructure/config.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/filesystem_store.py": [
+      "engine/src/nebula_agents/infrastructure/filesystem_store.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/identity.py": [
+      "engine/src/nebula_agents/infrastructure/identity.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/policy_store.py": [
+      "engine/src/nebula_agents/infrastructure/policy_store.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/process.py": [
+      "engine/src/nebula_agents/infrastructure/process.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/proposal_store.py": [
+      "engine/src/nebula_agents/infrastructure/proposal_store.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/providers.py": [
+      "engine/src/nebula_agents/infrastructure/providers.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/schema_registry.py": [
+      "engine/src/nebula_agents/infrastructure/schema_registry.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/summarizers.py": [
+      "engine/src/nebula_agents/infrastructure/summarizers.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/tmux.py": [
+      "engine/src/nebula_agents/infrastructure/tmux.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/transcript.py": [
+      "engine/src/nebula_agents/infrastructure/transcript.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/transcript_filter_entry.py": [
+      "engine/src/nebula_agents/infrastructure/transcript_filter_entry.py"
+    ],
+    "engine/src/nebula_agents/infrastructure/watcher.py": [
+      "engine/src/nebula_agents/infrastructure/watcher.py"
+    ],
+    "engine/src/nebula_agents/presentation/cli.py": [
+      "engine/src/nebula_agents/presentation/cli.py"
+    ],
+    "engine/src/nebula_agents/presentation/formatters.py": [
+      "engine/src/nebula_agents/presentation/formatters.py"
+    ],
+    "engine/src/nebula_agents/presentation/interop.py": [
+      "engine/src/nebula_agents/presentation/interop.py"
+    ],
+    "engine/src/nebula_agents/presentation/mcp_server.py": [
+      "engine/src/nebula_agents/presentation/mcp_server.py"
+    ],
+    "engine/src/nebula_agents/presentation/session_entry.py": [
+      "engine/src/nebula_agents/presentation/session_entry.py"
+    ],
+    "engine/src/nebula_agents/presentation/transcript_filter.py": [
+      "engine/src/nebula_agents/presentation/transcript_filter.py"
+    ],
+    "engine/src/nebula_agents/presentation/tui.py": [
+      "engine/src/nebula_agents/presentation/tui.py"
+    ],
+    "engine/tests/**/*": [
+      "engine/tests/conftest.py",
+      "engine/tests/contract/test_cli.py",
+      "engine/tests/contract/test_cli_edge_contracts.py",
+      "engine/tests/contract/test_contract_files.py",
+      "engine/tests/contract/test_evidence_cli.py",
+      "engine/tests/contract/test_f0003_record_schemas.py",
+      "engine/tests/contract/test_facade_split.py",
+      "engine/tests/contract/test_formatter_interop_edges.py",
+      "engine/tests/contract/test_formatters.py",
+      "engine/tests/contract/test_json_schemas.py",
+      "engine/tests/contract/test_layering.py",
+      "engine/tests/contract/test_mcp_tools.py",
+      "engine/tests/contract/test_package_contract.py",
+      "engine/tests/contract/test_summary_determinism.py",
+      "engine/tests/fixtures/fake_provider.py",
+      "engine/tests/fixtures/summaries/command-log.jsonl",
+      "engine/tests/fixtures/summaries/manifest.json",
+      "engine/tests/fixtures/summaries/secret-bearing.txt",
+      "engine/tests/fixtures/summaries/transcript.txt",
+      "engine/tests/fixtures/summaries/unsupported.bin",
+      "engine/tests/fixtures/summaries/validator-output.txt",
+      "engine/tests/integration/test_artifact_index.py",
+      "engine/tests/integration/test_bootstrap.py",
+      "engine/tests/integration/test_commit_reconciliation.py",
+      "engine/tests/integration/test_evidence_summarize.py",
+      "engine/tests/integration/test_f0003_lifecycle.py",
+      "engine/tests/integration/test_filesystem_store.py",
+      "engine/tests/integration/test_learning_proposals.py",
+      "engine/tests/integration/test_process_and_providers.py",
+      "engine/tests/integration/test_real_tmux_lifecycle.py",
+      "engine/tests/integration/test_story_validator_descriptor_boundary.py",
+      "engine/tests/integration/test_transcript_adapter.py",
+      "engine/tests/integration/test_transcript_filter.py",
+      "engine/tests/integration/test_wrap_launch.py",
+      "engine/tests/security/test_f0003_boundaries.py",
+      "engine/tests/security/test_presentation_boundary_edges.py",
+      "engine/tests/security/test_redaction.py",
+      "engine/tests/security/test_session_entry.py",
+      "engine/tests/security/test_static_execution_boundary.py",
+      "engine/tests/unit/test_application_services.py",
+      "engine/tests/unit/test_artifact_identity.py",
+      "engine/tests/unit/test_authorization.py",
+      "engine/tests/unit/test_capability_matrix.py",
+      "engine/tests/unit/test_f0003_domain_records.py",
+      "engine/tests/unit/test_metrics_derivation.py",
+      "engine/tests/unit/test_models.py",
+      "engine/tests/unit/test_preflight.py",
+      "engine/tests/unit/test_runtime_config_identity_policy.py",
+      "engine/tests/unit/test_tmux_adapter.py",
+      "engine/tests/unit/test_transitions.py",
+      "engine/tests/unit/test_tui_actions.py",
+      "engine/tests/unit/test_tui_behavioral_coverage.py",
+      "engine/tests/unit/test_watcher_validator.py"
+    ],
+    "engine/tests/contract/**": [],
+    "engine/tests/contract/test_evidence_cli.py": [
+      "engine/tests/contract/test_evidence_cli.py"
+    ],
+    "engine/tests/contract/test_f0003_record_schemas.py": [
+      "engine/tests/contract/test_f0003_record_schemas.py"
+    ],
+    "engine/tests/contract/test_facade_split.py": [
+      "engine/tests/contract/test_facade_split.py"
+    ],
+    "engine/tests/contract/test_layering.py": [
+      "engine/tests/contract/test_layering.py"
+    ],
+    "engine/tests/contract/test_mcp_tools.py": [
+      "engine/tests/contract/test_mcp_tools.py"
+    ],
+    "engine/tests/contract/test_package_contract.py": [
+      "engine/tests/contract/test_package_contract.py"
+    ],
+    "engine/tests/contract/test_summary_determinism.py": [
+      "engine/tests/contract/test_summary_determinism.py"
+    ],
+    "engine/tests/fixtures/summaries/**": [],
+    "engine/tests/integration/test_artifact_index.py": [
+      "engine/tests/integration/test_artifact_index.py"
+    ],
+    "engine/tests/integration/test_bootstrap.py": [
+      "engine/tests/integration/test_bootstrap.py"
+    ],
+    "engine/tests/integration/test_commit_reconciliation.py": [
+      "engine/tests/integration/test_commit_reconciliation.py"
+    ],
+    "engine/tests/integration/test_evidence_summarize.py": [
+      "engine/tests/integration/test_evidence_summarize.py"
+    ],
+    "engine/tests/integration/test_f0003_lifecycle.py": [
+      "engine/tests/integration/test_f0003_lifecycle.py"
+    ],
+    "engine/tests/integration/test_filesystem_store.py": [
+      "engine/tests/integration/test_filesystem_store.py"
+    ],
+    "engine/tests/integration/test_learning_proposals.py": [
+      "engine/tests/integration/test_learning_proposals.py"
+    ],
+    "engine/tests/integration/test_process_and_providers.py": [
+      "engine/tests/integration/test_process_and_providers.py"
+    ],
+    "engine/tests/integration/test_real_tmux_lifecycle.py": [
+      "engine/tests/integration/test_real_tmux_lifecycle.py"
+    ],
+    "engine/tests/integration/test_story_validator_descriptor_boundary.py": [
+      "engine/tests/integration/test_story_validator_descriptor_boundary.py"
+    ],
+    "engine/tests/integration/test_transcript_adapter.py": [
+      "engine/tests/integration/test_transcript_adapter.py"
+    ],
+    "engine/tests/integration/test_transcript_filter.py": [
+      "engine/tests/integration/test_transcript_filter.py"
+    ],
+    "engine/tests/integration/test_wrap_launch.py": [
+      "engine/tests/integration/test_wrap_launch.py"
+    ],
+    "engine/tests/security/test_f0003_boundaries.py": [
+      "engine/tests/security/test_f0003_boundaries.py"
+    ],
+    "engine/tests/security/test_presentation_boundary_edges.py": [
+      "engine/tests/security/test_presentation_boundary_edges.py"
+    ],
+    "engine/tests/security/test_redaction.py": [
+      "engine/tests/security/test_redaction.py"
+    ],
+    "engine/tests/security/test_session_entry.py": [
+      "engine/tests/security/test_session_entry.py"
+    ],
+    "engine/tests/security/test_static_execution_boundary.py": [
+      "engine/tests/security/test_static_execution_boundary.py"
+    ],
+    "engine/tests/unit/test_application_services.py": [
+      "engine/tests/unit/test_application_services.py"
+    ],
+    "engine/tests/unit/test_artifact_identity.py": [
+      "engine/tests/unit/test_artifact_identity.py"
+    ],
+    "engine/tests/unit/test_authorization.py": [
+      "engine/tests/unit/test_authorization.py"
+    ],
+    "engine/tests/unit/test_capability_matrix.py": [
+      "engine/tests/unit/test_capability_matrix.py"
+    ],
+    "engine/tests/unit/test_f0003_domain_records.py": [
+      "engine/tests/unit/test_f0003_domain_records.py"
+    ],
+    "engine/tests/unit/test_metrics_derivation.py": [
+      "engine/tests/unit/test_metrics_derivation.py"
+    ],
+    "engine/tests/unit/test_models.py": [
+      "engine/tests/unit/test_models.py"
+    ],
+    "engine/tests/unit/test_preflight.py": [
+      "engine/tests/unit/test_preflight.py"
+    ],
+    "engine/tests/unit/test_runtime_config_identity_policy.py": [
+      "engine/tests/unit/test_runtime_config_identity_policy.py"
+    ],
+    "engine/tests/unit/test_tmux_adapter.py": [
+      "engine/tests/unit/test_tmux_adapter.py"
+    ],
+    "engine/tests/unit/test_transitions.py": [
+      "engine/tests/unit/test_transitions.py"
+    ],
+    "engine/tests/unit/test_tui_actions.py": [
+      "engine/tests/unit/test_tui_actions.py"
+    ],
+    "engine/tests/unit/test_tui_behavioral_coverage.py": [
+      "engine/tests/unit/test_tui_behavioral_coverage.py"
+    ],
+    "engine/tests/unit/test_watcher_validator.py": [
+      "engine/tests/unit/test_watcher_validator.py"
+    ],
+    "experience/src/**/*": [],
+    "experience/tests/**/*": [],
+    "planning-mds/kg-source/**": [],
+    "planning-mds/schemas/kg-routing-v1.schema.json": [
+      "planning-mds/schemas/kg-routing-v1.schema.json"
+    ],
+    "planning-mds/schemas/kg-source/**": [],
+    "scripts/kg/*.py": [
+      "scripts/kg/benchmark.py",
+      "scripts/kg/blast.py",
+      "scripts/kg/cochange.py",
+      "scripts/kg/compile.py",
+      "scripts/kg/coverage-gaps.py",
+      "scripts/kg/dead-code.py",
+      "scripts/kg/decisions.py",
+      "scripts/kg/decompile.py",
+      "scripts/kg/diff-impact.py",
+      "scripts/kg/eval.py",
+      "scripts/kg/extraction_contract.py",
+      "scripts/kg/hint.py",
+      "scripts/kg/hotspots.py",
+      "scripts/kg/kg_common.py",
+      "scripts/kg/kg_usage.py",
+      "scripts/kg/lookup.py",
+      "scripts/kg/mcp_server.py",
+      "scripts/kg/merge3.py",
+      "scripts/kg/pagerank.py",
+      "scripts/kg/portable.py",
+      "scripts/kg/reconcile.py",
+      "scripts/kg/reproducibility.py",
+      "scripts/kg/risk.py",
+      "scripts/kg/routing.py",
+      "scripts/kg/shard_validate.py",
+      "scripts/kg/symbols.py",
+      "scripts/kg/telemetry_rotate.py",
+      "scripts/kg/tracker_gen.py",
+      "scripts/kg/tracker_merge.py",
+      "scripts/kg/validate.py",
+      "scripts/kg/workstate.py"
+    ],
+    "scripts/kg/README.md": [
+      "scripts/kg/README.md"
+    ],
+    "scripts/kg/csharp-symbols/*.cs": [
+      "scripts/kg/csharp-symbols/Program.cs"
+    ],
+    "scripts/kg/csharp-symbols/*.csproj": [
+      "scripts/kg/csharp-symbols/CSharpSymbols.csproj"
+    ],
+    "scripts/kg/generated_paths.yaml": [
+      "scripts/kg/generated_paths.yaml"
+    ],
+    "scripts/kg/tests/**/*.cs": [
+      "scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs"
+    ],
+    "scripts/kg/tests/**/*.py": [
+      "scripts/kg/tests/fixtures/value-benchmark/src/auth.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/caller.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/duplicate_a.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/duplicate_b.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/endpoint.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/extension.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/service.py",
+      "scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py",
+      "scripts/kg/tests/test_compile.py",
+      "scripts/kg/tests/test_decompile.py",
+      "scripts/kg/tests/test_eval_source.py",
+      "scripts/kg/tests/test_extraction_contract.py",
+      "scripts/kg/tests/test_kg_usage.py",
+      "scripts/kg/tests/test_lookup_tier.py",
+      "scripts/kg/tests/test_mcp_server.py",
+      "scripts/kg/tests/test_merge3.py",
+      "scripts/kg/tests/test_portable.py",
+      "scripts/kg/tests/test_real_extractors.py",
+      "scripts/kg/tests/test_reconciliation.py",
+      "scripts/kg/tests/test_reproducibility.py",
+      "scripts/kg/tests/test_routing.py",
+      "scripts/kg/tests/test_shard_validate.py",
+      "scripts/kg/tests/test_symbols_sidecar.py",
+      "scripts/kg/tests/test_tracker_gen.py",
+      "scripts/kg/tests/test_tracker_merge.py",
+      "scripts/kg/tests/test_value_benchmark.py",
+      "scripts/kg/tests/test_workstate_digest.py"
+    ],
+    "scripts/kg/tests/**/*.ts": [
+      "scripts/kg/tests/fixtures/value-benchmark/src/extension.ts"
+    ],
+    "scripts/kg/ts-symbols/*.js": [
+      "scripts/kg/ts-symbols/extract.js"
+    ],
+    "scripts/kg/ts-symbols/*.json": [
+      "scripts/kg/ts-symbols/package.json"
+    ],
+    "scripts/kg/ts-symbols/*.yaml": [
+      "scripts/kg/ts-symbols/pnpm-lock.yaml",
+      "scripts/kg/ts-symbols/pnpm-workspace.yaml"
+    ]
+  },
+  "outputs": {
+    "planning-mds/knowledge-graph/symbol-index.yaml": "38b0c3163275ba828bd59e2e836650d319574a505d369f3fe6d881d9b3925241",
+    "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
+  },
+  "scope": "full",
+  "status": "complete",
+  "toolchains": {
+    "dotnet": "55117d7d1f27537ee6e7a81b8b9f84f0b50c8cbd2d1d1e21684c31db1518230a",
+    "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+    "python3": "0e6475dfda68a9b2d93501449fc47593ca169010e8f4881577b97463fd0c1263"
+  }
+}

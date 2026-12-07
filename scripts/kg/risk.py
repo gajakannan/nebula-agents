@@ -38,6 +38,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import routing
 import json
 import sys
 from pathlib import Path
@@ -537,6 +538,7 @@ def main() -> int:
     )
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--telemetry-file", type=Path, default=None)
+    routing.add_arguments(parser)
     args = parser.parse_args()
 
     modes = sum(bool(x) for x in (args.target, args.file_path, args.symbol_name))
@@ -549,6 +551,8 @@ def main() -> int:
     node_ids, query, mode = resolve_targets(args, bundle)
     report = build_report(node_ids, query, mode, bundle, months=args.months)
 
+    if routing.emit_cli(report, args, tool="risk"):
+        return 0
     if args.reason:
         sys.stdout.write(render_reason(report) + "\n")
     else:

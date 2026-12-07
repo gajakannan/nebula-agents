@@ -35,3 +35,7 @@ New `canonical-nodes.yaml` nodes or `WHY` rationale entries introduced by this f
 ## Handoff to Closeout
 
 Confirm the semantic graph is green and ready for PM closeout to **verify** (not re-author). If a binding gap is found during closeout, it routes back here for a `G7` delta pass.
+
+## F0010 changed-path inventory (policy 2026-12-05 onward)
+
+Record explicit base/head, source roots/suffixes, graph fingerprint, the G0 pre-build snapshot reference and its confidence. Export `reconcile.py` to `artifacts/kg-reconciliation.json`; the validator independently recomputes actual Git changes and graph matches. Every touched source path is bound, approved-exempt (rationale, owner, approver, evidence), unresolved, or deleted. Record rename cleanup. Unresolved touched source blocks G7. Git history alone does not establish a pre-build snapshot; unknown planning recall remains null.

@@ -1,0 +1,6 @@
+{
+  "schema": "valid",
+  "positive_examples": 2,
+  "negative_examples_rejected": 2,
+  "feature_and_ADR_links": "all resolve"
+}

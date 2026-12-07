@@ -1,0 +1,563 @@
+version: 1
+status: generated
+coverage_note: Canonical solution nodes are compiled from role-owned shards. Initial coverage includes
+  the F0001 runtime and the adopted F0006 compiled-projection capability.
+adrs:
+  - id: adr:001-f0001-local-tmux-runtime
+    label: F0001 local tmux runtime
+    path: planning-mds/architecture/decisions/ADR-001-f0001-local-tmux-runtime.md
+    related_nodes:
+      - capability:tmux-session-lifecycle
+      - workflow:local-agent-session
+  - id: adr:002-f0001-runtime-persistence
+    label: F0001 runtime persistence
+    path: planning-mds/architecture/decisions/ADR-002-f0001-runtime-persistence.md
+    related_nodes:
+      - capability:local-run-registry
+      - entity:run-record
+      - entity:runtime-event
+  - id: adr:003-f0001-provider-execution-boundary
+    label: F0001 provider execution boundary
+    path: planning-mds/architecture/decisions/ADR-003-f0001-provider-execution-boundary.md
+    related_nodes:
+      - capability:native-session-preflight
+      - capability:tmux-session-lifecycle
+  - id: adr:004-f0001-transcript-redaction
+    label: F0001 transcript redaction
+    path: planning-mds/architecture/decisions/ADR-004-f0001-transcript-redaction.md
+    related_nodes:
+      - capability:redacted-transcript-recovery
+      - workflow:transcript-capture
+  - id: adr:005-f0003-control-plane-packaging
+    label: F0003 control-plane packaging
+    path: planning-mds/architecture/decisions/ADR-005-f0003-control-plane-packaging.md
+    related_nodes:
+      - capability:readonly-mcp-runtime-surface
+      - capability:runtime-command-surface
+  - id: adr:006-f0003-artifact-identity-and-index
+    label: F0003 artifact identity and index
+    path: planning-mds/architecture/decisions/ADR-006-f0003-artifact-identity-and-index.md
+    related_nodes:
+      - capability:evidence-artifact-index
+      - entity:artifact-index-entry
+      - workflow:evidence-indexing
+  - id: adr:007-f0003-readonly-mcp-surface
+    label: F0003 read-only MCP surface
+    path: planning-mds/architecture/decisions/ADR-007-f0003-readonly-mcp-surface.md
+    related_nodes:
+      - capability:readonly-mcp-runtime-surface
+      - schema:f0003-mcp-response
+  - id: adr:008-f0003-deterministic-summaries
+    label: F0003 deterministic summaries
+    path: planning-mds/architecture/decisions/ADR-008-f0003-deterministic-summaries.md
+    related_nodes:
+      - capability:deterministic-evidence-summaries
+      - entity:artifact-summary
+  - id: adr:009-f0003-review-gated-learning-proposals
+    label: F0003 review-gated learning proposals
+    path: planning-mds/architecture/decisions/ADR-009-f0003-review-gated-learning-proposals.md
+    related_nodes:
+      - capability:runtime-metrics-and-learning-review
+      - entity:learning-proposal
+      - workflow:learning-proposal-review
+  - id: adr:010-kg-reliability-and-bounded-retrieval
+    label: Reliable extraction and bounded graph retrieval (Accepted 2026-12-05)
+    path: planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md
+    related_nodes:
+      - capability:compiled-kg-projection
+      - capability:kg-reliability-and-efficient-retrieval
+capabilities:
+  - id: capability:compiled-kg-projection
+    label: Compiled knowledge-graph projection
+    notes: Compiles role-owned knowledge-graph shards into deterministic projections and fenced tracker
+      tables, with drift and reproducibility enforcement.
+    source_docs:
+      - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/F0006-S0005-deterministic-kg-compiler.md
+      - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/F0006-S0008-reproducibility-ci-and-git-policy.md
+      - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/README.md
+  - id: capability:deterministic-evidence-summaries
+    label: Deterministic evidence summaries
+    notes: Produces rule-extracted summaries of transcripts, command logs, validator output, and manifests
+      without any model call.
+    related_nodes:
+      - capability:evidence-artifact-index
+      - capability:redacted-transcript-recovery
+      - entity:artifact-summary
+      - schema:f0003-artifact-summary
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-008-f0003-deterministic-summaries.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0005-deterministic-transcript-log-and-validator-summaries.md
+  - id: capability:evidence-and-gate-control
+    label: Evidence and gate control
+    notes: Watches governed evidence, records validator results, and applies authorized gate decisions
+      without bypassing lifecycle rules.
+    related_nodes:
+      - capability:local-run-registry
+      - entity:runtime-event
+      - workflow:gate-decision
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0003-run-registry-and-evidence-watchers.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0004-gate-and-validator-dashboard.md
+  - id: capability:evidence-artifact-index
+    label: Evidence artifact index
+    notes: Assigns run-scoped stable artifact identifiers and records kind, redaction status, retrieval
+      policy, and freshness for local evidence.
+    related_nodes:
+      - capability:evidence-and-gate-control
+      - entity:artifact-index-entry
+      - schema:f0003-artifact-index
+      - workflow:evidence-indexing
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-006-f0003-artifact-identity-and-index.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0004-evidence-artifact-store-and-retrieval-index.md
+  - id: capability:kg-reliability-and-efficient-retrieval
+    label: Knowledge Graph Reliability and Efficient Retrieval
+    notes: F0010 design approved 2026-12-05; not implemented. Extends existing scripts/kg and active action/telemetry
+      seams; bindings identify existing change surfaces, not delivered behavior.
+    related_nodes:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - capability:compiled-kg-projection
+    source_docs:
+      - planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
+      - planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
+  - id: capability:local-run-registry
+    label: Local run registry
+    notes: Persists typed run state and append-only runtime events in the product-local filesystem.
+    related_nodes:
+      - entity:run-record
+      - entity:runtime-event
+      - schema:f0001-run-record
+      - schema:f0001-runtime-event
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-002-f0001-runtime-persistence.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0003-run-registry-and-evidence-watchers.md
+  - id: capability:native-session-preflight
+    label: Native session preflight
+    notes: Validates feature resolution, provider capability, executable availability, authenticated local
+      CLI reuse, and launch policy before creating a run.
+    related_nodes:
+      - capability:tmux-session-lifecycle
+      - entity:run-record
+      - schema:f0001-launch-descriptor
+      - schema:f0001-preflight-result
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-003-f0001-provider-execution-boundary.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0001-provider-auth-and-environment-preflight.md
+  - id: capability:provider-capability-matrix
+    label: Provider capability matrix
+    notes: Probes local provider CLIs and gates wrapped launch on required capabilities, explicit fallbacks,
+      and report freshness.
+    related_nodes:
+      - capability:native-session-preflight
+      - capability:runtime-command-surface
+      - entity:provider-capability-report
+      - schema:f0003-capability-report
+    source_docs:
+      - planning-mds/architecture/f0003-runtime-contract.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0002-provider-capability-matrix-and-launch-guards.md
+  - id: capability:read-only-run-queries
+    label: Read-only run queries
+    notes: Exposes status, review, audit, and recovery information through CLI and terminal UI views without
+      mutating run state.
+    related_nodes:
+      - capability:local-run-registry
+      - entity:run-record
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0006-readonly-review-and-status-commands.md
+  - id: capability:readonly-mcp-runtime-surface
+    label: Read-only MCP runtime surface
+    notes: Exposes session, gate, validator, and evidence status to MCP hosts over stdio through a query-only
+      application facade.
+    related_nodes:
+      - capability:deterministic-evidence-summaries
+      - capability:evidence-artifact-index
+      - capability:read-only-run-queries
+      - schema:f0003-mcp-response
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-007-f0003-readonly-mcp-surface.md
+      - planning-mds/architecture/f0003-runtime-contract.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0003-mcp-status-and-evidence-tools.md
+  - id: capability:redacted-transcript-recovery
+    label: Redacted transcript recovery
+    notes: Captures optional terminal transcripts through fail-closed redaction and uses safe transcript
+      context for recovery.
+    related_nodes:
+      - capability:tmux-session-lifecycle
+      - entity:runtime-event
+      - workflow:transcript-capture
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-004-f0001-transcript-redaction.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0005-native-session-transcript-and-recovery.md
+  - id: capability:runtime-command-surface
+    label: Runtime command surface
+    notes: Single local command entry point for preflight, wrapped launch, session listing, status, validators,
+      evidence, and attach guidance.
+    related_nodes:
+      - capability:evidence-artifact-index
+      - capability:local-run-registry
+      - capability:provider-capability-matrix
+      - entity:run-record
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-005-f0003-control-plane-packaging.md
+      - planning-mds/architecture/f0003-runtime-contract.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0001-runtime-command-surface-and-wrap-launch.md
+  - id: capability:runtime-metrics-and-learning-review
+    label: Runtime metrics and learning review
+    notes: Derives run health metrics and drafts review-gated correction proposals from failed-run evidence
+      without mutating any target document.
+    related_nodes:
+      - capability:deterministic-evidence-summaries
+      - capability:evidence-artifact-index
+      - entity:learning-proposal
+      - workflow:learning-proposal-review
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-009-f0003-review-gated-learning-proposals.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0006-runtime-metrics-and-failure-learning-review.md
+  - id: capability:tmux-session-lifecycle
+    label: Tmux session lifecycle
+    notes: Launches native provider CLIs in governed tmux sessions and supports attach, detach, recovery,
+      and lifecycle reconciliation.
+    related_nodes:
+      - capability:local-run-registry
+      - capability:native-session-preflight
+      - workflow:local-agent-session
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-001-f0001-local-tmux-runtime.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0002-tmux-session-launch-and-attach.md
+entities:
+  - id: entity:artifact-index-entry
+    label: Artifact index entry
+    notes: Stable handle for one evidence artifact; identity derives from the run-relative canonical path,
+      while the content hash links duplicates and detects staleness.
+    related_nodes:
+      - capability:evidence-artifact-index
+      - entity:artifact-summary
+      - schema:f0003-artifact-index
+      - workflow:evidence-indexing
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-006-f0003-artifact-identity-and-index.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0004-evidence-artifact-store-and-retrieval-index.md
+  - id: entity:artifact-summary
+    label: Artifact summary
+    notes: Deterministic rule-extracted projection of one artifact that preserves every failure marker
+      and always references the full local source.
+    related_nodes:
+      - capability:deterministic-evidence-summaries
+      - entity:artifact-index-entry
+      - schema:f0003-artifact-summary
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-008-f0003-deterministic-summaries.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0005-deterministic-transcript-log-and-validator-summaries.md
+  - id: entity:learning-proposal
+    label: Learning proposal
+    notes: Inert draft correction linked to source evidence, restricted to an allowlisted target document,
+      with append-only attributed review decisions.
+    related_nodes:
+      - capability:runtime-metrics-and-learning-review
+      - entity:artifact-index-entry
+      - schema:f0003-learning-proposal
+      - workflow:learning-proposal-review
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-009-f0003-review-gated-learning-proposals.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0006-runtime-metrics-and-failure-learning-review.md
+  - id: entity:provider-capability-report
+    label: Provider capability report
+    notes: Per-provider probe result set with capability requirements, probe outcomes, fallback availability,
+      and a freshness timestamp consumed by the launch guard.
+    related_nodes:
+      - capability:provider-capability-matrix
+      - schema:f0003-capability-report
+    source_docs:
+      - planning-mds/architecture/f0003-runtime-contract.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0002-provider-capability-matrix-and-launch-guards.md
+  - id: entity:run-record
+    label: Run record
+    notes: Durable current-state record for one local provider run, including ownership, gate, transcript,
+      evidence, and recovery metadata.
+    related_nodes:
+      - entity:runtime-event
+      - schema:f0001-run-record
+      - workflow:local-agent-session
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-002-f0001-runtime-persistence.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0003-run-registry-and-evidence-watchers.md
+  - id: entity:runtime-event
+    label: Runtime event
+    notes: Append-only audit event describing a run lifecycle transition, validator observation, gate
+      decision, or transcript change.
+    related_nodes:
+      - entity:run-record
+      - schema:f0001-runtime-event
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-002-f0001-runtime-persistence.md
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0003-run-registry-and-evidence-watchers.md
+policy_rules:
+  - id: policy_rule:gate-decide
+    label: gate:decide
+    action: decide
+    allowed_roles:
+      - role:local-operator
+    related_nodes:
+      - capability:evidence-and-gate-control
+      - workflow:gate-decision
+    resource: gate
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0004-gate-and-validator-dashboard.md
+  - id: policy_rule:run-mutate
+    label: run:mutate
+    action: mutate
+    allowed_roles:
+      - role:local-operator
+    related_nodes:
+      - capability:local-run-registry
+      - capability:tmux-session-lifecycle
+    resource: run
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/PRD.md
+  - id: policy_rule:run-read
+    label: run:read
+    action: read
+    allowed_roles:
+      - role:local-operator
+      - role:reviewer
+    related_nodes:
+      - capability:read-only-run-queries
+      - entity:run-record
+    resource: run
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/PRD.md
+  - id: policy_rule:transcript-configure
+    label: transcript:configure
+    action: configure
+    allowed_roles:
+      - role:local-operator
+    related_nodes:
+      - capability:redacted-transcript-recovery
+      - workflow:transcript-capture
+    resource: transcript
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0005-native-session-transcript-and-recovery.md
+roles:
+  - id: role:local-operator
+    label: LocalOperator
+    notes: Authenticated local user who owns a run and may launch, attach, recover, configure transcripts,
+      and decide gates for that run.
+    related_nodes:
+      - entity:run-record
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/PRD.md
+  - id: role:reviewer
+    label: Reviewer
+    notes: Read-only reviewer who may inspect run status, evidence, audit events, and redacted transcript
+      state without mutating the run.
+    related_nodes:
+      - capability:read-only-run-queries
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/PRD.md
+schemas:
+  - id: schema:f0001-launch-descriptor
+    label: F0001 launch descriptor
+    path: planning-mds/schemas/f0001-launch-descriptor.schema.json
+    related_nodes:
+      - capability:native-session-preflight
+      - capability:tmux-session-lifecycle
+  - id: schema:f0001-local-policy
+    label: F0001 local policy
+    path: planning-mds/schemas/f0001-local-policy.schema.json
+    related_nodes:
+      - capability:evidence-and-gate-control
+      - capability:native-session-preflight
+  - id: schema:f0001-preflight-result
+    label: F0001 preflight result
+    path: planning-mds/schemas/f0001-preflight-result.schema.json
+    related_nodes:
+      - capability:native-session-preflight
+  - id: schema:f0001-run-record
+    label: F0001 run record
+    path: planning-mds/schemas/f0001-run-record.schema.json
+    related_nodes:
+      - capability:local-run-registry
+      - entity:run-record
+  - id: schema:f0001-runtime-event
+    label: F0001 runtime event
+    path: planning-mds/schemas/f0001-runtime-event.schema.json
+    related_nodes:
+      - capability:local-run-registry
+      - entity:runtime-event
+  - id: schema:f0003-artifact-index
+    label: F0003 artifact index
+    path: planning-mds/schemas/f0003-artifact-index.schema.json
+    related_nodes:
+      - capability:evidence-artifact-index
+      - entity:artifact-index-entry
+  - id: schema:f0003-artifact-summary
+    label: F0003 artifact summary
+    path: planning-mds/schemas/f0003-artifact-summary.schema.json
+    related_nodes:
+      - capability:deterministic-evidence-summaries
+      - entity:artifact-summary
+  - id: schema:f0003-capability-report
+    label: F0003 provider capability report
+    path: planning-mds/schemas/f0003-capability-report.schema.json
+    related_nodes:
+      - capability:provider-capability-matrix
+      - entity:provider-capability-report
+  - id: schema:f0003-learning-proposal
+    label: F0003 learning proposal
+    path: planning-mds/schemas/f0003-learning-proposal.schema.json
+    related_nodes:
+      - capability:runtime-metrics-and-learning-review
+      - entity:learning-proposal
+  - id: schema:f0003-mcp-response
+    label: F0003 MCP response envelope
+    path: planning-mds/schemas/f0003-mcp-response.schema.json
+    related_nodes:
+      - capability:readonly-mcp-runtime-surface
+  - id: schema:f0003-metric-snapshot
+    label: F0003 runtime metric snapshot
+    path: planning-mds/schemas/f0003-metric-snapshot.schema.json
+    related_nodes:
+      - capability:runtime-metrics-and-learning-review
+workflows:
+  - id: workflow:evidence-indexing
+    label: Evidence indexing and summarization lifecycle
+    related_nodes:
+      - capability:deterministic-evidence-summaries
+      - capability:evidence-artifact-index
+      - entity:artifact-index-entry
+    source_docs:
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0004-evidence-artifact-store-and-retrieval-index.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0005-deterministic-transcript-log-and-validator-summaries.md
+    states:
+      - id: state:evidence-indexing:discovered
+        label: Discovered
+        transitions_to:
+          - state:evidence-indexing:indexed
+          - state:evidence-indexing:rejected
+      - id: state:evidence-indexing:rejected
+        label: Rejected for path policy
+        transitions_to: []
+      - id: state:evidence-indexing:indexed
+        label: Indexed
+        transitions_to:
+          - state:evidence-indexing:summarized
+          - state:evidence-indexing:blocked
+          - state:evidence-indexing:missing
+      - id: state:evidence-indexing:summarized
+        label: Summarized
+        transitions_to:
+          - state:evidence-indexing:blocked
+          - state:evidence-indexing:missing
+      - id: state:evidence-indexing:blocked
+        label: Blocked by redaction failure
+        transitions_to:
+          - state:evidence-indexing:summarized
+      - id: state:evidence-indexing:missing
+        label: Missing at retrieval
+        transitions_to:
+          - state:evidence-indexing:indexed
+  - id: workflow:gate-decision
+    label: Gate decision lifecycle
+    related_nodes:
+      - capability:evidence-and-gate-control
+      - entity:run-record
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0004-gate-and-validator-dashboard.md
+    states:
+      - id: state:gate-decision:pending
+        label: Pending
+        transitions_to:
+          - state:gate-decision:approved
+          - state:gate-decision:changes-requested
+          - state:gate-decision:blocked
+      - id: state:gate-decision:approved
+        label: Approved
+      - id: state:gate-decision:changes-requested
+        label: Changes requested
+        transitions_to:
+          - state:gate-decision:pending
+      - id: state:gate-decision:blocked
+        label: Blocked
+        transitions_to:
+          - state:gate-decision:pending
+  - id: workflow:learning-proposal-review
+    label: Learning proposal review lifecycle
+    related_nodes:
+      - capability:runtime-metrics-and-learning-review
+      - entity:learning-proposal
+    source_docs:
+      - planning-mds/architecture/decisions/ADR-009-f0003-review-gated-learning-proposals.md
+      - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0006-runtime-metrics-and-failure-learning-review.md
+    states:
+      - id: state:learning-proposal-review:draft
+        label: Draft
+        transitions_to:
+          - state:learning-proposal-review:accepted
+          - state:learning-proposal-review:edited
+          - state:learning-proposal-review:rejected
+          - state:learning-proposal-review:archived
+      - id: state:learning-proposal-review:accepted
+        label: Accepted
+        transitions_to:
+          - state:learning-proposal-review:archived
+      - id: state:learning-proposal-review:edited
+        label: Edited
+        transitions_to:
+          - state:learning-proposal-review:accepted
+          - state:learning-proposal-review:rejected
+          - state:learning-proposal-review:archived
+      - id: state:learning-proposal-review:rejected
+        label: Rejected
+        transitions_to:
+          - state:learning-proposal-review:draft
+      - id: state:learning-proposal-review:archived
+        label: Archived
+        transitions_to: []
+  - id: workflow:local-agent-session
+    label: Local agent session lifecycle
+    related_nodes:
+      - capability:native-session-preflight
+      - capability:tmux-session-lifecycle
+      - entity:run-record
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0002-tmux-session-launch-and-attach.md
+    states:
+      - id: state:local-agent-session:preflight
+        label: Preflight
+        transitions_to:
+          - state:local-agent-session:active
+      - id: state:local-agent-session:active
+        label: Active
+        transitions_to:
+          - state:local-agent-session:recoverable
+          - state:local-agent-session:completed
+      - id: state:local-agent-session:recoverable
+        label: Recoverable
+        transitions_to:
+          - state:local-agent-session:active
+          - state:local-agent-session:failed
+      - id: state:local-agent-session:completed
+        label: Completed
+      - id: state:local-agent-session:failed
+        label: Failed
+  - id: workflow:transcript-capture
+    label: Transcript capture lifecycle
+    related_nodes:
+      - capability:redacted-transcript-recovery
+      - entity:run-record
+    source_docs:
+      - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0005-native-session-transcript-and-recovery.md
+    states:
+      - id: state:transcript-capture:disabled
+        label: Disabled
+        transitions_to:
+          - state:transcript-capture:enabled
+      - id: state:transcript-capture:enabled
+        label: Enabled
+        transitions_to:
+          - state:transcript-capture:disabled
+          - state:transcript-capture:failed-closed
+      - id: state:transcript-capture:failed-closed
+        label: Failed closed
+        transitions_to:
+          - state:transcript-capture:disabled

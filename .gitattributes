@@ -6,6 +6,7 @@ planning-mds/knowledge-graph/canonical-nodes.yaml linguist-generated=true merge=
 planning-mds/knowledge-graph/feature-mappings.yaml linguist-generated=true merge=ours
 planning-mds/knowledge-graph/code-index.yaml linguist-generated=true merge=ours
 planning-mds/knowledge-graph/solution-ontology.yaml linguist-generated=true merge=ours
+planning-mds/knowledge-graph/extraction-manifest.json linguist-generated=true merge=ours
 planning-mds/knowledge-graph/symbol-index.yaml linguist-generated=true merge=ours
 planning-mds/knowledge-graph/unbound-but-referenced.yaml linguist-generated=true merge=ours
 planning-mds/knowledge-graph/coverage-report.yaml linguist-generated=true merge=ours

@@ -73,7 +73,7 @@ Per-step judgment follows below.
 2. **Read required context:**
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md` (Sections 0-2 for baseline context)
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/domain/` (domain glossary, if exists)
-   - `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/` (shared ontology context, if present)
+   - `lookup.py <feature> --view routing` (existing concepts and raw paths)
 
 3. **Execute Product Manager responsibilities:**
    - Define vision and explicit non-goals
@@ -83,14 +83,14 @@ Per-step judgment follows below.
    - Specify screen list and responsibilities
    - Map key workflows across screens
    - Produce ASCII screen layouts in the PRD `## Screen Layouts (ASCII)` section whenever the feature introduces or materially modifies a user-visible screen or multi-step flow (Desktop + one narrow variant minimum). Skip only when the feature has no UI surface; record the reason in the section.
-   - Seed a minimal feature mapping stub in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml` for any new or materially changed feature in scope
+   - Seed a minimal feature mapping stub in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml` for any new or materially changed feature in scope
 
 4. **Produce outputs:**
    - Update `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md` Section 3 (complete, no TODOs)
    - Create `{NEBULA_PRODUCT_ROOT}/planning-mds/examples/personas/*.md` (if detailed personas needed)
    - Create feature folders at `{NEBULA_PRODUCT_ROOT}/planning-mds/features/F{NNNN}-{slug}/` with PRD.md, README.md, STATUS.md, GETTING-STARTED.md
    - Create stories colocated in feature folders as `F{NNNN}-S{NNNN}-{slug}.md`
-   - Create or update a minimal feature mapping stub in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml`
+   - Create or update a minimal feature mapping stub in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml`
    - Ensure `{NEBULA_PRODUCT_ROOT}/planning-mds/features/TRACKER-GOVERNANCE.md` exists (copy from `agents/templates/tracker-governance-template.md` if missing)
    - Update `{NEBULA_PRODUCT_ROOT}/planning-mds/features/REGISTRY.md` with new features
    - Update `{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md` with sequence changes (`Now / Next / Later / Completed`)
@@ -111,7 +111,7 @@ Per-step judgment follows below.
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md` Section 3 (complete)
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/examples/personas/` (optional)
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/features/F{NNNN}-{slug}/` (feature folders with PRD, README, STATUS, GETTING-STARTED, and story files)
-- `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml` (minimal feature/story stub for touched scope)
+- `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml` (minimal feature/story stub for touched scope)
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/features/REGISTRY.md` (feature index)
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md` (prioritization/sequence view)
 
@@ -290,7 +290,7 @@ Before Phase A approval, synchronize and validate planning trackers:
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/features/REGISTRY.md` reflects feature inventory and paths
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md` reflects current sequencing
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md` feature/story status links resolve
-   - `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml` contains a minimal stub for each touched feature
+   - `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml` contains a minimal stub for each touched feature
 
 2. Regenerate generated tracker:
    - Run `python3 agents/product-manager/scripts/generate-story-index.py {NEBULA_PRODUCT_ROOT}/planning-mds/features/`
@@ -428,7 +428,7 @@ state is durable outside the window.
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md` Sections 0-3 (especially Section 3 - approved requirements)
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/architecture/SOLUTION-PATTERNS.md` (project-specific patterns to follow)
    - `{NEBULA_PRODUCT_ROOT}/planning-mds/domain/` (domain knowledge)
-   - `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/solution-ontology.yaml`, `canonical-nodes.yaml`, and `feature-mappings.yaml` (if present)
+   - `lookup.py <feature> --view routing`; open only relevant authored shards for semantic changes
    - `agents/architect/references/` (generic architecture best practices)
 
 3. **Execute Architect responsibilities:**
@@ -440,9 +440,9 @@ state is durable outside the window.
    - Specify workflow state machines and business rules
    - Document architectural decisions (ADRs)
    - Define non-functional requirements (performance, security, scalability)
-   - Complete the target feature's ontology mapping in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml`
-   - Add or update canonical shared nodes in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml` when Phase B introduces reusable solution semantics
-   - Update `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/solution-ontology.yaml` only if the ontology vocabulary itself must change
+   - Complete the target feature's ontology mapping in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml`
+   - Add or update canonical shared nodes in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/nodes/**` when Phase B introduces reusable solution semantics
+   - Update `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/ontology/solution-ontology.yaml` only if the ontology vocabulary itself must change
 
 4. **Validate against SOLUTION-PATTERNS.md:**
    - [ ] Authorization follows Casbin ABAC pattern
@@ -458,8 +458,8 @@ state is durable outside the window.
    - Create `{NEBULA_PRODUCT_ROOT}/planning-mds/architecture/decisions/*.md` (ADRs for key decisions)
    - Create `{NEBULA_PRODUCT_ROOT}/planning-mds/architecture/data-model.md` (if detailed ERD needed)
    - Create `{NEBULA_PRODUCT_ROOT}/planning-mds/api/*.yaml` (OpenAPI contracts for implementation)
-   - Complete ontology bindings in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml`
-   - Add canonical shared nodes in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml` when needed
+   - Complete ontology bindings in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml`
+   - Add canonical shared nodes in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/nodes/**` when needed
 
 6. **Validate Phase B outputs:**
    - [ ] Service boundaries clear
@@ -480,8 +480,8 @@ state is durable outside the window.
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/architecture/decisions/*.md` (ADRs)
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/architecture/data-model.md` (optional)
 - `{NEBULA_PRODUCT_ROOT}/planning-mds/api/*.yaml` (OpenAPI contracts)
-- `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml` (completed feature/story bindings)
-- `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml` (when new shared semantics were introduced)
+- `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml` (completed feature/story bindings)
+- `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/nodes/**` (when new shared semantics were introduced)
 
 ---
 
@@ -493,13 +493,13 @@ Before Phase B approval, synchronize and validate the solution ontology for the
 touched planning scope:
 
 1. Ensure feature mapping completion:
-   - The target feature exists in `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml`
+   - The target feature exists in `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml`
    - Story mappings exist when architecture decisions materially depend on canonical workflow, schema, or ADR links
    - `status`, `path`, and dependency references align with the feature folder and trackers
 
 2. Ensure canonical shared semantics are captured correctly:
    - If the feature only reuses existing shared semantics, reference existing canonical nodes
-   - If the feature introduces a new reusable workflow, workflow state, entity, schema grouping, or capability, add it to `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml`
+   - If the feature introduces a new reusable workflow, workflow state, entity, schema grouping, or capability, add it to `{NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/nodes/**`
    - Do not add new canonical nodes for feature-local details that remain owned by the PRD alone
 
 3. Validate source precedence and ownership boundaries:
@@ -577,8 +577,8 @@ touched planning scope:
    - {NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md (Section 4)
    - {NEBULA_PRODUCT_ROOT}/planning-mds/architecture/decisions/ (ADRs)
    - {NEBULA_PRODUCT_ROOT}/planning-mds/architecture/SOLUTION-PATTERNS.md (patterns followed)
-   - {NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml
-   - {NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml (if changed)
+   - {NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/features/F####.yaml
+   - {NEBULA_PRODUCT_ROOT}/planning-mds/kg-source/nodes/** (if changed)
    ═══════════════════════════════════════════════════════════
    ```
 
@@ -791,3 +791,5 @@ User: "approve"
 - If requirements change mid-project, re-run plan action for affected features
 - Both agents use templates from `agents/templates/` for consistency
 - Architect must reference SOLUTION-PATTERNS.md to ensure pattern compliance
+
+Retrieval follows [the shared F0010 contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010): query existing routes, verify raw artifacts, use scoped searches, and repair missing bindings in authored shards. Proposed future paths stay in the assembly plan.

@@ -193,8 +193,13 @@ def run_operation(op: dict[str, Any], *, product_root: Path, variables: dict[str
     cwd_path, cwd_label = _resolve_cwd(str(body.get("cwd", "")), product_root)
     timeout = body.get("timeout_seconds")
 
+    context = variables or {}
     result = execute_argv(argv, cwd=cwd_path, timeout=timeout, capture=True,
-                          env={"NEBULA_PRODUCT_ROOT": str(product_root)})
+                          env={"NEBULA_PRODUCT_ROOT": str(product_root),
+                               **{key: str(context[value]) for key, value in {
+                                   "NEBULA_RUN_ID": "RUN_ID", "NEBULA_FEATURE_ID": "FEATURE_ID",
+                                   "NEBULA_GATE": "stage", "NEBULA_ACTION": "ACTION", "NEBULA_MODE": "MODE"}.items()
+                                  if value in context}})
 
     artifacts = list(extra_artifacts or [])
     for stream_path, text in ((stdout_path, result.stdout), (stderr_path, result.stderr)):

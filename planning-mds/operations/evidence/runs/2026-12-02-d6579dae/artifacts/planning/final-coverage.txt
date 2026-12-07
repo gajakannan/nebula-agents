@@ -1,0 +1,15 @@
+Knowledge graph validation
+------------------------------------------------------------
+Features mapped:   4
+Stories mapped:    30
+Feature coverage:  4 mapped, 6 excluded, 0 uncovered
+Code bindings:     14
+Symbol index:      2034 symbols, 2034 on bound nodes (python: 2034)
+Decision markers: 0 markers, 0 WHY
+
+Warnings:
+- Declared edge type is unused: validated_by
+- Declared edge type is unused: supersedes
+- symbol symbol:capability-compiled-kg-projection:tracker-gen.load-features.callers references unknown symbol: symbol:capability-compiled-kg-projection:test-tracker-gen.test-registry-placement-counts
+
+[PASS] knowledge-graph integrity checks passed.

@@ -1,0 +1,11 @@
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)
+{
+  "completed_operations": [
+    "kg-compile",
+    "kg-symbols-decisions",
+    "kg-check-drift"
+  ],
+  "log_refs": [],
+  "stage": "G7",
+  "status": "pass"
+}

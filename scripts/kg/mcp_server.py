@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blast  # noqa: E402
 import hint  # noqa: E402
 import lookup  # noqa: E402
+import routing  # noqa: E402
 import validate  # noqa: E402
 import workstate  # noqa: E402
 import kg_common  # noqa: E402
@@ -55,7 +56,8 @@ class McpToolError(Exception):
 
 def _kg_mtime() -> float:
     try:
-        return max((p.stat().st_mtime for p in _KG_DIR.glob("*.yaml")), default=0.0)
+        return tuple((p.name, __import__("hashlib").sha256(p.read_bytes()).hexdigest())
+                     for p in sorted(_KG_DIR.iterdir()) if p.suffix in {".yaml", ".json"})
     except OSError:
         return 0.0
 
@@ -92,6 +94,16 @@ def _project(payload: Any, include: Any) -> Any:
 def build_context(args: dict[str, Any], bundle: dict[str, Any]) -> Any:
     """kg_context — feature/story slice or reverse file lookup (wraps lookup.py)."""
     mode = _require_one(args, ("target", "file"))
+    if args.get("view", "legacy") not in {"legacy", "routing"}:
+        raise McpToolError("unknown view")
+    if args.get("view") == "routing":
+        if args.get("include"):
+            raise McpToolError("routing requires its complete coverage envelope; include is legacy-only")
+        try:
+            payload = routing.build_routes(str(args[mode]), bundle, max_items=args.get("max_items", routing.DEFAULT_ITEMS))
+            return json.loads(routing.serialize_bounded(payload, max_output_bytes=args.get("max_output_bytes", routing.DEFAULT_BYTES)))
+        except ValueError as exc:
+            raise McpToolError(str(exc)) from exc
     if mode == "file":
         payload = lookup.lookup_by_file(str(args["file"]), bundle)
     else:
@@ -114,6 +126,17 @@ def build_context(args: dict[str, Any], bundle: dict[str, Any]) -> Any:
 def build_hint(args: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
     """kg_hint — pre-search routing; mirrors `hint.py --json` (wraps hint.py)."""
     mode = _require_one(args, ("path", "symbol"))
+    if args.get("view", "legacy") == "routing":
+        if mode != "path":
+            raise McpToolError("routing hint requires path")
+        try:
+            return json.loads(routing.serialize_bounded(routing.build_routes(str(args[mode]), bundle,
+                max_items=args.get("max_items", routing.DEFAULT_ITEMS)),
+                max_output_bytes=args.get("max_output_bytes", routing.DEFAULT_BYTES)))
+        except ValueError as exc:
+            raise McpToolError(str(exc)) from exc
+    if args.get("view", "legacy") != "legacy":
+        raise McpToolError("unknown view")
     if mode == "symbol":
         _text, matches = hint.hint_symbol(str(args["symbol"]), bundle)
         return {
@@ -155,6 +178,20 @@ def build_hint(args: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_blast(args: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
+    view = args.get("view", "legacy")
+    if view not in {"legacy", "routing"}:
+        raise McpToolError("unknown view")
+    payload = _build_blast_legacy(args, bundle)
+    if view == "routing":
+        try:
+            return routing.summarize(payload, max_items=args.get("max_items", routing.DEFAULT_ITEMS),
+                max_output_bytes=args.get("max_output_bytes", routing.DEFAULT_BYTES))
+        except ValueError as exc:
+            raise McpToolError(str(exc)) from exc
+    return payload
+
+
+def _build_blast_legacy(args: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
     """kg_blast — impact radius before editing shared semantics (wraps blast.py)."""
     compact = bool(args.get("compact", False))
     symbol = args.get("symbol")
@@ -335,7 +372,10 @@ TOOLS: dict[str, dict[str, Any]] = {
             "properties": {
                 "target": {"type": "string", "description": "Feature/story id, e.g. F0007 or F0007-S0003"},
                 "file": {"type": "string", "description": "Repo-relative file for reverse lookup"},
-                "tier": {"type": "integer", "enum": [1, 2, 3, 4], "description": "Depth (default 4)"},
+                "view": {"type": "string", "enum": ["legacy", "routing"]},
+                "max_items": {"type": "integer", "minimum": 1, "maximum": 10000},
+                "max_output_bytes": {"type": "integer", "minimum": 1024, "maximum": 1048576},
+                "tier": {"type": "integer", "enum": [1, 2, 3, 4], "description": "Detail (default 4)"},
                 "fields": {"type": "string", "enum": ["ids", "summaries", "full"],
                            "description": "Node-summary verbosity within the tier (default full)"},
                 "include": {"type": "array", "items": {"type": "string"},
@@ -353,6 +393,9 @@ TOOLS: dict[str, dict[str, Any]] = {
             "properties": {
                 "path": {"type": "string", "description": "Repo-relative file or directory path"},
                 "symbol": {"type": "string", "description": "Symbol source-name to route by"},
+                "view": {"type": "string", "enum": ["legacy", "routing"]},
+                "max_items": {"type": "integer", "minimum": 1, "maximum": 10000},
+                "max_output_bytes": {"type": "integer", "minimum": 1024, "maximum": 1048576},
             },
         },
     },
@@ -368,6 +411,9 @@ TOOLS: dict[str, dict[str, Any]] = {
                 "symbol": {"type": "string", "description": "Symbol name (walks symbol call edges)"},
                 "node": {"type": "string", "description": "Scope a --symbol blast to one canonical node id"},
                 "compact": {"type": "boolean", "description": "Summary only, omit resolved file lists"},
+                "view": {"type": "string", "enum": ["legacy", "routing"]},
+                "max_items": {"type": "integer", "minimum": 1, "maximum": 10000},
+                "max_output_bytes": {"type": "integer", "minimum": 1024, "maximum": 1048576},
             },
         },
     },

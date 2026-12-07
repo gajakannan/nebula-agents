@@ -101,6 +101,7 @@ public static class Program
     {
         var compilationRoots = new List<string>();
         string? sidecarPath = null;
+        string? receiptPath = null;
         for (int i = 0; i < args.Length; i++)
         {
             if (args[i] == "--compilation-root" && i + 1 < args.Length)
@@ -110,6 +111,10 @@ public static class Program
                     var trimmed = part.Trim();
                     if (trimmed.Length > 0) compilationRoots.Add(trimmed);
                 }
+            }
+            else if (args[i] == "--receipt" && i + 1 < args.Length)
+            {
+                receiptPath = args[++i];
             }
             else if (args[i] == "--sidecar" && i + 1 < args.Length)
             {
@@ -211,6 +216,12 @@ public static class Program
             }
         }
 
+        var parsedFiles = trees.Where(t => t.IsBound).Select(t => t.Rel).ToArray();
+        if (!new HashSet<string>(parsedFiles).SetEquals(boundRels)
+            || trees.Any(t => t.IsBound && t.Tree.GetDiagnostics().Any(d => d.Severity == DiagnosticSeverity.Error)))
+            throw new InvalidDataException("bound file missing or syntax errors");
+        if (receiptPath is not null)
+            File.WriteAllText(receiptPath, JsonSerializer.Serialize(new { contract_version = 1, parsed_files = parsedFiles }, JsonOptions));
         Console.Out.Write(JsonSerializer.Serialize(items, JsonOptions));
 
         if (sidecarPath is not null)

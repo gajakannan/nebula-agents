@@ -1,0 +1,43 @@
+Strict warning mode enabled: key warnings will fail validation.
+
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+Validating story: planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md
+------------------------------------------------------------
+
+============================================================
+✅ Story validation PASSED - No issues found!
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)

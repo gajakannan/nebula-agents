@@ -1,0 +1,10 @@
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /workspace/scripts/kg/csharp-symbols/CSharpSymbols.csproj (in 39.65 sec).
+  CSharpSymbols -> /workspace/scripts/kg/csharp-symbols/bin/Release/net10.0/CSharpSymbols.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:41.67

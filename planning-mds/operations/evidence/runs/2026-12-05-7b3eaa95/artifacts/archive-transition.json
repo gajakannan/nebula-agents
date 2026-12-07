@@ -1,0 +1,30 @@
+{
+  "feature_id": "F0010",
+  "run_id": "2026-12-05-7b3eaa95",
+  "from": "planning-mds/features/F0010-knowledge-graph-reliability-and-efficient-retrieval",
+  "to": "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval",
+  "archived_on": "2026-12-06",
+  "actor": "Codex / Product Manager",
+  "user_approval": "artifacts/implementation-approval.json",
+  "source_implementation_changed": false,
+  "files": {
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0001-reliable-symbol-extraction-and-cache.md": "0bddae12ad19fe88b5d0bf39698647acaeaf1996d0179d0de67b532bd9d8695e",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0002-compact-routing-and-symbol-ranges.md": "158b632f0808c435a82835d47d1a4781be374c88f0e1184ada7eb51e61f8f0c7",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0003-planning-scope-and-retrieval-contract.md": "b65987e601ab045179f9abc26595c46bc9177fb42b5b359b282b6974f3f4f4d6",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0004-as-built-binding-reconciliation.md": "2d8bf2633413673065ec12653ad9244514654cb667f71c16ea5880c0b557c5f8",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0005-attributable-usage-and-cost-metrics.md": "59d913578738daf4a1c52154cd6e09228d29097c6c51242709b96ffa6092de1f",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md": "1b4353fd82691c7521b9ba5e6b6e99c17bc800793ed31d4e367a5a02ae321a29",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md": "716e96e19ebe607c432b054997d0a8cfbcb257fa8e42d4d3f0b4e71f2e4d82ec",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md": "7af8130b0dcaca548f710fa7e9c319b272765ab4a0d49a78a271a8c39e61d4d8",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/GETTING-STARTED.md": "3d31ab7fc268c26b1afca3523710bcaabfbf2f6b500b2fd74cc2524c424e6c0b",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md": "26f44475ad3a498203db6a11ef3aea7b28689e3902d11ddddf9b0fd60f29689d",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/README.md": "7ccde6375daa8a2c73855d8fec5d2c46352c50905594ab33c81c1c4c0d3b3e38",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/STATUS.md": "efb4965761e0e20c1f151a893e72802fdfb7594d7f2a20e1a4b1fa88e58c4308",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/acceptance-criteria-checklist.md": "123359a5d251f3acddbeaee182d34db4f0d9a1ffab5becf01f89931fc606c47d",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/contracts/routing-examples.json": "4008d0128d05f9abf01397621e49434d973411ab7d963da6182a99c322bdf7c0",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/contracts/routing-v1.schema.json": "d3495e36a53bcfd5c14135e882970ffda0430f1859d54bff7ca94e15d8784954",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md": "9f74f7eb9790bd8feefef6d52ae96f694979967924d6c34031d9376fba4ac388",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/planning-run.md": "48d1ce018821443099172059d23045eef2925c8a18937ac6483a93b568275c29",
+    "planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/research-baseline.md": "07d985f303378bf8f1f7d1a8e33485eb18e1d8bd799f8ce362ef58d92e762f6e"
+  }
+}

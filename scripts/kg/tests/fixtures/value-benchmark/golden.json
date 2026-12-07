@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "provenance": "Literal source fixtures and expected files authored separately from graph bindings; independent QE/code review required before rollout. No expected answer is derived by querying the graph.",
+  "tasks": [
+    {
+      "id": "implementation",
+      "target": "feature:F0001",
+      "pattern": "implementation|def save",
+      "relevant_files": [
+        "src/service.py"
+      ],
+      "checks": [
+        {
+          "kind": "python-definition",
+          "file": "src/service.py",
+          "definition": "def save():\n    return True"
+        },
+        {
+          "kind": "range",
+          "file": "src/service.py",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "target": "feature:F0002",
+      "pattern": "shared_method",
+      "relevant_files": [
+        "src/service.py",
+        "src/caller.py"
+      ],
+      "checks": [
+        {
+          "kind": "dependency",
+          "file": "src/caller.py",
+          "module": "service",
+          "symbol": "save",
+          "caller": "perform"
+        },
+        {
+          "kind": "range",
+          "file": "src/caller.py",
+          "line": 3,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "id": "authorization",
+      "target": "feature:F0003",
+      "pattern": "AUTH_RULE",
+      "relevant_files": [
+        "src/auth.py",
+        "src/endpoint.py"
+      ],
+      "checks": [
+        {
+          "kind": "python-definition",
+          "file": "src/auth.py",
+          "definition": "def authorize(user, owner):\n    if user != owner:\n        raise PermissionError(AUTH_RULE)\n    return True"
+        },
+        {
+          "kind": "python-definition",
+          "file": "src/endpoint.py",
+          "definition": "def handle(user, owner):\n    authorize(user, owner)\n    return save()"
+        },
+        {
+          "kind": "dependency",
+          "file": "src/endpoint.py",
+          "module": "auth",
+          "symbol": "authorize",
+          "caller": "handle"
+        }
+      ]
+    },
+    {
+      "id": "collision",
+      "target": "feature:F0004",
+      "pattern": "def duplicate",
+      "relevant_files": [
+        "src/duplicate_a.py",
+        "src/duplicate_b.py"
+      ],
+      "checks": [
+        {
+          "kind": "python-definition",
+          "file": "src/duplicate_a.py",
+          "definition": "def duplicate():\n    return 1"
+        },
+        {
+          "kind": "python-definition",
+          "file": "src/duplicate_b.py",
+          "definition": "def duplicate():\n    return 2"
+        },
+        {
+          "kind": "range",
+          "file": "src/duplicate_a.py",
+          "line": 1,
+          "end_line": 2
+        },
+        {
+          "kind": "range",
+          "file": "src/duplicate_b.py",
+          "line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "id": "extension",
+      "target": "feature:F0005",
+      "pattern": "extension_point|ExtendPoint",
+      "relevant_files": [
+        "src/extension.py",
+        "src/extension.ts",
+        "src/Extension.cs"
+      ],
+      "checks": [
+        {
+          "kind": "source-contract",
+          "file": "src/extension.ts",
+          "declaration": "export function extension_point(): string { return \"existing module\"; }"
+        },
+        {
+          "kind": "source-contract",
+          "file": "src/Extension.cs",
+          "declaration": "public static class Extension { public static string ExtendPoint() => \"existing module\"; }"
+        }
+      ]
+    },
+    {
+      "id": "stale",
+      "target": "feature:F0006",
+      "pattern": "stale-binding",
+      "relevant_files": [
+        "src/unmapped.py"
+      ]
+    },
+    {
+      "id": "unmapped",
+      "target": "feature:F0007",
+      "pattern": "future-feature",
+      "relevant_files": [
+        "src/unmapped.py"
+      ]
+    }
+  ]
+}

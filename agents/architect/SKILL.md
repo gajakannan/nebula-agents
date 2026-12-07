@@ -155,8 +155,8 @@ Your responsibility is to define **HOW** to build what the Product Manager speci
 13) **Post-session knowledge capture**
    - Before ending the session, review decisions made, gotchas discovered, and non-obvious context that future sessions would need.
    - Capture non-trivial decisions and gotchas in the appropriate committed artifact:
-     - **Canonical node `notes` fields** in `canonical-nodes.yaml` for entity/workflow/capability-level gotchas (e.g., "order entity shape required a reconciliation migration because the earlier stub had diverged").
-     - **Feature-mapping `notes` fields** in `feature-mappings.yaml` for feature/story-level context not in the PRD or assembly plan.
+     - **Canonical node `notes` fields** in `kg-source/nodes/**` shards for entity/workflow/capability-level gotchas (e.g., "order entity shape required a reconciliation migration because the earlier stub had diverged").
+     - **Feature-mapping `notes` fields** in `kg-source/features/F####.yaml` for feature/story-level context not in the PRD or assembly plan.
      - **ADR prose** for architectural decisions that warrant a permanent record.
      - **`GETTING-STARTED.md`** in the feature folder for setup gotchas (e.g., "authentik requires app-password tokens for ROPC").
    - If an existing note covers the same topic, update it rather than duplicating.
@@ -169,10 +169,10 @@ Your responsibility is to define **HOW** to build what the Product Manager speci
    Architect must act:
 
    - **After ADR landed**: add `rationale: [{adr, section, summary}]` to every canonical node the ADR governs.
-   - **After introducing entity/workflow/capability/endpoint/schema/role/policy_rule**: add the canonical node to `canonical-nodes.yaml` (not just a note on an existing one).
-   - **After new code-index-worthy paths land** (API contract files, schema files, architecture docs, new services): add globs to `code-index.yaml.node_bindings`.
+   - **After introducing entity/workflow/capability/endpoint/schema/role/policy_rule**: add the canonical node to `kg-source/nodes/**` and compile (not just a note on an existing one).
+   - **After new code-index-worthy paths land** (API contract files, schema files, architecture docs, new services): add globs to `kg-source/bindings/**` and compile.
    - **After any of the above**: run `validate.py` and confirm exit 0.
-   - **On feature close**: run `decisions.py` to harvest inline KG-DECISION markers; promote shared semantics into `canonical-nodes.yaml` rationale, leave local reasoning inline.
+   - **On feature close**: run `decisions.py` to harvest inline KG-DECISION markers; promote shared semantics into `kg-source/nodes/**` rationale and compile, leave local reasoning inline.
    - **Before approving a feature plan**: run `diff-impact.py <feature-branch-range>` — canonical nodes surfaced outside the plan's stated scope mean widen the plan or narrow the change.
    - **When considering a new node, service, or public method name**: run `lookup.py --defines <proposed-name>` to catch duplicate surfaces.
    - **When refactoring an interface or base method**: run `lookup.py --implementers <interface-symbol-id>` (or `--overrides <method-id>`) — the returned set is the change scope.
@@ -485,3 +485,7 @@ required in the `STATUS.md` Required Role Matrix when explicit architect signoff
 under `PASS WITH RECOMMENDATIONS` use the canonical bullet `- [severity] text — owner: X; follow-up: Y`
 (severity `low`/`medium`/`high`/`critical`; `high`/`critical` need PM mitigation per §15) — full rules in
 `CONSUMER-CONTRACT.md` §10/§15.
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

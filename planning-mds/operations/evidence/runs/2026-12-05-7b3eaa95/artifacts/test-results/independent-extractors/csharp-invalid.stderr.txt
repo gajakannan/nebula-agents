@@ -1,0 +1,3 @@
+extractor crashed: System.IO.InvalidDataException: bound file missing or syntax errors
+   at CSharpSymbols.Program.Run(String[] args) in /work/csharp/Program.cs:line 222
+   at CSharpSymbols.Program.Main(String[] args) in /work/csharp/Program.cs:line 92

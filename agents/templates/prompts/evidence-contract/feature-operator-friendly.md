@@ -1,8 +1,8 @@
 <!-- GENERATED from agents/actions/spec/feature.yaml + _contract.yaml — do not edit; run: python3 agents/scripts/render-prompts.py --action feature -->
-<!-- policy_version: 2026-07-11 | renderer_version: 1 -->
+<!-- policy_version: 2026-12-05 | renderer_version: 1 -->
 
 
-This prompt encodes the **Feature Evidence Contract** (scope `feature-completion`, policy `2026-07-11`).
+This prompt encodes the **Feature Evidence Contract** (scope `feature-completion`, policy `2026-12-05`).
 
 Before setup, discovery, or resume, bind the product root once. NEBULA_PRODUCT_ROOT is the canonical input in both a pasted prompt and the shell environment. An explicit operator value wins over the environment; stop for clarification if explicit selections disagree. Use only NEBULA_PRODUCT_ROOT for the input and all root placeholders. A value supplied in this prompt is valid even when the shell environment is empty; pass it explicitly to the resolver. Resolve relative paths (including ../) against the session's starting directory, normally nebula-agents, before changing directories: run `python3 agents/scripts/_product_root.py --product-root "<supplied path>"` from that directory, or omit the flag to read the environment. Replace the input value with the returned absolute NEBULA_PRODUCT_ROOT and echo it with its source. Pass that same absolute path as --product-root to every product-aware script, including init-run.py and resume-brief.py, and include it in every agent handoff. Do not rely on an export persisting between shell calls. On resume, reuse the recorded absolute root and reject a conflicting selection. If no value is supplied, ask for the product path; never infer it from a feature ID, scan siblings to choose a product, or default to a particular repository.
 
@@ -39,11 +39,13 @@ First resolve NEBULA_PRODUCT_ROOT explicitly. Run `python3 agents/scripts/projec
 3. `agents/docs/AGENT-USE.md`
 4. `agents/docs/PROJECT-EXTENSIONS.md`
 5. `agents/actions/feature.md`
-6. `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --tier {start_tier} --run-id {RUN_ID}`
+6. `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --view routing --run-id {RUN_ID}`
 7. `{FEATURE_PATH}`
 
 Gates (run each stage through `agents/scripts/run-gate.py`, in order):
 - **G0 — Architect assembly plan authoring and validation** (role: architect; artifacts: g0-assembly-plan-validation.md)
+    - run `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --view routing --run-id {RUN_ID} --output {RUN_FOLDER}/artifacts/kg-routing.json` (cwd: product, timeout: 120s)
+    - run `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/reconcile.py --capture-prebuild {RUN_FOLDER}/artifacts/pre-build-graph.json` (cwd: product, timeout: 120s)
     - run `python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root {NEBULA_PRODUCT_ROOT} --feature {FEATURE_ID} --run-id {RUN_ID} --stage G0` (cwd: framework, timeout: 300s)
     - judgment: Step 0 (author): if PRIMARY_SPEC (feature-assembly-plan.md) is absent, author it from the
 template using the feature stories, BLUEPRINT.md, SOLUTION-PATTERNS.md, and API contracts; on
@@ -91,7 +93,10 @@ the §7 path-class globs; non-required absent artifacts appear in manifest omiss
     - judgment: MUST switch role (read agents/architect/SKILL.md). Bind the as-built source into the SEMANTIC
 graph via kg-source/bindings/** and kg-source/nodes/** shards, then compile.py regenerates the
 projection trio + tracker regions — never hand-edit knowledge-graph/*.yaml. CODE paths only
-(stable across the G8 archive move). Manifest stays in-progress; record gate_results.kg_reconciliation.
+(stable across the G8 archive move). Manifest stays in-progress; record gate_results.kg_reconciliation. Run reconcile.py with explicit
+--base and --head (WORKTREE for uncommitted delivery), --plan-snapshot pointing to the G0 receipt,
+and --output {RUN_FOLDER}/artifacts/kg-reconciliation.json. Verify every changed source path
+against current bindings or approved exemptions; unresolved touched source blocks G7.
 - **G8 — PM closeout** (role: product-manager; artifacts: pm-closeout.md)
     - MANUAL checkpoint `archive-move`: VERIFY (do not re-author) the G7 graph, update trackers (STATUS/REGISTRY/ROADMAP/BLUEPRINT + kg-source feature shard), and move the feature folder to its archived path when Done/Completed. (requires: pm-closeout.md, signoff-ledger.md, kg-reconciliation.md; produces: archived-feature-folder)
     - run `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/compile.py` (cwd: product, timeout: 300s)

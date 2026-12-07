@@ -1,0 +1,32 @@
+[
+  {
+    "check": "stories",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/stories.txt"
+  },
+  {
+    "check": "shards",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/shards.txt"
+  },
+  {
+    "check": "compile-check",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/compile-check.txt"
+  },
+  {
+    "check": "reproducibility",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/reproducibility.txt"
+  },
+  {
+    "check": "drift",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/drift.txt"
+  },
+  {
+    "check": "trackers",
+    "exit_code": 0,
+    "artifact": "artifacts/planning/trackers.txt"
+  }
+]

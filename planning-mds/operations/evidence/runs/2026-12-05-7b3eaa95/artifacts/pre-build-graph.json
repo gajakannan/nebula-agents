@@ -1,0 +1,14 @@
+{
+  "kind": "pre-build-graph",
+  "observed_before_implementation": true,
+  "base_commit": "840e724b72fdbaf8157dacfee579488252e1a193",
+  "files": {
+    "planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/pre-build/canonical-nodes.yaml": "8cdfa24632d51569e3ceba3fd4f2e5172fab7a32a81d27bd0973125ee7f089c7",
+    "planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/pre-build/code-index.yaml": "497c53987509c11fedb90aeb0bc17768c12942aa7dc24133c26ccf45e37ab53e",
+    "planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/pre-build/feature-mappings.yaml": "57c62d7526d4089457b18d1115783961674a966e7fe04ee400d760cfc89d90e8",
+    "planning-mds/operations/evidence/runs/2026-12-05-7b3eaa95/artifacts/pre-build/solution-ontology.yaml": "73ddb61d907a0344b95d37a779637b72df489143601dcde91cff2b3f74bc97b0"
+  },
+  "capture_provenance": "Actual projections saved during G0 setup before implementation on 2026-12-05; this receipt describes those existing copies and does not reconstruct a squash parent.",
+  "metadata_written_after_capture": true,
+  "planning_recall": null
+}

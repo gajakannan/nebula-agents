@@ -9,7 +9,7 @@ action_doc: agents/actions/plan.md
 contract:
   name: Plan (Phase A + B)
   scope: base-run-only
-  version: "2026-07-11"
+  version: "2026-12-05"
 
 run_id:
   scheme: contract
@@ -37,9 +37,7 @@ context_load:
   - "{NEBULA_PRODUCT_ROOT}/planning-mds/features/REGISTRY.md"
   - "{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md"
   - "{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md"
-  - "{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/solution-ontology.yaml"
-  - "{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/canonical-nodes.yaml"
-  - "{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/feature-mappings.yaml"
+  - "python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/lookup.py {FEATURE_ID} --view routing --run-id {PLAN_RUN_ID}"
 
 ownership:
   product-manager: [PRD.md, "persona files", acceptance-criteria-checklist.md, "story breakdown", "STATUS.md skeleton"]
@@ -226,7 +224,7 @@ forbidden:
   - "Produce role reports (g0-*, test-*, code-review-*, etc.) — those belong to the feature action."
   - "Create a feature evidence package at FEATURE_INDEX_ROOT during plan."
   - "Skip the APPROVAL or ONTOLOGY SYNC gates."
-  - "Edit canonical-nodes.yaml or solution-ontology.yaml outside the Architect phase."
+  - "Author canonical or ontology shards outside the Architect phase."
   - "Hand-edit the compiled KG projections (canonical-nodes/feature-mappings/code-index/solution-ontology.yaml) or the REGISTRY/ROADMAP/STORY-INDEX generated regions — edit kg-source/** shards and run compile.py (the kg-reproducibility CI gate rejects hand-edited generated files)."
   - "Treat lookup/KG mappings as authoritative over raw artifacts."
   - "Climb past max_auto_tier without recording a workstate.py escalate event."
@@ -242,7 +240,7 @@ stop_conditions:
 conflict_resolution:
   - "PRD vs architecture conflict -> resolve in Phase B before architecture approval; do not silently change the PRD."
   - "existing assembly plan vs new architecture -> log reconciliation in gate-decisions.md; never silently overwrite."
-  - "ontology binding conflict -> halt; resolve in canonical-nodes.yaml first."
+  - "ontology binding conflict -> halt; resolve in kg-source/nodes/** and compile.py first."
 
 notes:
   session_setup: |
@@ -280,3 +278,5 @@ notes:
     F####/file.md refs resolved via the feature shard path. Then run compile.py (G4 kg-compile), then
     validate.py --check-drift (G4) and --check-reproducible (G5). A pre-commit hook mirroring the CI gate is
     recommended in the product repo so drift is caught before push.
+
+# F0010: query-first retrieval; raw artifacts decide correctness.

@@ -373,3 +373,7 @@ rg --files docs planning-mds | sort
 - `agents/actions/document.md`
 - `agents/actions/build.md`
 - `agents/technical-writer/references/writing-best-practices.md`
+
+## Knowledge graph retrieval
+
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

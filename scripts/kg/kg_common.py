@@ -8,6 +8,7 @@ import os
 import re
 import sys
 import uuid
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Tuple
@@ -20,11 +21,29 @@ except ImportError as exc:  # pragma: no cover - import guard
     ) from exc
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_root_input = os.getenv("NEBULA_PRODUCT_ROOT")
+REPO_ROOT = Path(_root_input).expanduser().resolve() if _root_input else Path(__file__).resolve().parents[2]
+if not REPO_ROOT.is_dir():
+    raise SystemExit("NEBULA_PRODUCT_ROOT must select an existing directory")
 KG_DIR = REPO_ROOT / "planning-mds" / "knowledge-graph"
 FEATURES_DIR = REPO_ROOT / "planning-mds" / "features"
 DEFAULT_TELEMETRY_PATH = REPO_ROOT / ".kg-state" / "telemetry.jsonl"
 _DEFAULT_RUN_ID: str | None = None
+
+
+@contextmanager
+def selected_root(root: Path):
+    """Scope library calls to an explicitly selected product, overriding ambient context."""
+    global REPO_ROOT, KG_DIR, FEATURES_DIR, DEFAULT_TELEMETRY_PATH
+    previous = REPO_ROOT, KG_DIR, FEATURES_DIR, DEFAULT_TELEMETRY_PATH
+    REPO_ROOT = root.resolve()
+    KG_DIR = REPO_ROOT / "planning-mds/knowledge-graph"
+    FEATURES_DIR = REPO_ROOT / "planning-mds/features"
+    DEFAULT_TELEMETRY_PATH = REPO_ROOT / ".kg-state/telemetry.jsonl"
+    try:
+        yield
+    finally:
+        REPO_ROOT, KG_DIR, FEATURES_DIR, DEFAULT_TELEMETRY_PATH = previous
 WILDCARD_RE = re.compile(r"[*?\[]")
 FEATURE_ID_RE = re.compile(r"^feature:F\d{4}$")
 STORY_ID_RE = re.compile(r"^story:F\d{4}-S\d{4}$")
@@ -698,14 +717,37 @@ def emit_telemetry(
     used_default_path = telemetry_file is None
     if used_default_path:
         telemetry_file = DEFAULT_TELEMETRY_PATH
+        root = REPO_ROOT.resolve()
+        if not telemetry_file.resolve().is_relative_to(root) or any(
+                p.is_symlink() for p in [telemetry_file, *telemetry_file.parents] if p != root):
+            return
+    identity_source = "explicit" if run_id is not None else ("environment" if os.getenv("NEBULA_RUN_ID") else "ad-hoc")
     if run_id is None:
-        run_id = _default_run_id()
+        run_id = os.getenv("NEBULA_RUN_ID") or _default_run_id()
 
+    event = dict(event)
+    kind = event.get("query_kind")
+    if "outcome" not in event:
+        if event.get("unresolved"):
+            event["outcome"] = "failed"
+        elif kind in {"defines", "untested"} and event.get("empty_scope"):
+            event["outcome"] = "negative-result"
+        else:
+            event["outcome"] = "unmapped" if event.get("empty_scope") else "matched"
+    context = telemetry_context_from_env()
+    context["source"] = context.get("source") or "cli"
+    context["mode_status"] = "known" if context.get("mode") else "unknown"
+    target = event.get("target") or event.get("query_value")
+    if not context.get("feature_id") and isinstance(target, str):
+        match = re.fullmatch(r"(?:feature:|story:)?(F\d{4})(?:-S\d{4})?", target)
+        if match:
+            context["feature_id"] = match.group(1)
     payload = {
         "ts": now_iso(),
         "run_id": run_id,
         "tool": tool,
-        **telemetry_context_from_env(),
+        **context,
+        "run_identity_source": identity_source,
         "payload": event,
     }
 

@@ -1,0 +1,23 @@
+{
+  "contract_version": 1,
+  "inputs": {
+    "graph.json": "57e6f860716c44b42acb877b7e33063831597cd0f44eda9e36aea5c83a015520",
+    "src/Extension.cs": "a5e0e8094c0e8d005bc471a676d1a423d7ba741c8845c429cabf6c39c13c8768",
+    "src/auth.py": "2f230a8568e627c035736a74ff8053db94b44b49eb72320fc43e86cf22ca77f6",
+    "src/caller.py": "516a4ef43b249c431c7ad5f8655a78cf9896301efca402246a02ceb1b1a2b2fa",
+    "src/duplicate_a.py": "c17fa52b67d097c793f76548dcc6f38e7c6a0e74e7aec688a3a2b02b667b2149",
+    "src/duplicate_b.py": "ba0c035d3dcd01c22642a6624a024c9ba21df6ebe42f30af906ddb0a2ddf659d",
+    "src/endpoint.py": "49a31243c5df720230d10ed66a0d2e630a9f72d262e2efcd7d53666b98831c93",
+    "src/extension.py": "74b8dcb9e594e11584771a6b9cac33830d431e42243ed7a3b3cf7c8be2e4f790",
+    "src/extension.ts": "9b8b9eca31cfa10d27abd8ba4d61446cf826afd77637663f572f0f6c45365149",
+    "src/service.py": "f11cef235b55f266d65dc109c4921527d7579bd94f9af345343792cb30fb8561",
+    "src/unmapped.py": "35bd9065d3d3547705457b4c59ae158c370b58b7e587f62e12fe59df127e40bd"
+  },
+  "memberships": {},
+  "outputs": {
+    "planning-mds/knowledge-graph/symbol-index.yaml": "37635b9de15b68a3f4c6388fde8b5f95cee7ea8b514b04441cb8c48c3615206d",
+    "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "3831c6101a49c71da11b5d585570e8ef3621d39d19b788110f1611fb5ea3dddd"
+  },
+  "scope": "full",
+  "status": "complete"
+}

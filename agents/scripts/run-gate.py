@@ -475,9 +475,19 @@ def run_stage(*, spec_dir: Path, action: str, stage: str, product_root: Path, fe
                 if dry_run:
                     log_refs.append(f"would-run:{oid}")
                     continue
-                result = gr.run_operation(op, product_root=product_root, variables=variables,
-                                          run_folder=run_folder, log_path=run_folder / "commands.log")
                 argv = [gr._expand(str(t), variables) for t in body.get("argv", [])]
+                variables["ACTION"] = action
+                mode = os.environ.get("NEBULA_MODE") or next((i.get("default") for i in spec.get("inputs", {}).get("optional", []) if i.get("name") == "MODE"), None)
+                if mode is not None:
+                    variables["MODE"] = str(mode)
+                execute = lambda: gr.run_operation(op, product_root=product_root, variables=variables,
+                    run_folder=run_folder, log_path=run_folder / "commands.log")
+                if contract_version >= "2026-12-05":
+                    from kg_generation_receipts import run_compile
+                    result = run_compile(op, root=product_root, run_folder=run_folder,
+                        stage=stage, run_id=run_id, argv=argv, execute=execute)
+                else:
+                    result = execute()
                 _append_lifecycle_log(run_folder, stage, argv, result)
                 if not result["ok"]:
                     stage_state["status"] = "failed"

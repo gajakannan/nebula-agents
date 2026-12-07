@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import routing
 import json
 import re
 import subprocess
@@ -296,6 +297,7 @@ def main() -> int:
         type=Path,
         help="Append one JSONL telemetry event for this invocation.",
     )
+    routing.add_arguments(parser)
     args = parser.parse_args()
 
     if args.depth < 0:
@@ -418,8 +420,11 @@ def main() -> int:
         "confidence_band": confidence_band,
         "tokens_estimated": payload["telemetry"]["tokens_estimated"],
     }
-    emit_telemetry(args.telemetry_file, args.run_id, "diff-impact", event)
+    if args.view == "legacy" and args.output is None:
+        emit_telemetry(args.telemetry_file, args.run_id, "diff-impact", event)
 
+    if routing.emit_cli(payload, args, tool="diff-impact"):
+        return 0
     if args.format == "json":
         json.dump(payload, sys.stdout, indent=2)
         sys.stdout.write("\n")

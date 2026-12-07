@@ -1,0 +1,3 @@
+extractor crashed: Error: failed to parse bound invalid.ts
+    at main (/work/typescript/extract.js:730:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)

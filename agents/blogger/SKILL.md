@@ -497,3 +497,4 @@ rg --files ../nebula-blog planning-mds agents | sort
 - `agents/actions/document.md`
 - `agents/blogger/references/blogging-best-practices.md`
 - `../nebula-blog/publication-profile.md` ← owner-specific, not committed in forks without replacement
+Use the [shared retrieval contract](../docs/KNOWLEDGE-GRAPH.md#reliable-and-bounded-retrieval-f0010) during planning, implementation, and review. Start with `lookup.py <feature> --view routing` or `hint.py <path> --view routing`, then read the returned raw artifacts. Use targeted `rg` inside those paths; unresolved or stale routes require scoped discovery and graph repair. Only Architect-owned shards change shared semantics or bindings; compile generated projections.

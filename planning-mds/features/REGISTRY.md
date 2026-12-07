@@ -1,6 +1,6 @@
 # Feature Registry
 
-**Next Available Feature Number:** F0010
+**Next Available Feature Number:** F0011
 
 **Planning Views:**
 - Roadmap sequencing (`Now / Next / Later`): `{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md`
@@ -41,6 +41,7 @@ Replaces the legacy `Abandoned Features` section. Retired features are registry 
 <!-- generated:begin registry:archived -->
 | Feature ID | Name | Archived Date | Evidence Reentry Date | Folder |
 |------------|------|---------------|-----------------------|--------|
+| F0010 | Knowledge Graph Reliability and Efficient Retrieval | 2026-12-06 | 2026-12-06 | `archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/` |
 | F0003 | Local Agent Runtime Control Plane | 2026-08-30 | 2026-08-30 | `archive/F0003-local-agent-runtime-control-plane/` |
 | F0001 | Tmux-Native Agent Cockpit | 2026-07-15 | 2026-07-15 | `archive/F0001-tmux-native-agent-cockpit/` |
 | F0006 | Compiled Knowledge-Graph Projection and Governed Integration | 2026-07-12 | 2026-07-12 | `archive/F0006-compiled-kg-projection-and-integration/` |

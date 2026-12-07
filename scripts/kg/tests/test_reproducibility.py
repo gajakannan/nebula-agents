@@ -27,7 +27,7 @@ def test_manifest_shape():
     gran = {}
     for e in entries:
         gran[e["granularity"]] = gran.get(e["granularity"], 0) + 1
-    assert gran == {"whole-file": 9, "fenced-region": 2}
+    assert gran == {"whole-file": 10, "fenced-region": 2}
 
 
 def test_gitattributes_whole_file_only():

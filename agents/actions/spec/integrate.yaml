@@ -14,7 +14,7 @@ action_doc: agents/actions/integrate.md
 contract:
   name: Feature Evidence Contract
   scope: merge
-  version: "2026-07-11"
+  version: "2026-12-05"
 
 run_id:
   scheme: integrate

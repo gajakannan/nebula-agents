@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nebula-agents:f0010:kg-routing:v1",
+  "title": "Compact routing response v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "target",
+    "status",
+    "complete",
+    "graph_fingerprint",
+    "routes",
+    "source_refs",
+    "omitted",
+    "continuation",
+    "index_completeness"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "unmapped",
+        "stale"
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "graph_fingerprint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "omitted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routes",
+        "symbols",
+        "source_refs"
+      ],
+      "properties": {
+        "routes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "symbols": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_refs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "continuation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "index_completeness": {
+      "enum": [
+        "complete",
+        "partial",
+        "stale",
+        "unavailable"
+      ]
+    },
+    "diagnostic": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "binding_gaps": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "node_ids",
+        "symbols"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+        },
+        "node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "file_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "line",
+              "end_line"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "complete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "complete"
+          },
+          "omitted": {
+            "properties": {
+              "routes": {
+                "const": 0
+              },
+              "symbols": {
+                "const": 0
+              },
+              "source_refs": {
+                "const": 0
+              }
+            }
+          },
+          "index_completeness": {
+            "const": "complete"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "status": {
+            "enum": [
+              "partial",
+              "unmapped",
+              "stale"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
