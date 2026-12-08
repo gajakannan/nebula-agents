@@ -5,6 +5,8 @@ Package: F0010 / 2026-12-05; routing and extraction contract v1; action policy 2
 Consumer owner records the selected framework commit, previous compatible commit, product root, authored shard snapshot,
 tool/schema digests, required language dependencies, smoke results, benchmark verdict and rollback result in its adoption PR.
 No consumer is upgraded by the framework release. Retain committed symbols and existing product-owned node IDs and policies.
+Ownership rules for seeded tooling (product-owned copy, marked patches, what may go upstream) are in the nebula-agents
+`CONSUMER-CONTRACT.md` §2, "Seeded tooling ownership".
 
 1. Pin the reviewed framework revision in a consumer-owned change. Copy the complete `scripts/kg/` tooling package,
    `planning-mds/schemas/kg-routing-v1.schema.json` and the matching source schemas; merge product customization explicitly.
