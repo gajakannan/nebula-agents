@@ -64,6 +64,20 @@ The framework assumes these files exist under `{NEBULA_PRODUCT_ROOT}`:
 
 `{NEBULA_PRODUCT_ROOT}/scripts/kg/` holds the product's KG tooling (`lookup.py`, `validate.py`, `hint.py`, `workstate.py`, `blast.py`, etc.). It is product-owned runtime state because it reads `{NEBULA_PRODUCT_ROOT}/planning-mds/knowledge-graph/*.yaml`.
 
+### Seeded tooling ownership
+
+The framework is the source of truth for a product's tooling only when that tooling is seeded. There are two kinds of seed:
+
+- the files listed in `agents/scripts/scaffold-map.yaml`, which `scaffold-product.py` copies only when the destination is missing and never overwrites;
+- this repo's own `scripts/kg/`, the reference KG tooling, which a product copies by following `agents/templates/kg-adoption-template.md`.
+
+After seeding, the product's copy is that product's source of truth. The rules that follow from that:
+
+- **Product changes stay in the product.** A product may patch its copy for its own layout, roles or stack. Mark each patch inline with a `<product-repo>:` comment, and list it in the adoption record, so the next merge can find it. The adoption record is a committed document in the product repo that the product's `kg-source` binds, so the graph can reach it. A PR description or an assistant's private memory is not a record.
+- **Framework releases never upgrade a product.** A product takes a newer seed in a change it owns: a three-way merge from the seed revision it last took to the new one, keeping its marked patches.
+- **The framework does not absorb product behaviour.** A product patch goes upstream only when it fixes a defect in the framework's own contract that any product would hit, and the defect is reproduced on a generic fixture. One product needing a behaviour is not a reason to change the seed.
+- **Divergence is not drift.** Drift is an unrecorded difference between a product's copy and its seed. A marked, recorded product patch is expected and is not drift. Do not add checks that require a product's copy to match the framework byte for byte.
+
 ---
 
 ## 3. Implementation layer path convention
