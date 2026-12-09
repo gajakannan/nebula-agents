@@ -3,7 +3,8 @@
 Package: F0010 / 2026-12-05; routing and extraction contract v1; action policy 2026-12-05.
 
 Consumer owner records the selected framework commit, previous compatible commit, product root, authored shard snapshot,
-tool/schema digests, required language dependencies, smoke results, benchmark verdict and rollback result in its adoption PR.
+tool/schema digests, required language dependencies, smoke results, benchmark verdict and rollback result in a committed
+document that its `kg-source` binds, and links that document from its adoption PR. A PR description alone is not a record.
 No consumer is upgraded by the framework release. Retain committed symbols and existing product-owned node IDs and policies.
 Ownership rules for seeded tooling (product-owned copy, marked patches, what may go upstream) are in the nebula-agents
 `CONSUMER-CONTRACT.md` §2, "Seeded tooling ownership".

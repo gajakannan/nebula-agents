@@ -8,7 +8,7 @@ All notable changes to `nebula-agents` will be documented in this file. Format f
 
 ### Added — consumer contract
 
-- `CONSUMER-CONTRACT.md` §2 "Seeded tooling ownership": the framework is the source of truth only when tooling is seeded (scaffolded files and the reference `scripts/kg/`). After that, the product's copy is its source of truth. Product patches are marked inline and recorded; newer seeds arrive by three-way merge in a product-owned change; product behaviour goes upstream only as a generic framework defect reproduced on a fixture; recorded divergence is not drift. The KG adoption template links to it. Additive (minor under §11).
+- `CONSUMER-CONTRACT.md` §2 "Seeded tooling ownership": the framework is the source of truth only when tooling is seeded (scaffolded files and the reference `scripts/kg/`). After that, the product's copy is its source of truth. Product patches are marked inline and recorded; newer seeds arrive by three-way merge in a product-owned change; product behaviour goes upstream only as a generic framework defect reproduced on a fixture; recorded divergence is not drift. The adoption record is a committed document that the product's `kg-source` binds, not only a PR description; the KG adoption template now says so and links to the section. `agents/README.md` "Single Source of Truth" adds that agents keep no product knowledge outside the repo and that host-private assistant memory is not a source of truth. Additive (minor under §11).
 
 ### Added — F0007 Spec-Driven Orchestration and Prompt Compilation
 

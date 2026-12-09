@@ -162,6 +162,8 @@ role. Start with the strategy doc; the others are the mechanisms it relies on.
 
 All agents read requirements from `{NEBULA_PRODUCT_ROOT}/planning-mds/BLUEPRINT.md` and related planning artifacts.
 
+Agents keep no knowledge about a product outside its repository. Decisions, run state, measurements and adoption records go into committed files that the product's knowledge graph can reach: `planning-mds/`, `kg-source` shards and bindings, or documents those bindings name. Agents look facts up through the graph instead of recalling them. A host's private assistant memory is hidden from other agents and reviewers, so it is not a source of truth. Turn it off for framework and product sessions; in Claude Code, set `"autoMemoryEnabled": false`.
+
 ## Agent Action Flow
 
 The **[Action Flow](./actions/README.md)** provides a user-friendly interface for composing agents to accomplish complete workflows:
