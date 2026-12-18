@@ -459,6 +459,9 @@ class Result:
     features_skipped_active_done_pre_contract: int = 0
     features_skipped_retired_abandoned: int = 0
     features_skipped_retired_superseded: int = 0
+    # Repo-wide audit mode: a sealed (archived, approved) run's KG reconciliation
+    # receipt is checked for integrity, not re-derived against today's graph.
+    sealed_receipts: bool = False
 
     def add_error(self, rule_id: str, message: str, **kwargs: str) -> None:
         self.errors.append(Finding(rule_id, message, **kwargs))
@@ -3601,10 +3604,36 @@ def validate_cross_artifact_consistency(
     validate_kg_inventory(row, manifest, run_folder, stage, result)
 
 
+def _sealed_receipt_errors(row, inventory) -> list[str]:
+    """Integrity of a sealed run's receipt; its freshness was proved at closeout."""
+    errors = []
+    if inventory.get("contract_version") != 1 or inventory.get("head") != "WORKTREE":
+        errors.append("invalid reconciliation contract")
+    if str(inventory.get("feature_id", "")).removeprefix("feature:") != row.feature_id:
+        errors.append("reconciliation feature does not match the run")
+    if inventory.get("complete") is not True or inventory.get("errors"):
+        errors.append("sealed reconciliation was not complete and clean")
+    fp = inventory.get("graph_fingerprint")
+    if not (isinstance(fp, str) and len(fp) == 64 and all(c in "0123456789abcdef" for c in fp)):
+        errors.append("sealed reconciliation has no graph fingerprint")
+    return errors
+
+
 def validate_kg_inventory(row, manifest, run_folder, stage, result) -> None:
+    """Verify the changed-path reconciliation receipt (F0010).
+
+    The full check re-derives the base..WORKTREE inventory and compares the graph
+    fingerprint, so it is a point-in-time proof that holds only while the run is
+    being closed. An explicit --feature validation always applies it. The
+    repo-wide audit applies it to live runs, but for a sealed run (archived
+    feature, approved manifest) it checks receipt integrity and current
+    discoverability instead; later unrelated graph or source changes cannot make
+    a closed feature's evidence fail."""
     # F0010 is date-gated; immutable older runs keep their original contract.
     if str(manifest.get("contract_effective_date", "")) >= "2026-12-05" and stage in {"G7", "G8", "closeout"}:
         inventory_path = run_folder / "artifacts/kg-reconciliation.json"
+        sealed = (result.sealed_receipts and row.section == "Archived Features"
+                  and manifest.get("status") == "approved")
         try:
             import importlib.util
             kg_path = result.product_root / "scripts/kg"
@@ -3627,7 +3656,14 @@ def validate_kg_inventory(row, manifest, run_folder, stage, result) -> None:
                 raise ValueError("run SCM base is required")
             with module.kg.selected_root(result.product_root):
                 bundle = module.kg.load_bundle()
-                errors = module.verify_inventory(inventory, bundle, expected_base=base)
+                if sealed:
+                    errors = _sealed_receipt_errors(row, inventory)
+                    if not errors:
+                        result.add_info("kg_inventory_sealed_receipt_info",
+                            "Sealed run: reconciliation receipt integrity verified; freshness was proved at closeout",
+                            feature=row.feature_id, run_id=manifest.get("run_id"))
+                else:
+                    errors = module.verify_inventory(inventory, bundle, expected_base=base)
                 errors.extend(module.verify_feature_discoverability(row.feature_id, bundle,
                     manifest.get("waivers", {}).get("kg_migration")))
             if errors:
@@ -3882,6 +3918,7 @@ def validate(args: argparse.Namespace, product_root: Path, effective_date: date,
         validate_governed_row(row, result, stage, args.run_id, secret_scanner)
         return result, 1 if result.errors else 0
 
+    result.sealed_receipts = True
     for row in governed_rows(rows, product_root, result, effective_date):
         validate_governed_row(row, result, stage, args.run_id, secret_scanner)
     return result, 1 if result.errors else 0
