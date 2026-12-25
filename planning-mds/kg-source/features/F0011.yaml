@@ -1,0 +1,47 @@
+id: feature:F0011
+name: Engineering Intelligence and Context Retrieval
+path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval
+status: planned
+registry_section: Planned
+phase: Context Engineering
+roadmap_section: Next
+roadmap_order: 11
+rationale: >-
+  Deliver opt-in source-backed context over F0010 with governing-reference completeness,
+  honest legacy edge evidence, fixed budgets and accepted-task economics. Preserve the
+  SpannerCG-inspired compiler, storage and federation plan as gated follow-on proposals.
+validation_gate: >-
+  Requirements and architecture approved; current F0010 baseline/protocol pinned;
+  governing-reference and legacy-evidence contracts defined; implementation
+  authorized under the existing lifecycle.
+affects:
+- capability:compiled-kg-projection
+- capability:kg-reliability-and-efficient-retrieval
+depends_on:
+- feature:F0006
+- feature:F0007
+- feature:F0010
+governed_by:
+- adr:010-kg-reliability-and-bounded-retrieval
+coverage_excluded:
+  reason: Phase A requirements draft; no implementation or new source bindings exist. Architect completes semantic mappings after requirements approval.
+notes: >-
+  Feature creation is authorized; requirements and architecture are not yet approved.
+  Work packages B-D and RWR/adaptive experiments are not first-release stories.
+story_mappings:
+- id: story:F0011-S0001
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+- id: story:F0011-S0002
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+- id: story:F0011-S0003
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+- id: story:F0011-S0004
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+- id: story:F0011-S0005
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+- id: story:F0011-S0006
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+- id: story:F0011-S0007
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+- id: story:F0011-S0008
+  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md

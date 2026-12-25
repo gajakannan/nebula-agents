@@ -1,6 +1,6 @@
 # Feature Registry
 
-**Next Available Feature Number:** F0011
+**Next Available Feature Number:** F0012
 
 **Planning Views:**
 - Roadmap sequencing (`Now / Next / Later`): `{NEBULA_PRODUCT_ROOT}/planning-mds/features/ROADMAP.md`
@@ -34,6 +34,7 @@ Replaces the legacy `Abandoned Features` section. Retired features are registry 
 | F0004 | Reflective Learning Loop and Strategy Playbook | Planned | Context Engineering | `F0004-reflective-learning-loop/` |
 | F0008 | Agent Cockpit Landing Shell | Planned | Operator Experience | `F0008-agent-cockpit-landing-shell/` |
 | F0009 | Project-owned instructions and required checks | Planned | Framework Extensions | `F0009-project-owned-instructions-and-checks/` |
+| F0011 | Engineering Intelligence and Context Retrieval | Planned | Context Engineering | `F0011-engineering-intelligence-and-context-retrieval/` |
 <!-- generated:end registry:planned -->
 
 ## Archived Features

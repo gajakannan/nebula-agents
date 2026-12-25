@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "feature_id": "F0011",
+  "feature_slug": "engineering-intelligence-and-context-retrieval",
+  "run_id": "2026-12-25-d97a13d5",
+  "status": "draft",
+  "recorded_on": "2026-12-25",
+  "contract_version": "2026-12-05",
+  "contract_effective_date": "2026-12-05",
+  "feature_path_at_run_start": "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval",
+  "feature_path_at_closeout": null,
+  "feature_state": "Planned",
+  "rerun_of": null,
+  "changed_paths": [
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval"
+  ],
+  "scm": {
+    "base_ref": "d9bb977594539d94c85db73a36b7ef2123621868",
+    "head_ref": "WORKTREE",
+    "diff_artifact": "artifacts/diffs/changed-files.txt"
+  },
+  "runtime_bearing": false,
+  "deployment_config_changed": false,
+  "frontend_in_scope": false,
+  "security_sensitive_scope": false,
+  "required_roles": [
+    "Quality Engineer",
+    "Code Reviewer"
+  ],
+  "gate_results": {},
+  "files": {
+    "readme": "README.md",
+    "action_context": "action-context.md",
+    "artifact_trace": "artifact-trace.md",
+    "gate_decisions": "gate-decisions.md",
+    "commands_log": "commands.log",
+    "lifecycle_gates_log": "lifecycle-gates.log"
+  },
+  "role_results": {},
+  "token_usage": {
+    "artifact": "token-usage.json",
+    "agent_tool": null,
+    "turns": null,
+    "context_tokens": null,
+    "uncached_input_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "cache_creation_1h_input_tokens": null,
+    "cache_creation_5m_input_tokens": null,
+    "output_tokens": null,
+    "cache_hit_ratio": null,
+    "compactions": null
+  },
+  "security_scans": {
+    "dependency": {},
+    "secrets": {},
+    "sast": {},
+    "dast": {}
+  },
+  "omissions": [],
+  "waivers": {},
+  "global_evidence_refs": {},
+  "action": "plan",
+  "run_scope": "base-run-only",
+  "plan_phase": "A"
+}

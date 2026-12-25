@@ -2,8 +2,8 @@ version: 0
 summary:
   canonical_nodes: 75
   features_mapped: 4
-  stories_mapped: 30
-  features_excluded: 6
+  stories_mapped: 38
+  features_excluded: 7
   features_uncovered: 0
   code_bindings: 14
   symbol_count: 2571
@@ -41,6 +41,10 @@ coverage:
     path: planning-mds/features/F0009-project-owned-instructions-and-checks
     reason: Reserved for lifecycle review and release coordination; working-tree implementation
       is not an approved or delivered feature, and canonical mappings await that review.
+  - id: feature:F0011
+    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval
+    reason: Phase A requirements draft; no implementation or new source bindings exist.
+      Architect completes semantic mappings after requirements approval.
   uncovered_feature_paths: []
   mapped_story_ids:
   - story:F0001-S0001
@@ -73,6 +77,14 @@ coverage:
   - story:F0010-S0006
   - story:F0010-S0007
   - story:F0010-S0008
+  - story:F0011-S0001
+  - story:F0011-S0002
+  - story:F0011-S0003
+  - story:F0011-S0004
+  - story:F0011-S0005
+  - story:F0011-S0006
+  - story:F0011-S0007
+  - story:F0011-S0008
 freshness:
   canonical:
     entity:artifact-index-entry:
@@ -203,7 +215,7 @@ freshness:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-07'
+      last_modified: '2026-12-17'
       source_hash: 44873ddb66c56f6a
       hotspot_rank: 2
       hotspot_score: 0.1
@@ -742,6 +754,54 @@ freshness:
       source_count: 1
       last_modified: '2026-12-07'
       source_hash: 2088767cc6d2070a
+    story:F0011-S0001:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: 195935f208f7fda3
+    story:F0011-S0002:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: 4db60cd9d5154f97
+    story:F0011-S0003:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: 63f2c2a07c171780
+    story:F0011-S0004:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: 5d0d2fc92693c416
+    story:F0011-S0005:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: 8eb2220e7020e593
+    story:F0011-S0006:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: b6ba343fb6fa826a
+    story:F0011-S0007:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: d02d374bd2ee37e4
+    story:F0011-S0008:
+      source_paths:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+      source_count: 1
+      last_modified: '2026-12-25'
+      source_hash: 6a66c30e5994186c
   code_bindings:
     capability:compiled-kg-projection:
       source_paths:
@@ -801,6 +861,7 @@ freshness:
       - planning-mds/kg-source/features/F0008.yaml
       - planning-mds/kg-source/features/F0009.yaml
       - planning-mds/kg-source/features/F0010.yaml
+      - planning-mds/kg-source/features/F0011.yaml
       - planning-mds/kg-source/nodes/adrs/adrs.yaml
       - planning-mds/kg-source/nodes/adrs/f0010.yaml
       - planning-mds/kg-source/nodes/capabilities/compiled-kg-projection.yaml
@@ -864,9 +925,9 @@ freshness:
       - scripts/kg/tests/test_value_benchmark.py
       - scripts/kg/tests/test_workstate_digest.py
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
-      source_count: 119
-      last_modified: '2026-12-07'
-      source_hash: 6e4cbe5d46447e42
+      source_count: 120
+      last_modified: '2026-12-25'
+      source_hash: 04876cf1b7515f79
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -927,8 +988,8 @@ freshness:
       - agents/scripts/render-prompts.py
       - agents/scripts/run-gate.py
       source_count: 20
-      last_modified: '2026-12-07'
-      source_hash: b36b83d71d7792a2
+      last_modified: '2026-12-18'
+      source_hash: e6afbec6f3a3fcb0
     capability:local-run-registry:
       source_paths:
       - engine/src/nebula_agents/application/authorization.py
