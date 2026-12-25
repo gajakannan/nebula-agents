@@ -2,7 +2,7 @@
 
 Auto-generated index of all user stories across feature folders.
 
-**Total Stories:** 54
+**Total Stories:** 62
 
 ---
 
@@ -116,6 +116,21 @@ Auto-generated index of all user stories across feature folders.
 
 ---
 
+## F0011 — Engineering Intelligence and Context Retrieval
+
+| Story ID | Title | Priority | Phase | Persona |
+|----------|-------|----------|-------|---------|
+| [F0011-S0001](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md) | Baseline and evaluation protocol | High | MVP | Nebula operator |
+| [F0011-S0002](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md) | Governing-reference discovery | High | MVP | Nebula developer |
+| [F0011-S0003](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md) | Verified local source snippets | High | MVP | Nebula developer |
+| [F0011-S0004](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md) | Context retrieval with legacy evidence | High | MVP | Nebula developer or reviewer |
+| [F0011-S0005](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md) | Bounded responses and continuation | High | MVP | Nebula agent operator |
+| [F0011-S0006](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md) | CLI MCP and role integration | High | MVP | Nebula operator |
+| [F0011-S0007](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md) | Accepted-task economics | High | MVP | Nebula operator |
+| [F0011-S0008](./F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md) | Opt-in rollout and engineering handoff | High | MVP | Nebula maintainer |
+
+---
+
 ## Summary by Phase
 
 | Phase | Count |
@@ -123,7 +138,7 @@ Auto-generated index of all user stories across feature folders.
 | Context Engineering | 6 |
 | Framework Hardening | 9 |
 | Future | 5 |
-| MVP | 14 |
+| MVP | 22 |
 | Platform Hardening | 11 |
 | Platform Hardening (Feature Phase A) | 3 |
 | Platform Hardening (Feature Phase B) | 6 |
@@ -135,7 +150,7 @@ Auto-generated index of all user stories across feature folders.
 | Priority | Count |
 |----------|-------|
 | Critical | 21 |
-| High | 29 |
+| High | 37 |
 | Medium | 4 |
 
 ---

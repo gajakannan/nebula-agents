@@ -1,0 +1,31 @@
+{
+  "action": "plan",
+  "contract_version": "2026-12-05",
+  "project_context": {
+    "action": "plan",
+    "manifest_hash": null,
+    "product_root": "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+    "scope": {
+      "plan_scope": "feature",
+      "target": "F0011"
+    }
+  },
+  "run_id": "2026-12-25-d97a13d5",
+  "schema_version": 1,
+  "stages": {
+    "G1": {
+      "attestations": [],
+      "completed_operations": [],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G2": {
+      "attestations": [],
+      "completed_operations": [],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    }
+  }
+}

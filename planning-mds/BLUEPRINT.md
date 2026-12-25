@@ -1,6 +1,6 @@
 # Nebula Agents Planning Blueprint
 
-**Last Updated:** 2026-12-05
+**Last Updated:** 2026-12-25
 
 ## Purpose
 
@@ -80,6 +80,16 @@ Nebula Agents should become an operator cockpit for high-quality agentic deliver
   - [F0010-S0006 - Snapshot-aware maintenance](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0006-snapshot-aware-maintenance.md) - Done
   - [F0010-S0007 - Accuracy and token economics benchmark](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md) - Done
   - [F0010-S0008 - Portable contract rollout](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md) - Done
+
+- [F0011 - Engineering Intelligence and Context Retrieval](features/F0011-engineering-intelligence-and-context-retrieval/README.md) - Planned / Next; Phase A requirements draft
+  - [F0011-S0001 - Baseline and evaluation protocol](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md) - Not Started
+  - [F0011-S0002 - Governing-reference discovery](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md) - Not Started
+  - [F0011-S0003 - Verified local source snippets](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md) - Not Started
+  - [F0011-S0004 - Context retrieval with legacy evidence](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md) - Not Started
+  - [F0011-S0005 - Bounded responses and continuation](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md) - Not Started
+  - [F0011-S0006 - CLI MCP and role integration](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md) - Not Started
+  - [F0011-S0007 - Accepted-task economics](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md) - Not Started
+  - [F0011-S0008 - Opt-in rollout and engineering handoff](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md) - Not Started
 
 ## Validation Policy
 
