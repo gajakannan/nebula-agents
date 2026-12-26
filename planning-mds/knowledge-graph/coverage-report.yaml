@@ -5,9 +5,9 @@ summary:
   stories_mapped: 38
   features_excluded: 6
   features_uncovered: 0
-  code_bindings: 14
-  symbol_count: 2571
-  bound_symbol_count: 2571
+  code_bindings: 15
+  symbol_count: 2888
+  bound_symbol_count: 2888
   decision_count: 0
   why_count: 0
 coverage:
@@ -178,7 +178,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: c064a1cc89d04fa4
-      hotspot_rank: 8
+      hotspot_rank: 9
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -190,7 +190,7 @@ freshness:
       source_count: 2
       last_modified: '2026-09-28'
       source_hash: 58616ae6ad36ebf2
-      hotspot_rank: 12
+      hotspot_rank: 13
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -202,7 +202,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: c9682de4076d2b9d
-      hotspot_rank: 10
+      hotspot_rank: 11
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -213,16 +213,21 @@ freshness:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
       source_count: 2
       last_modified: '2026-12-26'
-      source_hash: 1a71b368d4a94988
+      source_hash: c3b63f7a18091e04
+      hotspot_rank: 4
+      hotspot_score: 0.01
+      primary_owner: gajapathi.kannan@live.com
+      primary_owner_pct: 100
+      bus_factor_flag: true
     capability:kg-reliability-and-efficient-retrieval:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-17'
+      last_modified: '2026-12-25'
       source_hash: 44873ddb66c56f6a
       hotspot_rank: 2
-      hotspot_score: 0.1
+      hotspot_score: 0.06
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -233,7 +238,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-29'
       source_hash: b7c7bd47f37c992c
-      hotspot_rank: 4
+      hotspot_rank: 5
       hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -245,7 +250,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-29'
       source_hash: 152c8cf7958f1661
-      hotspot_rank: 11
+      hotspot_rank: 12
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -257,7 +262,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: 05790bee4cbeafee
-      hotspot_rank: 13
+      hotspot_rank: 14
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -269,7 +274,7 @@ freshness:
       last_modified: '2026-09-28'
       source_hash: ff24b5a6e5b00d61
       hotspot_rank: 3
-      hotspot_score: 0.04
+      hotspot_score: 0.03
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -281,7 +286,7 @@ freshness:
       source_count: 3
       last_modified: '2026-08-30'
       source_hash: 001d544da3271fdd
-      hotspot_rank: 14
+      hotspot_rank: 15
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -293,7 +298,7 @@ freshness:
       source_count: 2
       last_modified: '2026-09-28'
       source_hash: 8575e85ad8fb74e6
-      hotspot_rank: 9
+      hotspot_rank: 10
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -306,8 +311,8 @@ freshness:
       source_count: 3
       last_modified: '2026-08-30'
       source_hash: 80181e2c1b3efa6c
-      hotspot_rank: 6
-      hotspot_score: 0.01
+      hotspot_rank: 7
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -318,8 +323,8 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: 740143e3f5add80e
-      hotspot_rank: 7
-      hotspot_score: 0.01
+      hotspot_rank: 8
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -330,7 +335,7 @@ freshness:
       source_count: 2
       last_modified: '2026-09-28'
       source_hash: 97f51f1ed7d75c61
-      hotspot_rank: 5
+      hotspot_rank: 6
       hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -606,7 +611,7 @@ freshness:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md
       source_count: 18
       last_modified: '2026-12-26'
-      source_hash: 14088cea309532b8
+      source_hash: 62eb12c71896e2c6
     story:F0001-S0001:
       source_paths:
       - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0001-provider-auth-and-environment-preflight.md
@@ -816,7 +821,7 @@ freshness:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
       source_count: 1
       last_modified: '2026-12-26'
-      source_hash: 4a0061c9c27300d2
+      source_hash: fc83483a8315bf96
     story:F0011-S0006:
       source_paths:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
@@ -848,9 +853,13 @@ freshness:
       - scripts/kg/decompile.py
       - scripts/kg/diff-impact.py
       - scripts/kg/eval.py
+      - scripts/kg/evaluation_protocol.py
+      - scripts/kg/exploration_events.py
+      - scripts/kg/explore.py
       - scripts/kg/extraction_contract.py
       - scripts/kg/hint.py
       - scripts/kg/hotspots.py
+      - scripts/kg/index_cache.py
       - scripts/kg/kg_common.py
       - scripts/kg/kg_usage.py
       - scripts/kg/lookup.py
@@ -859,10 +868,12 @@ freshness:
       - scripts/kg/pagerank.py
       - scripts/kg/portable.py
       - scripts/kg/reconcile.py
+      - scripts/kg/references.py
       - scripts/kg/reproducibility.py
       - scripts/kg/risk.py
       - scripts/kg/routing.py
       - scripts/kg/shard_validate.py
+      - scripts/kg/source_snippets.py
       - scripts/kg/symbols.py
       - scripts/kg/telemetry_rotate.py
       - scripts/kg/tracker_gen.py
@@ -883,6 +894,7 @@ freshness:
       - planning-mds/schemas/kg-source/node.schema.json
       - planning-mds/kg-source/README.md
       - planning-mds/kg-source/bindings/f0010-planning.yaml
+      - planning-mds/kg-source/bindings/f0011-exploration.yaml
       - planning-mds/kg-source/bindings/node_bindings.yaml
       - planning-mds/kg-source/features/F0001.yaml
       - planning-mds/kg-source/features/F0002.yaml
@@ -931,6 +943,17 @@ freshness:
       - planning-mds/kg-source/projections-meta.yaml
       - scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs
       - scripts/kg/tests/conftest.py
+      - scripts/kg/tests/fixtures/explore/src/alpha.py
+      - scripts/kg/tests/fixtures/explore/src/beta.py
+      - scripts/kg/tests/fixtures/explore/src/delta.py
+      - scripts/kg/tests/fixtures/explore/src/epsilon.py
+      - scripts/kg/tests/fixtures/explore/src/eta.py
+      - scripts/kg/tests/fixtures/explore/src/gamma/deep/two.py
+      - scripts/kg/tests/fixtures/explore/src/gamma/one.py
+      - scripts/kg/tests/fixtures/explore/src/shared/deep/inner.py
+      - scripts/kg/tests/fixtures/explore/src/shared/top.py
+      - scripts/kg/tests/fixtures/explore/src/unbound.py
+      - scripts/kg/tests/fixtures/explore/src/zeta.py
       - scripts/kg/tests/fixtures/value-benchmark/src/auth.py
       - scripts/kg/tests/fixtures/value-benchmark/src/caller.py
       - scripts/kg/tests/fixtures/value-benchmark/src/duplicate_a.py
@@ -939,11 +962,16 @@ freshness:
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.py
       - scripts/kg/tests/fixtures/value-benchmark/src/service.py
       - scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py
+      - scripts/kg/tests/test_accepted_tasks.py
       - scripts/kg/tests/test_compile.py
       - scripts/kg/tests/test_decompile.py
       - scripts/kg/tests/test_eval_source.py
+      - scripts/kg/tests/test_evaluation_protocol.py
+      - scripts/kg/tests/test_exploration_events.py
+      - scripts/kg/tests/test_explore.py
       - scripts/kg/tests/test_extraction_contract.py
       - scripts/kg/tests/test_f0010_review_fixes.py
+      - scripts/kg/tests/test_index_cache.py
       - scripts/kg/tests/test_kg_usage.py
       - scripts/kg/tests/test_lookup_tier.py
       - scripts/kg/tests/test_mcp_server.py
@@ -951,18 +979,20 @@ freshness:
       - scripts/kg/tests/test_portable.py
       - scripts/kg/tests/test_real_extractors.py
       - scripts/kg/tests/test_reconciliation.py
+      - scripts/kg/tests/test_references.py
       - scripts/kg/tests/test_reproducibility.py
       - scripts/kg/tests/test_routing.py
       - scripts/kg/tests/test_shard_validate.py
+      - scripts/kg/tests/test_source_snippets.py
       - scripts/kg/tests/test_symbols_sidecar.py
       - scripts/kg/tests/test_tracker_gen.py
       - scripts/kg/tests/test_tracker_merge.py
       - scripts/kg/tests/test_value_benchmark.py
       - scripts/kg/tests/test_workstate_digest.py
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
-      source_count: 122
+      source_count: 147
       last_modified: '2026-12-26'
-      source_hash: 658110dca224ce80
+      source_hash: 21096ab51ea9b525
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -1000,6 +1030,25 @@ freshness:
       source_count: 7
       last_modified: '2026-08-30'
       source_hash: 1dc73e006ad3212e
+    capability:governed-context-exploration:
+      source_paths:
+      - scripts/kg/evaluation_protocol.py
+      - scripts/kg/exploration_events.py
+      - scripts/kg/explore.py
+      - scripts/kg/index_cache.py
+      - scripts/kg/references.py
+      - scripts/kg/source_snippets.py
+      - planning-mds/schemas/kg-explore-v1.schema.json
+      - scripts/kg/tests/test_accepted_tasks.py
+      - scripts/kg/tests/test_evaluation_protocol.py
+      - scripts/kg/tests/test_exploration_events.py
+      - scripts/kg/tests/test_explore.py
+      - scripts/kg/tests/test_index_cache.py
+      - scripts/kg/tests/test_references.py
+      - scripts/kg/tests/test_source_snippets.py
+      source_count: 14
+      last_modified: '2026-12-26'
+      source_hash: 92e3bf402b28e772
     capability:kg-reliability-and-efficient-retrieval:
       source_paths:
       - agents/actions/spec/feature.yaml
@@ -1023,8 +1072,8 @@ freshness:
       - agents/scripts/render-prompts.py
       - agents/scripts/run-gate.py
       source_count: 20
-      last_modified: '2026-12-18'
-      source_hash: e6afbec6f3a3fcb0
+      last_modified: '2026-12-26'
+      source_hash: 17f75a0dd5e16321
     capability:local-run-registry:
       source_paths:
       - engine/src/nebula_agents/application/authorization.py
@@ -1154,10 +1203,10 @@ freshness:
       last_modified: '2026-09-29'
       source_hash: 81a3fddbcf713226
 symbols:
-  symbol_count: 2571
-  bound_symbol_count: 2571
+  symbol_count: 2888
+  bound_symbol_count: 2888
   by_language:
-    python: 2542
+    python: 2859
     csharp: 28
     typescript: 1
 decisions:

@@ -1,0 +1,144 @@
+{
+  "base_ref": "c7f876b94213583a53c2a991577bb043481baaca",
+  "method": "changed executable production Python statements; tests excluded; every changed file included, absent coverage counts uncovered",
+  "coverage_artifact": "/cov/cov.json",
+  "covered": 1579,
+  "statements": 1614,
+  "percent": 97.83147459727385,
+  "floor": 80,
+  "passed": true,
+  "files": [
+    {
+      "file": "scripts/kg/benchmark.py",
+      "covered": 89,
+      "statements": 89,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/evaluation_protocol.py",
+      "covered": 163,
+      "statements": 165,
+      "missing_lines": [
+        75,
+        220
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/exploration_events.py",
+      "covered": 176,
+      "statements": 180,
+      "missing_lines": [
+        85,
+        92,
+        177,
+        227
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/explore.py",
+      "covered": 417,
+      "statements": 429,
+      "missing_lines": [
+        39,
+        130,
+        131,
+        218,
+        237,
+        251,
+        271,
+        272,
+        358,
+        514,
+        592,
+        593
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/extraction_contract.py",
+      "covered": 45,
+      "statements": 47,
+      "missing_lines": [
+        255,
+        259
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/index_cache.py",
+      "covered": 219,
+      "statements": 228,
+      "missing_lines": [
+        94,
+        120,
+        121,
+        140,
+        141,
+        249,
+        253,
+        284,
+        285
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/kg_common.py",
+      "covered": 13,
+      "statements": 13,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/mcp_server.py",
+      "covered": 15,
+      "statements": 15,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/references.py",
+      "covered": 250,
+      "statements": 256,
+      "missing_lines": [
+        79,
+        96,
+        98,
+        210,
+        287,
+        288
+      ],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/shard_validate.py",
+      "covered": 15,
+      "statements": 15,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/source_snippets.py",
+      "covered": 126,
+      "statements": 126,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/symbols.py",
+      "covered": 37,
+      "statements": 37,
+      "missing_lines": [],
+      "collected": true
+    },
+    {
+      "file": "scripts/kg/validate.py",
+      "covered": 14,
+      "statements": 14,
+      "missing_lines": [],
+      "collected": true
+    }
+  ]
+}

@@ -223,6 +223,78 @@ def mark_stale(manifest: Path, root: Path) -> None:
     atomic_write(manifest, json.dumps(receipt, sort_keys=True).encode() + b"\n")
 
 
+SOURCE_SUFFIXES = (".py", ".cs", ".ts", ".tsx")
+
+
+def compilation_patterns() -> set[str]:
+    """Membership patterns whose every file can affect extraction, whatever its suffix."""
+    import symbols
+    return {root.rstrip("/") + "/**/*" for extractor in (symbols.PythonAstExtractor, symbols.TsExtractor, symbols.CsExtractor)
+            for root in extractor.compilation_roots}
+
+
+def changed_inputs(receipt: dict, root: Path) -> set[str]:
+    """Files whose addition, removal or content differs from what this receipt was extracted from.
+
+    Files that cannot affect a symbol (documents selected by a binding) are left out."""
+    from kg_common import pattern_selects
+    root = root.resolve()
+    changed = set()
+    for rel, expected in receipt["inputs"].items():
+        path = root / rel
+        if Path(rel).is_absolute() or ".." in Path(rel).parts or not path.resolve().is_relative_to(root):
+            raise ExtractionError("invalid extraction input path")
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            changed.add(rel)
+    visible = git_visible_files(root)
+    if visible is not None:
+        # One listing answers every pattern; globbing each one takes seconds on a large product.
+        present = [rel for rel in visible if is_visible(rel, visible) and (root / rel).is_file()]
+        select = lambda pattern: {rel for rel in present if pattern_selects(pattern, rel)}
+    else:
+        select = lambda pattern: set(membership(root, pattern))
+    everything = compilation_patterns()
+    for pattern, expected in receipt["memberships"].items():
+        if Path(pattern).is_absolute() or ".." in Path(pattern).parts:
+            raise ExtractionError("invalid extraction membership pattern")
+        changed |= {rel for rel in select(pattern) ^ set(expected)
+                    if pattern in everything or rel.endswith(SOURCE_SUFFIXES)}
+    return changed
+
+
+def complete_receipt(receipt: object, outputs: set[str]) -> bool:
+    return (isinstance(receipt, dict) and receipt.get("contract_version") == 1 and receipt.get("status") == "complete"
+            and receipt.get("scope") == "full" and isinstance(receipt.get("implementation"), str)
+            and all(isinstance(receipt.get(name), dict) for name in ("outputs", "inputs", "memberships"))
+            and set(receipt["outputs"]) == outputs)
+
+
+def verify_extraction_inputs(manifest: Path, root: Path) -> list[str]:
+    """Whether the committed index still describes this revision's source, bindings and extractor.
+
+    Narrower than `verify_generation`: a planning-only change passes. Needs no extractor installed."""
+    try:
+        safe_target(manifest, root)
+        if safe_target(root / ".kg-state/extraction-pending.json", root).exists():
+            return ["interrupted extraction publication; regenerate to recover"]
+        if not manifest.exists():
+            return ["extraction completeness is unknown; regenerate the legacy index"]
+        receipt = json.loads(manifest.read_text())
+        if not complete_receipt(receipt, TRACKED):
+            return ["extraction generation incomplete/stale; regenerate all required languages"]
+        errors = []
+        if receipt["implementation"] != implementation_identity():
+            errors.append("extraction implementation changed")
+        for rel, expected in sorted(receipt["outputs"].items()):
+            if not (root / rel).is_file() or hashlib.sha256((root / rel).read_bytes()).hexdigest() != expected:
+                errors.append(f"extraction output does not match its receipt: {rel}")
+        errors += [f"extraction input changed since the index was generated: {rel}"
+                   for rel in sorted(changed_inputs(receipt, root))]
+        return errors
+    except (ValueError, OSError, TypeError, AttributeError, ExtractionError):
+        return ["invalid extraction completion manifest; regenerate"]
+
+
 def verify_generation(manifest: Path, root: Path) -> list[str]:
     try:
         safe_target(manifest, root)

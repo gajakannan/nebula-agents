@@ -1,0 +1,26 @@
+adrs:
+  - id: adr:001
+    label: Decision 1
+    path: planning-mds/architecture/decisions/ADR-001.md
+  - id: adr:002
+    label: Decision 2
+    path: planning-mds/architecture/decisions/ADR-002.md
+  - id: adr:003
+    label: Decision 3
+    path: planning-mds/architecture/decisions/ADR-003.md
+  - id: adr:004
+    label: Decision 4
+    path: planning-mds/architecture/decisions/ADR-004.md
+  - id: adr:005
+    label: Decision 5
+    path: planning-mds/architecture/decisions/ADR-005.md
+  - id: adr:006
+    label: Decision 6
+    path: planning-mds/architecture/decisions/ADR-006.md
+    supersedes: [adr:005]
+  - id: adr:007
+    label: Decision 7
+    path: planning-mds/architecture/decisions/ADR-007.md
+  - id: adr:008
+    label: Decision 8
+    path: planning-mds/architecture/decisions/ADR-008.md

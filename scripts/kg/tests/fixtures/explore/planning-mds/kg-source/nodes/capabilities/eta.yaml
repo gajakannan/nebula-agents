@@ -1,0 +1,9 @@
+id: capability:eta
+label: Eta
+rationale:
+  - adr: adr:001
+    section: Decision
+    summary: Why eta works this way.
+  - adr: adr:004
+    section: Decision
+    summary: Why eta works this way.

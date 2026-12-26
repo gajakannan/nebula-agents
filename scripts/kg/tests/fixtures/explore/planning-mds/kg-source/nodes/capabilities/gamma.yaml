@@ -1,0 +1,6 @@
+id: capability:gamma
+label: Gamma
+rationale:
+  - adr: adr:004
+    section: Decision
+    summary: Why gamma works this way.

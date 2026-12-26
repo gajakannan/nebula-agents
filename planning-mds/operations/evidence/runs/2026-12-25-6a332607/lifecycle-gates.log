@@ -1,0 +1,64 @@
+
+### G0
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/lookup.py F0011 --view routing --run-id 2026-12-25-6a332607 --output /home/gajap/uSandbox/repos/nebula/nebula-agents/planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/kg-routing.json
+Stage: G0
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G0
+Command: python3 /home/gajap/uSandbox/repos/nebula/nebula-agents/scripts/kg/reconcile.py --capture-prebuild /home/gajap/uSandbox/repos/nebula/nebula-agents/planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/pre-build-graph.json
+Stage: G0
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G0
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-6a332607 --stage G0
+Stage: G0
+Exit Code: 1
+Result: FAIL
+Output References: -
+Skipped Gates: -
+
+### G0
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-6a332607 --stage G0
+Stage: G0
+Exit Code: 1
+Result: FAIL
+Output References: -
+Skipped Gates: -
+
+### G0
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-6a332607 --stage G0
+Stage: G0
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G1
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-6a332607 --stage G1
+Stage: G1
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G2
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-6a332607 --stage G2
+Stage: G2
+Exit Code: 1
+Result: FAIL
+Output References: -
+Skipped Gates: -
+
+### G2
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-6a332607 --stage G2
+Stage: G2
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -

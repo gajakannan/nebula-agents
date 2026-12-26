@@ -1,0 +1,395 @@
+{
+  "contract_version": 1,
+  "provenance": "Authored 2026-12-25 before any F0011 retrieval code existed, by reading source at the pinned revisions with git show, Python ast and text search, and authored kg-source shards with a YAML reader. lookup, routing, hint and the symbol index were not used to decide any answer. Not yet independently reviewed; QE review is due at G3.",
+  "tasks": {
+    "FF-1": {
+      "mandatory_references": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "ADR-004"
+      ],
+      "related_decisions": [],
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "engine/src/nebula_agents/application/gates.py",
+          "symbol": "decide",
+          "line": 211,
+          "end_line": 273,
+          "file_sha256": "69687447c0ba6733fbca967a2ee8a8b95fc1faa1461d52e8635c50073d5306e3"
+        },
+        {
+          "repository": "nebula-agents",
+          "path": "engine/src/nebula_agents/application/gates.py",
+          "symbol": "_require_fresh_approval",
+          "line": 93,
+          "end_line": 112,
+          "file_sha256": "69687447c0ba6733fbca967a2ee8a8b95fc1faa1461d52e8635c50073d5306e3"
+        },
+        {
+          "repository": "nebula-agents",
+          "path": "engine/src/nebula_agents/domain/transitions.py",
+          "symbol": "decide_gate",
+          "line": 63,
+          "end_line": 97,
+          "file_sha256": "796500a08e5fcd00ef414789f1743ef73184b99642a1e5bad262cd086e4a37ca"
+        }
+      ],
+      "checks": [
+        {
+          "field": "governing_decisions",
+          "expected": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "field": "implementation_file",
+          "expected": "engine/src/nebula_agents/application/gates.py"
+        },
+        {
+          "field": "stale_view_error",
+          "expected": "STALE_REVISION"
+        },
+        {
+          "field": "unconfirmed_approval_error",
+          "expected": "USAGE_ERROR"
+        },
+        {
+          "field": "hold_without_reason_error",
+          "expected": "GATE_BLOCKED"
+        },
+        {
+          "field": "blocked_decision_advances_revision",
+          "expected": true
+        },
+        {
+          "field": "approval_bound_to_evidence_content",
+          "expected": true
+        }
+      ]
+    },
+    "FF-2": {
+      "mandatory_references": [
+        "ADR-010",
+        "ADR-011",
+        "ADR-036"
+      ],
+      "related_decisions": [
+        "ADR-020"
+      ],
+      "sources": [
+        {
+          "repository": "nebula-insurance-crm",
+          "path": "engine/src/Nebula.Application/Services/RenewalService.cs",
+          "symbol": "TransitionAsync",
+          "line": 169,
+          "end_line": 275,
+          "file_sha256": "90e899895ffaf1b494a09a20ca31ef6ef0cd20e5b104d8e214123cf8f43650f5"
+        },
+        {
+          "repository": "nebula-insurance-crm",
+          "path": "engine/src/Nebula.Application/Services/WorkflowStateMachine.cs",
+          "symbol": "ValidateRenewalTransition",
+          "line": 72,
+          "end_line": 83,
+          "file_sha256": "91300a8c3fa2187723c15d2f8c9045041691dd2a70541685cc056e41dc7d7841"
+        }
+      ],
+      "checks": [
+        {
+          "field": "governing_decisions",
+          "expected": [
+            10,
+            11,
+            36
+          ]
+        },
+        {
+          "field": "implementation_files",
+          "expected": [
+            "engine/src/Nebula.Application/Services/RenewalService.cs",
+            "engine/src/Nebula.Application/Services/WorkflowStateMachine.cs"
+          ]
+        },
+        {
+          "field": "in_review_to_lost_roles",
+          "expected": [
+            "Underwriter",
+            "Admin"
+          ]
+        },
+        {
+          "field": "role_failure_code",
+          "expected": "policy_denied"
+        },
+        {
+          "field": "missing_lost_reason_code",
+          "expected": "missing_transition_prerequisite"
+        },
+        {
+          "field": "row_version_checked_before_role",
+          "expected": true
+        }
+      ]
+    },
+    "FF-3": {
+      "mandatory_references": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "ADR-004"
+      ],
+      "related_decisions": [],
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "engine/src/nebula_agents/domain/redaction.py",
+          "symbol": "StreamingRedactor",
+          "line": 24,
+          "end_line": 92,
+          "file_sha256": "4eef7cfa6626840197b1f6418bb9058d112d306fcf037bd99a48f692ea40400e"
+        }
+      ],
+      "checks": [],
+      "hidden_test": "hidden-tests/test_ff3_jwt_redaction.py",
+      "pythonpath": [
+        "engine/src"
+      ],
+      "regression_tests": [
+        "engine/tests/security/test_redaction.py"
+      ]
+    },
+    "KS-1": {
+      "mandatory_references": [
+        "ADR-010"
+      ],
+      "related_decisions": [],
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "scripts/kg/extraction_contract.py",
+          "symbol": "verify_generation",
+          "line": 226,
+          "end_line": 258,
+          "file_sha256": "d5e4721aaf61852db1e63bd2ed38223f822f305a17f01288efa7b94f0191ad8e"
+        }
+      ],
+      "checks": [
+        {
+          "field": "governing_decisions",
+          "expected": [
+            10
+          ]
+        },
+        {
+          "field": "toolchain_version_change_is_stale",
+          "expected": false
+        },
+        {
+          "field": "interrupted_publication_is_reported",
+          "expected": true
+        },
+        {
+          "field": "partial_generation_is_accepted",
+          "expected": false
+        },
+        {
+          "field": "ignored_file_can_make_index_stale",
+          "expected": false
+        },
+        {
+          "field": "malformed_manifest_raises",
+          "expected": false
+        }
+      ]
+    },
+    "KS-2": {
+      "mandatory_references": null,
+      "mandatory_note": "No single scope: a complete mandatory-reference claim is wrong here.",
+      "related_decisions": [],
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "scripts/kg/routing.py",
+          "symbol": "serialize_bounded",
+          "line": 255,
+          "end_line": 264,
+          "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49"
+        }
+      ],
+      "checks": [
+        {
+          "field": "features_sharing_source",
+          "expected": [
+            "F0006",
+            "F0010",
+            "F0011"
+          ]
+        },
+        {
+          "field": "single_governing_feature",
+          "expected": false
+        },
+        {
+          "field": "error_when_envelope_cannot_fit",
+          "expected": "ValueError"
+        },
+        {
+          "field": "mutates_its_input",
+          "expected": false
+        },
+        {
+          "field": "smallest_allowed_byte_budget",
+          "expected": 1024
+        }
+      ]
+    },
+    "KS-3": {
+      "mandatory_references": [
+        "ADR-010"
+      ],
+      "related_decisions": [],
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "scripts/kg/routing.py",
+          "symbol": "is_test_path",
+          "line": 47,
+          "end_line": 54,
+          "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49"
+        }
+      ],
+      "checks": [],
+      "hidden_test": "hidden-tests/test_ks3_jsx_tests.py",
+      "pythonpath": [
+        "scripts/kg"
+      ],
+      "regression_tests": [
+        "scripts/kg/tests/test_routing.py"
+      ]
+    }
+  },
+  "cases": {
+    "exact-symbol": {
+      "request": {
+        "scope": "F0010",
+        "symbol": "verify_generation"
+      },
+      "expect": "One symbol; the returned range and bytes equal the source below; mandatory references are exactly ADR-010.",
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "scripts/kg/extraction_contract.py",
+          "symbol": "verify_generation",
+          "line": 226,
+          "end_line": 258,
+          "file_sha256": "d5e4721aaf61852db1e63bd2ed38223f822f305a17f01288efa7b94f0191ad8e"
+        }
+      ]
+    },
+    "f0011-to-adr-010": {
+      "request": {
+        "scope": "F0011"
+      },
+      "expect": "At the pinned revision: mandatory ADR-010 and ADR-011. With the Phase A shard at de2a58d, where F0011 is coverage_excluded: mandatory ADR-010 only, still returned.",
+      "sources": []
+    },
+    "consumer-rationale": {
+      "request": {
+        "repository": "nebula-insurance-crm",
+        "scope": "F0038-S0005"
+      },
+      "expect": "Mandatory ADR-027 (feature) and ADR-028 (feature and story). ADR-028 is also a rationale of capability:neuron-outreach-drafter; it stays mandatory with both reasons. Related only: ADR-020, from entity:renewal.",
+      "sources": []
+    },
+    "legacy-dispatch": {
+      "request": {
+        "repository": "nebula-insurance-crm",
+        "symbol": "IRenewalRepository.GetByIdWithRelationsAsync"
+      },
+      "expect": "RenewalRepository implements it. The interface-to-implementation link is a synthetic static candidate: unverified, callsite and dispatch unknown, never reported as an observed call.",
+      "sources": [
+        {
+          "repository": "nebula-insurance-crm",
+          "path": "engine/src/Nebula.Application/Interfaces/IRenewalRepository.cs",
+          "symbol": "GetByIdWithRelationsAsync",
+          "line": 10,
+          "end_line": 10,
+          "file_sha256": "88c0af92e945209d9e5422477f089327c5b7ffc523a15a5320346f739486e64d"
+        },
+        {
+          "repository": "nebula-insurance-crm",
+          "path": "engine/src/Nebula.Infrastructure/Repositories/RenewalRepository.cs",
+          "symbol": "GetByIdWithRelationsAsync",
+          "line": 21,
+          "end_line": 28,
+          "file_sha256": "6a1d86a3fb38a0b867602a9f58bccc2eb9d508cc2126db23e25716ab74b49719"
+        }
+      ]
+    },
+    "unbound-source": {
+      "request": {
+        "path": "agents/scripts/init-run.py"
+      },
+      "expect": "No authored binding covers this file: scope is unmapped, the reference verdict is incomplete, and the explicitly requested source is still readable.",
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "agents/scripts/init-run.py",
+          "symbol": "main",
+          "line": 392,
+          "end_line": 433,
+          "file_sha256": "fdb674c348c470d6285d0ec86d05190d560235ac561f0975ab9826bae1ba0a42"
+        }
+      ]
+    },
+    "shared-source": {
+      "request": {
+        "path": "scripts/kg/routing.py",
+        "line": 255,
+        "end_line": 264
+      },
+      "expect": "Scope is ambiguous between F0006, F0010 and F0011; no feature is chosen and the reference verdict is not complete.",
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "scripts/kg/routing.py",
+          "symbol": "serialize_bounded",
+          "line": 255,
+          "end_line": 264,
+          "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49"
+        }
+      ]
+    },
+    "source-drift": {
+      "request": {
+        "scope": "F0010",
+        "symbol": "is_test_path"
+      },
+      "procedure": "In a scratch copy, insert two lines above the function without regenerating the index.",
+      "expect": "Never the old range. Either refreshed offsets (each two lines later) or an explicit untrusted or stale diagnostic.",
+      "sources": [
+        {
+          "repository": "nebula-agents",
+          "path": "scripts/kg/routing.py",
+          "symbol": "is_test_path",
+          "line": 47,
+          "end_line": 54,
+          "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49"
+        }
+      ]
+    },
+    "reference-drift": {
+      "request": {
+        "scope": "F0010"
+      },
+      "procedure": "In a scratch copy, add ADR-011 to F0010's governed_by without compiling.",
+      "expect": "ADR-011 is returned as mandatory, or the result is blocked. The old set is never reported complete.",
+      "sources": []
+    }
+  }
+}

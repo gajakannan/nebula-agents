@@ -1,0 +1,153 @@
+{
+ "passed": 12,
+ "total": 12,
+ "verdicts": {
+  "complete": 9,
+  "none_recorded": 0,
+  "incomplete": 3,
+  "blocked": 0
+ },
+ "cases": [
+  {
+   "case": "FF-1",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-001",
+    "ADR-002",
+    "ADR-003",
+    "ADR-004"
+   ],
+   "related": [],
+   "seconds": 0.058,
+   "pass": true
+  },
+  {
+   "case": "FF-2",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-010",
+    "ADR-011",
+    "ADR-036"
+   ],
+   "related": [
+    "ADR-020"
+   ],
+   "seconds": 0.435,
+   "pass": true
+  },
+  {
+   "case": "FF-3",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-001",
+    "ADR-002",
+    "ADR-003",
+    "ADR-004"
+   ],
+   "related": [],
+   "seconds": 0.05,
+   "pass": true
+  },
+  {
+   "case": "KS-1",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-010"
+   ],
+   "related": [],
+   "seconds": 0.05,
+   "pass": true
+  },
+  {
+   "case": "KS-2",
+   "verdict": "incomplete",
+   "resolution": "ambiguous",
+   "mandatory": [],
+   "related": [],
+   "seconds": 0.049,
+   "pass": true
+  },
+  {
+   "case": "KS-3",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-010"
+   ],
+   "related": [],
+   "seconds": 0.049,
+   "pass": true
+  },
+  {
+   "case": "f0011-to-adr-010",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-010",
+    "ADR-011"
+   ],
+   "related": [],
+   "seconds": 0.049,
+   "pass": true
+  },
+  {
+   "case": "f0011-to-adr-010 (excluded, Phase A)",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-010"
+   ],
+   "related": [],
+   "seconds": 0.048,
+   "pass": true
+  },
+  {
+   "case": "consumer-rationale",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-027",
+    "ADR-028"
+   ],
+   "related": [
+    "ADR-020"
+   ],
+   "seconds": 0.434,
+   "pass": true
+  },
+  {
+   "case": "unbound-source",
+   "verdict": "incomplete",
+   "resolution": "unmapped",
+   "mandatory": [],
+   "related": [],
+   "seconds": 0.049,
+   "pass": true
+  },
+  {
+   "case": "shared-source",
+   "verdict": "incomplete",
+   "resolution": "ambiguous",
+   "mandatory": [],
+   "related": [],
+   "seconds": 0.049,
+   "pass": true
+  },
+  {
+   "case": "reference-drift",
+   "verdict": "complete",
+   "resolution": "resolved",
+   "mandatory": [
+    "ADR-010",
+    "ADR-011"
+   ],
+   "related": [],
+   "seconds": 0.05,
+   "pass": true
+  }
+ ]
+}

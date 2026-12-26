@@ -229,3 +229,17 @@ def test_stdio_tool_error_is_isError():
     ])
     by_id = {r["id"]: r for r in responses}
     assert by_id[2]["result"]["isError"] is True
+
+
+@pytest.mark.parametrize("line, code", [
+    ("[]", -32600), ("null", -32600), ('"text"', -32600),
+    ('{"jsonrpc":"2.0","id":1,"method":"tools/call","params":[1]}', -32602),
+    ('{"jsonrpc":"2.0","id":1,"method":"\\ud800"}', -32601),
+    ("[" * 200_000, None), ('{"jsonrpc":"2.0","method":"ping","params":[1]}', None),
+], ids=["list", "null", "string", "params", "surrogate", "deep", "notification"])
+def test_a_malformed_message_does_not_end_the_server(line, code):
+    done = subprocess.run([sys.executable, str(KG / "mcp_server.py")], cwd=str(KG), text=True, capture_output=True,
+                          input=line + '\n{"jsonrpc":"2.0","id":2,"method":"ping"}\n')
+    *errors, last = [json.loads(reply) for reply in done.stdout.splitlines()]
+    assert done.returncode == 0 and last == {"jsonrpc": "2.0", "id": 2, "result": {}}
+    assert [reply["error"]["code"] for reply in errors] == ([code] if code else [])

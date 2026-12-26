@@ -243,6 +243,11 @@ conflict_resolution:
   - "ontology binding conflict -> halt; resolve in kg-source/nodes/** and compile.py first."
 
 notes:
+  kg_explore: |
+    Optional, and only when `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/explore.py --status` reports enabled: prefer
+    `explore.py --scope <feature or story> [--symbol ID | --path FILE[:START-END]]` for governing decisions and exact
+    source. A partial or blocked verdict never shows that no decision applies; read the governing documents it names.
+    Rules and limits: agents/docs/KNOWLEDGE-GRAPH.md, "Governed exploration (F0011)".
   session_setup: |
     Resolve {NEBULA_PRODUCT_ROOT} and echo the absolute path on the first turn, THEN run
     `python3 agents/scripts/init-run.py --action plan --feature {FEATURE_ID} --phase {PHASE} --product-root {NEBULA_PRODUCT_ROOT}`.

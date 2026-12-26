@@ -1,0 +1,26 @@
+{
+ "by": "implementer; independent Security review still required",
+ "sast": {
+  "counts": {
+   "B404 LOW": 6,
+   "B607 LOW": 3,
+   "B603 LOW": 8,
+   "B506 MEDIUM": 2,
+   "B110 LOW": 1
+  },
+  "B506": "False positive: the loader argument is CSafeLoader or SafeLoader.",
+  "B110": "Existing telemetry guard in mcp_server.py; a telemetry failure must not fail a call.",
+  "B404/B603/B607": "Argument lists without a shell; git, node and dotnet come from the operator's PATH."
+ },
+ "secrets": {
+  "counts": {
+   "hash": 531,
+   "Secret Keyword planning-mds/knowledge-graph/symbol-index.yaml:32207": 1,
+   "Hex High Entropy String planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/py312-shards.txt:13": 1
+  },
+  "Hex High Entropy String": "SHA-256 digests and Git revisions in generated indexes and evidence.",
+  "Secret Keyword": "A parameter named secret_scanner in a function signature."
+ },
+ "dependency": "No advisories; F0011 adds no dependency.",
+ "dast": "The first run found that a non-object JSON message ended the MCP server. Fixed and regression-tested; the rerun passes all probes."
+}

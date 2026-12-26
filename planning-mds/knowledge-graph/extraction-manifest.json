@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "implementation": "b8cc96260ddedaae7cf2a60d82d66acb3fdd854df451d1bc0cb55dee192af50b",
+  "implementation": "6ed53a51e15cea2f28b879ea0cb57e10da86c28f73d6169c00a1975e17abb557",
   "inputs": {
     "agents/product-manager/scripts/tests/test_contract_compat.py": "2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac",
     "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": "c7e73b271ed3544941e6500785a76df809cad86c81e7ea5e769d05067ac0af84",
@@ -125,8 +125,8 @@
     "engine/tests/unit/test_tui_actions.py": "462766293ea35beead2982edb23c4963c4b6c155b0111890b1bb3f9e6d284e6d",
     "engine/tests/unit/test_tui_behavioral_coverage.py": "d88a3a1262f37bbc9548746083c5d51657e92558f393e1e30d6ca792f6276826",
     "engine/tests/unit/test_watcher_validator.py": "d7bf00b122692ed711b47054121d5f67c32d087a6edd92a5a8c07d46a990be64",
-    "planning-mds/knowledge-graph/code-index.yaml": "b9904a0ff800ae250961abd1209e6f5ea0c68c6d4dacfbe041a38d91d09c445c",
-    "scripts/kg/benchmark.py": "5cc4717f99e8314a88edf56ac411a9f10bc648cbb2c7d4af267f3f33fc92f45a",
+    "planning-mds/knowledge-graph/code-index.yaml": "f5274090c1e4a54258fab5edbaf6920f0fc5e4bf14afb2a1bcc871bd4ca744f1",
+    "scripts/kg/benchmark.py": "5c77c3d434e179d3dd66232f28cfbcf3554d82cd29f8b255ea664fbb3d2a5f26",
     "scripts/kg/blast.py": "20596aab5c5cf06ca2aef57f90b3e3e5a2047624982d2d0ff5e971381ce70bc9",
     "scripts/kg/cochange.py": "1b9e65674d06042c62d5f4e790a8da511d31d76bbadff9fabb81d055db240937",
     "scripts/kg/compile.py": "44adb1807ddf2f775b8aa19e2cf7c8397e83eaa0d94ea815549a08b9e0e59149",
@@ -139,24 +139,41 @@
     "scripts/kg/decompile.py": "93345822643a93c3b3a45e2781735f2438e86fb42eca2aeb3feb09df1b05a6e5",
     "scripts/kg/diff-impact.py": "eebd15afa8d505d9a6ca0aa4535bbb3b8090228aa3c27f1be098380e9b27bfc5",
     "scripts/kg/eval.py": "9c681fb1b36bccb6ae4147c30e3e8a6a57573e4659d16f1e520909f528777f4f",
-    "scripts/kg/extraction_contract.py": "d5e4721aaf61852db1e63bd2ed38223f822f305a17f01288efa7b94f0191ad8e",
+    "scripts/kg/evaluation_protocol.py": "0361a5a04892a3cd2b9997093fedb92e3c01d0c72da8bf17a6b05ef3adadcb74",
+    "scripts/kg/exploration_events.py": "526bbe4d34863d41018a12d5e985d7e6f0db344b624ba0f10c5cfb03432a0b1e",
+    "scripts/kg/explore.py": "388a5c1e1fc662480fd88d7c2fd3ccdc71ad5b0beee027a793c0d047f036542b",
+    "scripts/kg/extraction_contract.py": "b4415f2a6dfd7e33744665b749b0c1ecf049d4f0d1e57a70e3c114dec5932d26",
     "scripts/kg/hint.py": "0dcc6e549a34feb7d07561ee45acae40b6b9cc7ba9829202664438807f105ca5",
     "scripts/kg/hotspots.py": "9a5d65a198eacbc7adda050c7a19b8ffeb61ac728092ccd1f73232aa0250a1b5",
-    "scripts/kg/kg_common.py": "31345ddbc08dd6fb76cb09684aac024ef6d305a13da3fd58a6836a27378782a8",
+    "scripts/kg/index_cache.py": "0a5bf58ec1e5605ae939a6bee4f4c370727a87ff49483f0b4b27b8c3d7be1cad",
+    "scripts/kg/kg_common.py": "18ef3f7af76f550e40fdafef2034c5265eebf795c9628b0f6ce64dc604c3b534",
     "scripts/kg/kg_usage.py": "f56af92cca64018435bdc99145eed87bc344acfc8546e05f25bf1721dd6781df",
     "scripts/kg/lookup.py": "5648ab75dc6d80ec2efa515d22ec629a84627c3df3cce838dabde3d373004905",
-    "scripts/kg/mcp_server.py": "b50d138f3173f2750c561348fcc076b2b8b7fb1c6dbb0d021194d7aebe813654",
+    "scripts/kg/mcp_server.py": "5cd78d52896deab178a4f35dd5d3474ec0eab23840078cc45a322965d9e3273f",
     "scripts/kg/merge3.py": "36c66e50b68c3f7d48d3e42118ef1a134c4863556cd2fdeb5ddba4e3b7505abb",
     "scripts/kg/pagerank.py": "dd9eee782a259454119dce477fe70750da7f04ab463937d9d725b1777d64d3df",
     "scripts/kg/portable.py": "82864560d85d0d75799e5a2c343b30ab13a340095e9dc369ac9228ac973bfd75",
     "scripts/kg/reconcile.py": "143e1547091b18336b0d7d0562aa14845683acf758e96c6c14aa4dc3637dddd2",
+    "scripts/kg/references.py": "3eec6ae8b4aeebb614792b76716b6ef474738f0548b5ba55a7a018f07252c13d",
     "scripts/kg/reproducibility.py": "5a5a2d4e7dcdacb22d6de9f9bbfc981a9cf79cd924f06e76382be5c6f5b36fbd",
     "scripts/kg/risk.py": "644e6e72c69220b19d1eeb5915e160f2f3b947c94a751cdedca742ef25895329",
     "scripts/kg/routing.py": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49",
-    "scripts/kg/shard_validate.py": "32f007fff894e61422b993f807d6882111034bc47b1864bc0e1c8c8fdaa0ce5b",
-    "scripts/kg/symbols.py": "4fe745776a1ecdf730fa499e2e86cda45ee24d06cbdfa7c9ac73b51df85d0a3f",
+    "scripts/kg/shard_validate.py": "413208c3918f03750de79dc81d1b41c1a0a0bbe754e5dd4f5009d4442db44089",
+    "scripts/kg/source_snippets.py": "b4202cef5ebcea25e78653209a6d485b10e46e8444e9d82396151a0a110ec7e5",
+    "scripts/kg/symbols.py": "ab18cdc88f8e7d8b9df344165a62754e0fdac4e0c77e7e17815783d9b3d5250e",
     "scripts/kg/telemetry_rotate.py": "116054e6c890edd98724e02a220d6fffe64a8ff24dda71da8fc4dd24ba22b9a3",
     "scripts/kg/tests/conftest.py": "8b4e2e616b5e5b1e89a9ba255382d013c91fdbc6ec6550ae7b8358be376b0a40",
+    "scripts/kg/tests/fixtures/explore/src/alpha.py": "ba505671282f62d066e2de2f5da1f1f123d814ffdc9cdd4112b2841433851ef1",
+    "scripts/kg/tests/fixtures/explore/src/beta.py": "09ab04e80996aac55a461a3f82b403b899d3f4407247141a9215d94f987ad2f8",
+    "scripts/kg/tests/fixtures/explore/src/delta.py": "9d90db90c4609366cbbe6dc9031b6c36d3724decf8bc3eec8d9bc79a834061d4",
+    "scripts/kg/tests/fixtures/explore/src/epsilon.py": "87657855101373078b2637b3bbb708a6bf4f0497ab15245f3bfee41aae62f8b4",
+    "scripts/kg/tests/fixtures/explore/src/eta.py": "7a35adffd379ccb4da3a9f57f918bd977369df6e60e4ebe86df1abde5069f313",
+    "scripts/kg/tests/fixtures/explore/src/gamma/deep/two.py": "45d9b4141c064fee0c80292d0b5677d3350e2f4dad45315299f05ed95d21d740",
+    "scripts/kg/tests/fixtures/explore/src/gamma/one.py": "973e6f8bbcc464997bc91f3a033ee9c317275760c1cd8a9581d76953acff8bf6",
+    "scripts/kg/tests/fixtures/explore/src/shared/deep/inner.py": "b1a9404514b67bcc2da215bb11c7b68bb4be6398c66b0c3185f229ce44bce3b5",
+    "scripts/kg/tests/fixtures/explore/src/shared/top.py": "de7a99dcc889c5893e812590f8715c13f581fa991400d03ab2d335c1fd23b305",
+    "scripts/kg/tests/fixtures/explore/src/unbound.py": "43339a54e243af70f4c17679030d19d91128d0f04906e82627a9dd240f62f3b8",
+    "scripts/kg/tests/fixtures/explore/src/zeta.py": "d084a78aed0edf0770eb808776ee0c54b99e42c5e9dc4e71d017151a01fadb85",
     "scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs": "a5e0e8094c0e8d005bc471a676d1a423d7ba741c8845c429cabf6c39c13c8768",
     "scripts/kg/tests/fixtures/value-benchmark/src/auth.py": "2f230a8568e627c035736a74ff8053db94b44b49eb72320fc43e86cf22ca77f6",
     "scripts/kg/tests/fixtures/value-benchmark/src/caller.py": "516a4ef43b249c431c7ad5f8655a78cf9896301efca402246a02ceb1b1a2b2fa",
@@ -167,21 +184,28 @@
     "scripts/kg/tests/fixtures/value-benchmark/src/extension.ts": "9b8b9eca31cfa10d27abd8ba4d61446cf826afd77637663f572f0f6c45365149",
     "scripts/kg/tests/fixtures/value-benchmark/src/service.py": "f11cef235b55f266d65dc109c4921527d7579bd94f9af345343792cb30fb8561",
     "scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py": "35bd9065d3d3547705457b4c59ae158c370b58b7e587f62e12fe59df127e40bd",
+    "scripts/kg/tests/test_accepted_tasks.py": "870f9060d3024d418829ade704b670cf7251f2d55bbb501a595d5d0d8225bdf0",
     "scripts/kg/tests/test_compile.py": "253f02b946645191e0375ca59f6662d494199b9d889e182d1bbafbd15f8a1cea",
     "scripts/kg/tests/test_decompile.py": "74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff",
     "scripts/kg/tests/test_eval_source.py": "697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153",
+    "scripts/kg/tests/test_evaluation_protocol.py": "1d2197685229acaca00d70ac0dd59c21d639e8bf386f52973fac214d98bd395a",
+    "scripts/kg/tests/test_exploration_events.py": "877fa6669ae8f6b352a96594638acaad31e71bc06844949c2c0bd420c183b801",
+    "scripts/kg/tests/test_explore.py": "7af4e11f1445b28b56183486274547cad2d23fc785adf1c7e834bbc949dc9577",
     "scripts/kg/tests/test_extraction_contract.py": "48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46",
     "scripts/kg/tests/test_f0010_review_fixes.py": "911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e",
+    "scripts/kg/tests/test_index_cache.py": "f5002af860ad080d9daf03e2b16f15115fc74614ecb9e214cb1604acbed4dbb0",
     "scripts/kg/tests/test_kg_usage.py": "fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5",
     "scripts/kg/tests/test_lookup_tier.py": "74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14",
-    "scripts/kg/tests/test_mcp_server.py": "bfa17587a429388e528df3b19cfa1c173abc4240b2a66640a9eb908f3162baf0",
+    "scripts/kg/tests/test_mcp_server.py": "b6f44b2d8349e0010f873270fa61454e7b4a706a032e8e4c46d8c65fb99745a5",
     "scripts/kg/tests/test_merge3.py": "1eb968e71bc112cedd803a5a3699057fd7741877f9939e892b73fad89f592f62",
     "scripts/kg/tests/test_portable.py": "f152a771c822dcd11489881a0442e249ab669a8135185d8ae162ce664868100a",
     "scripts/kg/tests/test_real_extractors.py": "3aa6f2e7f672381b3dc655c8ff21138bfead4776331380f77f10415c7750675f",
     "scripts/kg/tests/test_reconciliation.py": "c1370314c04446174e4c6df4bdca593212b429472257ad25034069e3c62bd1a5",
+    "scripts/kg/tests/test_references.py": "3d2d6025673cd19df27bd80a9713cf210c3e19359c4124bd27ee7e6fc44aace7",
     "scripts/kg/tests/test_reproducibility.py": "37a252ab7404e60a48672b416dfa0e369e3a7a3b70ff60d6b9fa09d7eaf7a2b7",
     "scripts/kg/tests/test_routing.py": "8ea96ba7e449eaa4e5988a2aff5a31f662edbcd59d3183a0091f79699408e68f",
-    "scripts/kg/tests/test_shard_validate.py": "d4d6909b11ed2299c40e0a1abb9c7a36c1c6ef15240cde4e91341041373149b3",
+    "scripts/kg/tests/test_shard_validate.py": "a4962b5272b54ba704467cc3dceef80e7298b790e8aa414e251a8cc622f252e1",
+    "scripts/kg/tests/test_source_snippets.py": "0e7960f1f202e078fae4485ef63f151115ae1210b62b70d1748b8fc41598a837",
     "scripts/kg/tests/test_symbols_sidecar.py": "faf48786242cd18b943b27e37d66f8f5d25411f16548e7d84d89d265502aaf3f",
     "scripts/kg/tests/test_tracker_gen.py": "9b5f19a35fe4472fcd7cbb28867cbd65e46adf785c32e8984c94dd4b90aeac52",
     "scripts/kg/tests/test_tracker_merge.py": "d1a8a47a1930d5d90ff435a560f8707897b24051aad6290bb1cbffbd49e707e0",
@@ -194,7 +218,7 @@
     "scripts/kg/ts-symbols/package.json": "17941f6538da397a86ba5f3d22aa738e7487b5e3d6d0b6b677d3d24b20abf849",
     "scripts/kg/ts-symbols/pnpm-lock.yaml": "8d0c33c20fbe1eb401059bba878a07a44651a6222068dbe3cec000c3563385bb",
     "scripts/kg/ts-symbols/pnpm-workspace.yaml": "bb7b2a72f2bda4cca4cee52d02063bf99671e295d1d26f2533b6871febd7416e",
-    "scripts/kg/validate.py": "dca60c11113ad3f07d4570bfaa63f86ec20c93e275b66c381dae230ac8354d29",
+    "scripts/kg/validate.py": "e3fcfdea690bfa617a03e8c58392f6f32d3769003dec4b7bf06024b96a0609dd",
     "scripts/kg/workstate.py": "31625725e2edea123e087371863d6e2b3809e39197681e0e107647267f1172dc"
   },
   "memberships": {
@@ -650,6 +674,7 @@
     "planning-mds/kg-source/**": [
       "planning-mds/kg-source/README.md",
       "planning-mds/kg-source/bindings/f0010-planning.yaml",
+      "planning-mds/kg-source/bindings/f0011-exploration.yaml",
       "planning-mds/kg-source/bindings/node_bindings.yaml",
       "planning-mds/kg-source/features/F0001.yaml",
       "planning-mds/kg-source/features/F0002.yaml",
@@ -697,6 +722,9 @@
       "planning-mds/kg-source/policies/policy_rules.yaml",
       "planning-mds/kg-source/projections-meta.yaml"
     ],
+    "planning-mds/schemas/kg-explore-v1.schema.json": [
+      "planning-mds/schemas/kg-explore-v1.schema.json"
+    ],
     "planning-mds/schemas/kg-routing-v1.schema.json": [
       "planning-mds/schemas/kg-routing-v1.schema.json"
     ],
@@ -717,9 +745,13 @@
       "scripts/kg/decompile.py",
       "scripts/kg/diff-impact.py",
       "scripts/kg/eval.py",
+      "scripts/kg/evaluation_protocol.py",
+      "scripts/kg/exploration_events.py",
+      "scripts/kg/explore.py",
       "scripts/kg/extraction_contract.py",
       "scripts/kg/hint.py",
       "scripts/kg/hotspots.py",
+      "scripts/kg/index_cache.py",
       "scripts/kg/kg_common.py",
       "scripts/kg/kg_usage.py",
       "scripts/kg/lookup.py",
@@ -728,10 +760,12 @@
       "scripts/kg/pagerank.py",
       "scripts/kg/portable.py",
       "scripts/kg/reconcile.py",
+      "scripts/kg/references.py",
       "scripts/kg/reproducibility.py",
       "scripts/kg/risk.py",
       "scripts/kg/routing.py",
       "scripts/kg/shard_validate.py",
+      "scripts/kg/source_snippets.py",
       "scripts/kg/symbols.py",
       "scripts/kg/telemetry_rotate.py",
       "scripts/kg/tracker_gen.py",
@@ -748,14 +782,43 @@
     "scripts/kg/csharp-symbols/*.csproj": [
       "scripts/kg/csharp-symbols/CSharpSymbols.csproj"
     ],
+    "scripts/kg/evaluation_protocol.py": [
+      "scripts/kg/evaluation_protocol.py"
+    ],
+    "scripts/kg/exploration_events.py": [
+      "scripts/kg/exploration_events.py"
+    ],
+    "scripts/kg/explore.py": [
+      "scripts/kg/explore.py"
+    ],
     "scripts/kg/generated_paths.yaml": [
       "scripts/kg/generated_paths.yaml"
+    ],
+    "scripts/kg/index_cache.py": [
+      "scripts/kg/index_cache.py"
+    ],
+    "scripts/kg/references.py": [
+      "scripts/kg/references.py"
+    ],
+    "scripts/kg/source_snippets.py": [
+      "scripts/kg/source_snippets.py"
     ],
     "scripts/kg/tests/**/*.cs": [
       "scripts/kg/tests/fixtures/value-benchmark/src/Extension.cs"
     ],
     "scripts/kg/tests/**/*.py": [
       "scripts/kg/tests/conftest.py",
+      "scripts/kg/tests/fixtures/explore/src/alpha.py",
+      "scripts/kg/tests/fixtures/explore/src/beta.py",
+      "scripts/kg/tests/fixtures/explore/src/delta.py",
+      "scripts/kg/tests/fixtures/explore/src/epsilon.py",
+      "scripts/kg/tests/fixtures/explore/src/eta.py",
+      "scripts/kg/tests/fixtures/explore/src/gamma/deep/two.py",
+      "scripts/kg/tests/fixtures/explore/src/gamma/one.py",
+      "scripts/kg/tests/fixtures/explore/src/shared/deep/inner.py",
+      "scripts/kg/tests/fixtures/explore/src/shared/top.py",
+      "scripts/kg/tests/fixtures/explore/src/unbound.py",
+      "scripts/kg/tests/fixtures/explore/src/zeta.py",
       "scripts/kg/tests/fixtures/value-benchmark/src/auth.py",
       "scripts/kg/tests/fixtures/value-benchmark/src/caller.py",
       "scripts/kg/tests/fixtures/value-benchmark/src/duplicate_a.py",
@@ -764,11 +827,16 @@
       "scripts/kg/tests/fixtures/value-benchmark/src/extension.py",
       "scripts/kg/tests/fixtures/value-benchmark/src/service.py",
       "scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py",
+      "scripts/kg/tests/test_accepted_tasks.py",
       "scripts/kg/tests/test_compile.py",
       "scripts/kg/tests/test_decompile.py",
       "scripts/kg/tests/test_eval_source.py",
+      "scripts/kg/tests/test_evaluation_protocol.py",
+      "scripts/kg/tests/test_exploration_events.py",
+      "scripts/kg/tests/test_explore.py",
       "scripts/kg/tests/test_extraction_contract.py",
       "scripts/kg/tests/test_f0010_review_fixes.py",
+      "scripts/kg/tests/test_index_cache.py",
       "scripts/kg/tests/test_kg_usage.py",
       "scripts/kg/tests/test_lookup_tier.py",
       "scripts/kg/tests/test_mcp_server.py",
@@ -776,9 +844,11 @@
       "scripts/kg/tests/test_portable.py",
       "scripts/kg/tests/test_real_extractors.py",
       "scripts/kg/tests/test_reconciliation.py",
+      "scripts/kg/tests/test_references.py",
       "scripts/kg/tests/test_reproducibility.py",
       "scripts/kg/tests/test_routing.py",
       "scripts/kg/tests/test_shard_validate.py",
+      "scripts/kg/tests/test_source_snippets.py",
       "scripts/kg/tests/test_symbols_sidecar.py",
       "scripts/kg/tests/test_tracker_gen.py",
       "scripts/kg/tests/test_tracker_merge.py",
@@ -787,6 +857,27 @@
     ],
     "scripts/kg/tests/**/*.ts": [
       "scripts/kg/tests/fixtures/value-benchmark/src/extension.ts"
+    ],
+    "scripts/kg/tests/test_accepted_tasks.py": [
+      "scripts/kg/tests/test_accepted_tasks.py"
+    ],
+    "scripts/kg/tests/test_evaluation_protocol.py": [
+      "scripts/kg/tests/test_evaluation_protocol.py"
+    ],
+    "scripts/kg/tests/test_exploration_events.py": [
+      "scripts/kg/tests/test_exploration_events.py"
+    ],
+    "scripts/kg/tests/test_explore.py": [
+      "scripts/kg/tests/test_explore.py"
+    ],
+    "scripts/kg/tests/test_index_cache.py": [
+      "scripts/kg/tests/test_index_cache.py"
+    ],
+    "scripts/kg/tests/test_references.py": [
+      "scripts/kg/tests/test_references.py"
+    ],
+    "scripts/kg/tests/test_source_snippets.py": [
+      "scripts/kg/tests/test_source_snippets.py"
     ],
     "scripts/kg/ts-symbols/*.js": [
       "scripts/kg/ts-symbols/extract.js"
@@ -800,7 +891,7 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "d7da49864f82860df4cff697d05a2e9de357a76ea95f2ec698a1388b1e44094a",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "855b2638f6b4ea8c3c7595b67a40db8ae99898923ce487b875b9e349a7486654",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",

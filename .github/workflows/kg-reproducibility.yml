@@ -27,3 +27,6 @@ jobs:
         run: pip install pyyaml jsonschema
       - name: Reproducibility and git-policy check
         run: python3 scripts/kg/validate.py --check-reproducible
+      # Needs no node or dotnet: it compares hashes and never extracts.
+      - name: Committed symbol index matches its inputs
+        run: python3 scripts/kg/validate.py --check-extraction-inputs

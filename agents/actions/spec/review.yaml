@@ -124,6 +124,11 @@ conflict_resolution:
   - "review attempted on a feature whose G2 has not yet passed -> halt; out of sequence."
 
 notes:
+  kg_explore: |
+    Optional, and only when `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/explore.py --status` reports enabled: prefer
+    `explore.py --scope <feature or story> [--symbol ID | --path FILE[:START-END]]` for governing decisions and exact
+    source. Reviewers choose their own scope and verify independently; the implementer's receipts are not review evidence.
+    Rules and limits: agents/docs/KNOWLEDGE-GRAPH.md, "Governed exploration (F0011)".
   modes: |
     feature-scoped: FEATURE_ID + RUN_ID (the parent feature run) are required; OUTPUT_FOLDER MUST already
     exist (feature.md created it at G0) — do NOT create a new run folder; reports and manifest updates land

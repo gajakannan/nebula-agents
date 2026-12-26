@@ -13,7 +13,7 @@
 | Phase A approval | Approved | Operator approval recorded 2026-12-25 at G3 of planning run `2026-12-25-d97a13d5` |
 | Phase B architecture | Approved | [Assembly plan](feature-assembly-plan.md), schema and Accepted ADR-011; planning run `2026-12-25-4457a941` |
 | Phase B approval | Approved | Operator approval recorded 2026-12-25 at G5 of planning run `2026-12-25-4457a941` |
-| Implementation | Not Started | No source changes or benchmark execution authorized by this planning package |
+| Implementation | In Progress | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. The operator will review later (G3); G4 approval is outstanding. Committed for review by operator decision, before G3 |
 | Rollout / default promotion | Not Started | Independent quality, economics and operator decision required |
 
 Planning run: `2026-12-25-d97a13d5` (Phase A, base-run-only). This is not a completed-feature evidence package.
@@ -28,29 +28,29 @@ Revision checks on 2026-12-25 (before the readiness revision): `validate-stories
 
 | Story | Title | Status |
 |-------|-------|--------|
-| F0011-S0001 | Baseline and evaluation protocol | Not Started |
-| F0011-S0002 | Governing-reference discovery | Not Started |
-| F0011-S0003 | Verified local source snippets | Not Started |
-| F0011-S0004 | Context retrieval with legacy evidence | Not Started |
-| F0011-S0005 | Bounded responses and continuation | Not Started |
-| F0011-S0006 | CLI MCP and role integration | Not Started |
-| F0011-S0007 | Accepted-task economics | Not Started |
-| F0011-S0008 | Opt-in rollout and engineering handoff | Not Started |
+| F0011-S0001 | Baseline and evaluation protocol | In Progress |
+| F0011-S0002 | Governing-reference discovery | In Progress |
+| F0011-S0003 | Verified local source snippets | In Progress |
+| F0011-S0004 | Context retrieval with legacy evidence | In Progress |
+| F0011-S0005 | Bounded responses and continuation | Deferred (not built) |
+| F0011-S0006 | CLI MCP and role integration | In Progress |
+| F0011-S0007 | Accepted-task economics | In Progress |
+| F0011-S0008 | Opt-in rollout and engineering handoff | In Progress |
 
 ## Story × Role Progress
 
-All applicable implementation and review roles are unstarted. Phase B confirms the proposed role scope; no independent review is claimed by the planning author.
+Every story except S0005 is built and self-tested; S0005 closes as not built because model trials were declined; every review role is unstarted. Phase B confirms the proposed role scope; no independent review is claimed by the planning author.
 
 | Story | Backend | Frontend | AI | QA | Code Review | Security | DevOps | Overall |
 |-------|---------|----------|----|----|-------------|----------|--------|---------|
-| F0011-S0001 | Not Started | — | — | Not Started | Not Started | Not Started | Not Started | Not Started |
-| F0011-S0002 | Not Started | — | — | Not Started | Not Started | Not Started | — | Not Started |
-| F0011-S0003 | Not Started | — | — | Not Started | Not Started | Not Started | — | Not Started |
-| F0011-S0004 | Not Started | — | — | Not Started | Not Started | Not Started | — | Not Started |
-| F0011-S0005 | Not Started | — | — | Not Started | Not Started | Not Started | — | Not Started |
-| F0011-S0006 | Not Started | — | — | Not Started | Not Started | Not Started | Not Started | Not Started |
-| F0011-S0007 | Not Started | — | — | Not Started | Not Started | Not Started | Not Started | Not Started |
-| F0011-S0008 | Not Started | — | — | Not Started | Not Started | Not Started | Not Started | Not Started |
+| F0011-S0001 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
+| F0011-S0002 | Done | — | — | In Progress | Not Started | Not Started | — | In Progress |
+| F0011-S0003 | Done | — | — | In Progress | Not Started | Not Started | — | In Progress |
+| F0011-S0004 | Done | — | — | In Progress | Not Started | Not Started | — | In Progress |
+| F0011-S0005 | — | — | — | — | — | — | — | Deferred (not built) |
+| F0011-S0006 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
+| F0011-S0007 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
+| F0011-S0008 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
 
 ## Required Role Matrix
 
@@ -70,6 +70,48 @@ Proposed by PM and confirmed by the Architect on 2026-12-25; in effect since Pha
 |-------|------|----------|---------|----------|------|-------|
 
 No story signoffs exist. Append actual independent evidence during implementation; this empty table is not approval.
+
+## S0001 baseline and protocol
+
+Built 2026-12-25 in run `2026-12-25-6a332607`; evidence is in that run's `artifacts/s0001/`.
+
+- Protocol v1 is frozen (`protocol-v1.json`, SHA-256 `74919b08…1034`). Recheck it with `python3 scripts/kg/evaluation_protocol.py verify <path>`.
+- Six trial tasks, eight offline cases and an answer key are pinned to exact revisions of the three repositories.
+- Slowest full index regeneration was 17.5 s (insurance-crm). The 60 s refresh limit and the other assembly-plan limits are confirmed unchanged.
+- No recorded retrieval call can be tied to a completed task, so there is no usage-based economics baseline.
+- Open: independent review of the answer key, and an amendment pinning model, effort and harness before any trial. Trials are not authorized.
+
+## S0002 governing references
+
+Built 2026-12-25 in `scripts/kg/references.py`.
+
+- All 12 applicable frozen S0001 answers match on pinned exports of nebula-agents and insurance-crm (`artifacts/s0002/reference-scores.json`): 9 complete, 3 correctly incomplete, 0 blocked, 0 none_recorded.
+- Resolving every feature and story in the three repositories gives 403 complete, 58 `none_recorded` and 0 blocked. This counts outcomes; it is not an accuracy check.
+- A request takes at most 0.45 s (insurance-crm) against the 3 s limit.
+- Carried to S0004: follow-up commands (AC07) and the audit receipt (AC09), because both belong to the response packet. Carried to S0003: applying its ignore and secret-file rules to governing documents.
+
+## S0003 verified source and index
+
+- All 17,602 indexed symbols in the three repositories resolved to valid lines in the bytes read (`artifacts/s0003/refresh-all-symbols.jsonl`).
+- Slowest cold refresh 18.7 s (insurance-crm) against 60 s; an unchanged index is checked in under 2 s.
+- CI now runs `validate.py --check-extraction-inputs`. It needs no node or dotnet, and a planning-only change passes.
+
+## S0004 and S0006 exploration
+
+- Through the real CLI at the pinned revisions, 30 of 30 checks built from the frozen cases and tasks pass (`artifacts/s0004/explore-scores.json`). Slowest warm request 2.6 s; largest packet 12,020 bytes.
+- F0010 routing for F0001-S0004 does not list `domain/transitions.py`, which task FF-1 needs, because the story does not affect the concept that owns it. The graph gap predates F0011 and affects both trial arms equally.
+- Off by default. Nothing was enabled in this checkout or in a consumer.
+
+## S0007 and S0008 decisions
+
+- **Model trials: declined for now** by the operator on 2026-12-25 (S0007 AC11). No trial ran and no budget was set. The S0007 economics verdict is `inconclusive`; AC01, AC04, AC07 and AC10 are not run, and none is counted as passed. The offline scoring (AC02) and correctness checks pass. The story closes after its reviews.
+- **Rollout:** enable, restart, use, disable and rollback were rehearsed in a scratch clone, 12 of 12 steps (`artifacts/s0008/rehearsal.json`). No saving is claimed and the default stays off.
+
+## Deferred Scope
+
+| Story | Decision | Why | Follow-up |
+|-------|----------|-----|-----------|
+| F0011-S0005 | Not built; no capability triggered (operator, 2026-12-25) | Only pilot evidence can trigger it, and model trials were declined | Authorize trials with a budget, or plan a new story if real use shows omitted content is a problem |
 
 ## Engineering plan boundaries
 
@@ -92,4 +134,4 @@ Work packages B–D remain future proposals in [engineering-plan.md](engineering
 
 ## Closeout Summary
 
-Not applicable yet: 0 / 8 stories completed; no implementation, runtime test counts, economics verdict or closeout date exists.
+Not applicable yet: 0 / 8 stories are signed off. Economics are undecided and no closeout date exists.

@@ -97,7 +97,7 @@ structural envelope lives in `planning-mds/schemas/kg-source/node.schema.json`.
 
 | Kind | Required | Optional |
 |------|----------|----------|
-| `adr` | `id`, `label`, `path` | `related_nodes` |
+| `adr` | `id`, `label`, `path` | `related_nodes`, `supersedes` (`adr:` IDs this decision replaces) |
 | `api_contract` | `id`, `label`, `path` | `related_nodes` |
 | `capability` | `id`, `label` | `source_docs`, `related_nodes`, `notes` |
 | `config_key` | `id`, `label`, `key` | `related_nodes`, `source_docs`, `notes` |

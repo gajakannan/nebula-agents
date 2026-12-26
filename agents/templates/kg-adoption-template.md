@@ -26,6 +26,11 @@ Ownership rules for seeded tooling (product-owned copy, marked patches, what may
 5. Compact view remains opt-in. Promoting a consumer workflow requires passing accuracy evidence and an explicit PM
    decision accepting measured or inconclusive economics. Record that decision; usage counts alone cannot justify it.
 
+6. Optional `kg_explore` (F0011) stays off until a checkout runs `explore.py --enable`. Before enabling it, copy
+   `planning-mds/schemas/kg-explore-v1.schema.json`, confirm `.kg-state/` is ignored by Git, regenerate the index once,
+   and add `validate.py --check-extraction-inputs` to CI. Then rehearse `--enable`, one scoped request, an MCP server
+   restart, `--status` and `--disable`. Enabling it is a product-owned decision, and no saving is claimed for it.
+
 Rollback: restore the previous pinned tooling/schema/policy commit in a consumer-owned change, preserve authored shards,
 discard only local cache entries from the failed version, and regenerate using the previous compatible package. Restore
 the prior tracked symbol/sidecar/manifest generation together if generation cannot run. Keep it explicitly stale until

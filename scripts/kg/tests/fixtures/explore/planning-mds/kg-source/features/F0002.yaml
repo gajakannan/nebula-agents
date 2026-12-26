@@ -1,0 +1,10 @@
+id: feature:F0002
+name: Example 2
+path: planning-mds/features/F0002-example
+status: planned
+roadmap_section: Next
+rationale: Fixture feature 2.
+affects: [capability:shared]
+governed_by: [adr:003]
+coverage_excluded:
+  reason: Still in planning.

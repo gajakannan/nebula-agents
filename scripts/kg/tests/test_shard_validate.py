@@ -256,3 +256,10 @@ def test_cosign_encoded_on_primary_scope(tmp_path):
 
 def test_unmapped_directory_has_no_owner(tmp_path):
     assert classify_directory(write_shard(tmp_path, "random/x.yaml", "id: x\n")) is None
+
+
+def test_adr_may_record_the_decisions_it_supersedes(tmp_path):
+    shard = "adrs:\n  - id: adr:002\n    label: New\n    path: planning-mds/architecture/decisions/ADR-002.md\n    supersedes: [{}]\n"
+    assert errors_for(tmp_path, "nodes/adrs/ok.yaml", shard.format("adr:001")) == []
+    assert_has(errors_for(tmp_path, "nodes/adrs/bad.yaml", shard.format("feature:F0001")), "must be an `adr:` ID")
+    assert_has(errors_for(tmp_path, "nodes/capabilities/c.yaml", "id: capability:c\nlabel: C\nsupersedes: [adr:001]\n"), "unexpected field")

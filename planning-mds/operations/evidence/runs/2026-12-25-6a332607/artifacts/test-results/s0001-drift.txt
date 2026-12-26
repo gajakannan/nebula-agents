@@ -1,0 +1,16 @@
+Knowledge graph validation
+------------------------------------------------------------
+Features mapped:   5
+Stories mapped:    38
+Feature coverage:  5 mapped, 6 excluded, 0 uncovered
+Code bindings:     14
+Symbol index:      2602 symbols, 2602 on bound nodes (csharp: 28, python: 2573, typescript: 1)
+Decision markers: 0 markers, 0 WHY
+
+Warnings:
+- Declared edge type is unused: validated_by
+- Declared edge type is unused: supersedes
+- policy.csv not found; skipping Casbin drift check
+
+[PASS] knowledge-graph integrity checks passed.
+exit 0

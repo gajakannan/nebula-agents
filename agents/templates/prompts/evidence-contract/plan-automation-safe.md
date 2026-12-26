@@ -80,6 +80,10 @@ NOTE[feature_path_outputs]: In {FEATURE_PATH}: PRD.md, persona files, acceptance
 skeleton (Phase A); feature-assembly-plan.md, ADRs, README.md, GETTING-STARTED.md (Phase B).
 feature-assembly-plan.md is NOT a plan deliverable in the run folder — it is authored here but
 belongs to the feature action's G0 for the same FEATURE_ID.
+NOTE[kg_explore]: Optional, and only when `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/explore.py --status` reports enabled: prefer
+`explore.py --scope <feature or story> [--symbol ID | --path FILE[:START-END]]` for governing decisions and exact
+source. A partial or blocked verdict never shows that no decision applies; read the governing documents it names.
+Rules and limits: agents/docs/KNOWLEDGE-GRAPH.md, "Governed exploration (F0011)".
 NOTE[kg_generated_files]: The KG projections (knowledge-graph/{canonical-nodes,feature-mappings,code-index,solution-ontology}.yaml)
 and the REGISTRY/ROADMAP/STORY-INDEX generated regions are COMPILED from planning-mds/kg-source/** by
 scripts/kg/compile.py — never hand-edit them (the product's kg-reproducibility CI gate, validate.py

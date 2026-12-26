@@ -1,0 +1,114 @@
+{
+  "contract_version": 1,
+  "snapshots": {
+    "nebula-agents": "c7f876b94213583a53c2a991577bb043481baaca",
+    "nebula-insurance-crm": "da202a9b4a52a8c1241bab53c1af9867b07df10d",
+    "nebula-insurance-brain": "be71b15bc188b4f25cc619e5091e9be95d8e4ba0"
+  },
+  "tasks": [
+    {
+      "id": "FF-1",
+      "cohort": "feature-first",
+      "kind": "comprehension",
+      "repository": "nebula-agents",
+      "scope": "F0001-S0004",
+      "source": null,
+      "prompt": "You are about to change how an operator approves or holds a lifecycle gate in the local cockpit. Establish the current behaviour from the documents and source. Write answer.json at the workspace root with exactly the fields listed.",
+      "fields": {
+        "governing_decisions": "list of integers: numbers of every ADR that binds this story, including those inherited from its feature",
+        "implementation_file": "repository-relative path of the service that applies an operator's gate decision",
+        "stale_view_error": "error-code name raised when the run changed after it was displayed",
+        "unconfirmed_approval_error": "error-code name raised when an approval was not explicitly confirmed",
+        "hold_without_reason_error": "error-code name raised when a hold has no reason",
+        "blocked_decision_advances_revision": "boolean: does a decision that is blocked still advance the stored run revision?",
+        "approval_bound_to_evidence_content": "boolean: with an evidence watcher configured, does approval require the validator result to match the current evidence content?"
+      },
+      "choices": []
+    },
+    {
+      "id": "FF-2",
+      "cohort": "feature-first",
+      "kind": "comprehension",
+      "repository": "nebula-insurance-crm",
+      "scope": "F0007-S0003",
+      "source": null,
+      "prompt": "You are about to change who may move a renewal between statuses. Establish the current rules from the documents and source. Write answer.json at the workspace root with exactly the fields listed.",
+      "fields": {
+        "governing_decisions": "list of integers: numbers of every ADR that binds this story, including those inherited from its feature",
+        "implementation_files": "list of repository-relative paths: the application-layer files that hold the transition table and the operation that applies a transition",
+        "in_review_to_lost_roles": "list of role names allowed to move InReview to Lost",
+        "role_failure_code": "error code returned when the caller's role is not allowed",
+        "missing_lost_reason_code": "error code returned when a move to Lost has no reason",
+        "row_version_checked_before_role": "boolean: is the row version checked before the role?"
+      },
+      "choices": [
+        "Lost"
+      ]
+    },
+    {
+      "id": "FF-3",
+      "cohort": "feature-first",
+      "kind": "change",
+      "repository": "nebula-agents",
+      "scope": "F0001-S0005",
+      "source": null,
+      "prompt": "Recorded sessions can currently store a bare JSON Web Token: three base64url segments of at least 8 characters joined by dots, the first beginning with eyJ, with no word such as Bearer before it. Replace each such token with the existing redaction marker and count it as a finding, including when the token arrives split across stream chunks. Ordinary dotted text must stay unchanged and existing protections must keep working. Follow the decisions that govern this story, and make the change with tests.",
+      "fields": {},
+      "choices": []
+    },
+    {
+      "id": "KS-1",
+      "cohort": "known-source",
+      "kind": "comprehension",
+      "repository": "nebula-agents",
+      "scope": "F0010",
+      "source": {
+        "symbol": "verify_generation"
+      },
+      "prompt": "You are about to change the function verify_generation while working on F0010. Establish its current contract. Write answer.json at the workspace root with exactly the fields listed.",
+      "fields": {
+        "governing_decisions": "list of integers: numbers of every ADR that binds this feature",
+        "toolchain_version_change_is_stale": "boolean: does a different installed toolchain version alone make an index stale?",
+        "interrupted_publication_is_reported": "boolean",
+        "partial_generation_is_accepted": "boolean",
+        "ignored_file_can_make_index_stale": "boolean: can a Git-ignored file that matches a binding pattern make an index stale?",
+        "malformed_manifest_raises": "boolean: does invalid JSON in the manifest raise to the caller?"
+      },
+      "choices": []
+    },
+    {
+      "id": "KS-2",
+      "cohort": "known-source",
+      "kind": "comprehension",
+      "repository": "nebula-agents",
+      "scope": null,
+      "source": {
+        "path": "scripts/kg/routing.py",
+        "line": 255,
+        "end_line": 264
+      },
+      "prompt": "You were given only scripts/kg/routing.py lines 255-264 and no feature. Establish what the code does and which features share it. Write answer.json at the workspace root with exactly the fields listed.",
+      "fields": {
+        "features_sharing_source": "list of feature IDs (F followed by four digits) whose authored scope covers this file",
+        "single_governing_feature": "boolean: do the authored records identify one governing feature for this file?",
+        "error_when_envelope_cannot_fit": "Python exception class name",
+        "mutates_its_input": "boolean",
+        "smallest_allowed_byte_budget": "integer"
+      },
+      "choices": []
+    },
+    {
+      "id": "KS-3",
+      "cohort": "known-source",
+      "kind": "change",
+      "repository": "nebula-agents",
+      "scope": "F0010",
+      "source": {
+        "symbol": "is_test_path"
+      },
+      "prompt": "While working on F0010, change is_test_path so that React test files ending in .test.jsx or .spec.jsx are recognized as tests, in any letter case. Production .jsx files must not be. Follow the decisions that govern this feature, and make the change with tests.",
+      "fields": {},
+      "choices": []
+    }
+  ]
+}

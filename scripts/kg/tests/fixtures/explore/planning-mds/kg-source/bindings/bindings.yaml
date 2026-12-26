@@ -1,0 +1,25 @@
+node_bindings:
+  - id: capability:alpha
+    paths:
+      code: ['src/alpha.py']
+  - id: capability:beta
+    paths:
+      code: ['src/beta.py']
+  - id: capability:shared
+    paths:
+      code: ['src/shared/**/*.py']
+  - id: capability:gamma
+    paths:
+      code: ['src/gamma/*.py']
+  - id: capability:delta
+    paths:
+      code: ['src/delta.py']
+  - id: capability:epsilon
+    paths:
+      code: ['src/epsilon.py']
+  - id: capability:zeta
+    paths:
+      code: ['src/zeta.py']
+  - id: capability:eta
+    paths:
+      code: ['src/eta.py']

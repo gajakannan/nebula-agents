@@ -64,7 +64,7 @@ COMMON_OPTIONAL: set[str] = {"notes", "rationale", "source_docs", "related_nodes
 
 # Per-kind field profiles (README §3). id is always allowed. Fields outside required∪allowed fail.
 KIND_PROFILES: dict[str, dict[str, set[str]]] = {
-    "adr": {"required": {"label", "path"}, "allowed": {"related_nodes"}},
+    "adr": {"required": {"label", "path"}, "allowed": {"related_nodes", "supersedes"}},
     "api_contract": {"required": {"label", "path"}, "allowed": {"related_nodes"}},
     "capability": {"required": {"label"}, "allowed": {"source_docs", "related_nodes", "notes"}},
     "config_key": {"required": {"label", "key"}, "allowed": {"related_nodes", "source_docs", "notes"}},
@@ -291,6 +291,11 @@ def _validate_record(record: dict[str, Any], dc: DirClass, rel: str, report: Rep
         for item in (val if isinstance(val, list) else [val]):
             _check_reference_value(item, fname, rel, report)
 
+    if dc.kind == "adr":
+        for item in record.get("supersedes") or []:
+            if not (isinstance(item, str) and KIND_ID_RE["adr"].match(item)):
+                report.error(f"{rel}: [{rid}] supersedes entry {item!r} must be an `adr:` ID")
+
     # 5. Doc refs are logical or stable-root only (never a physical feature-doc path).
     for fname in DOC_REF_FIELDS:
         for item in record.get(fname, []) or []:
@@ -319,8 +324,19 @@ def validate_shard_file(path: Path, report: Report | None = None) -> Report:
     """Validate one shard file. Returns the Report (accumulating if one is passed in)."""
     report = report or Report()
     path = Path(path)
-    rel = repo_relative(path)
+    if classify_directory(path) is None:
+        return validate_shard_data(path, None, report)
+    try:
+        data = load_yaml(path)
+    except SystemExit as exc:
+        report.error(f"{repo_relative(path)}: {exc}")
+        return report
+    return validate_shard_data(path, data, report)
 
+
+def validate_shard_data(path: Path, data: Any, report: Report) -> Report:
+    """Validate already-parsed shard content, so a caller can check the exact bytes it read."""
+    rel = repo_relative(path)
     dc = classify_directory(path)
     if dc is None:
         report.error(
@@ -330,17 +346,7 @@ def validate_shard_file(path: Path, report: Report | None = None) -> Report:
         return report
 
     if dc.directory == "ontology":
-        try:
-            load_yaml(path)  # curated whole-file source; per-record schema is out of scope for S0004
-        except SystemExit as exc:
-            report.error(f"{rel}: {exc}")
-        return report
-
-    try:
-        data = load_yaml(path)
-    except SystemExit as exc:
-        report.error(f"{rel}: {exc}")
-        return report
+        return report  # curated whole-file source; per-record schema is out of scope for S0004
 
     for record in _records_from_file(data, dc, rel, report):
         _validate_record(record, dc, rel, report)
