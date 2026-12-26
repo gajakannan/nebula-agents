@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-07T02:42:19+00:00'
+generated_at: '2026-12-26T00:10:57+00:00'
 summary:
-  total_symbols: 2571
+  total_symbols: 2573
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -82,7 +82,7 @@ summary:
     engine/tests/security/test_f0003_boundaries.py: 63949920acd26bf8ff73768ce8c183dc47c3d402c6648425aafc81a5d226acfe
     engine/tests/unit/test_artifact_identity.py: da483ac440079aaf64656064afa11a7fb2d79fa917920e40c4bd0c3f927ffdad
     agents/product-manager/scripts/tests/test_contract_compat.py: 2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac
-    agents/product-manager/scripts/tests/test_kg_inventory_gate.py: 621147d8f672960c74a1bca45012f21162b3f587c017c89aa964f6d9211dc404
+    agents/product-manager/scripts/tests/test_kg_inventory_gate.py: c7e73b271ed3544941e6500785a76df809cad86c81e7ea5e769d05067ac0af84
     agents/scripts/tests/test_capture_run_telemetry.py: 27f93ab1d2ac333bdf02b0b48715b2e352163cb9164651bf6ef3f1c9edaccd84
     agents/scripts/tests/test_contract_conformance.py: df212c8964df3aecb781425dcc37cfe5beaee3b637532ca4ce3189fbb74beaa6
     agents/scripts/tests/test_init_run.py: e2f94dffc32fee99eea4ea07d5d80d6a4bde8d958960a1fe1ae92c14d8b80c8f
@@ -90,7 +90,7 @@ summary:
     agents/scripts/tests/test_kg_telemetry_attribution.py: 182da790407a4fe41e060d3861f456a19cbf4fbdd9426db6964e88806c62e825
     agents/scripts/tests/test_run_gate.py: 3f4b0f7129c8fb658c7dfcebe8b6c434e14a585c49b350ee6a859fa0cb3c284d
     agents/scripts/tests/test_validate_action_specs.py: d57b81eb0567cef03ff37e26ebc4d7126b57fea4f529812ed139b443b0485d92
-    agents/product-manager/scripts/validate-feature-evidence.py: aa914e31556ca715ce19522836010cc1cbeb4712b2f16bc806f1ee9b92faed94
+    agents/product-manager/scripts/validate-feature-evidence.py: 1891bd2af9d32b518e86d4f96f3d4a18c0d62cb8711b20b7a6fd57aba7153ded
     agents/scripts/audit-contract.py: 57d84f340e56a9fa13a3f43bf49f5b5de0cf4bdcc290e117433cfaa5ed4183c9
     agents/scripts/capture-run-telemetry.py: 143da6ec5990b483ce0178c2b42d01a731cba6839ba75a15abb0953421bf6a42
     agents/scripts/gate_runtime.py: 4a152f44b60e7ffe679bc102a6e577fdfe3e800b3e094224f2f158c50fad634e
@@ -183,12 +183,12 @@ summary:
       cached: 0
     typescript:
       files: 1
-      parsed: 0
-      cached: 1
+      parsed: 1
+      cached: 0
     csharp:
       files: 2
-      parsed: 0
-      cached: 2
+      parsed: 2
+      cached: 0
   disambiguated_ids: 8
   compilation_roots_by_language:
     python: []
@@ -21000,12 +21000,12 @@ symbols:
   kind: method
   name: has_disposition
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 968
+  line: 971
   signature: def has_disposition(self)
   visibility: public
   language: python
   container: Recommendation
-  end_line: 969
+  end_line: 972
   callers: []
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:registry-row.evidence-slug
@@ -21013,12 +21013,12 @@ symbols:
   kind: method
   name: evidence_slug
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 512
+  line: 515
   signature: def evidence_slug(self)
   visibility: public
   language: python
   container: RegistryRow
-  end_line: 516
+  end_line: 519
   callers: []
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:registry-row.folder
@@ -21026,12 +21026,12 @@ symbols:
   kind: method
   name: folder
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 508
+  line: 511
   signature: def folder(self)
   visibility: public
   language: python
   container: RegistryRow
-  end_line: 509
+  end_line: 512
   callers: []
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.strip-code
@@ -21040,12 +21040,12 @@ symbols:
   kind: method
   name: status
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 519
+  line: 522
   signature: def status(self)
   visibility: public
   language: python
   container: RegistryRow
-  end_line: 520
+  end_line: 523
   callers: []
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:render-error.init
@@ -21093,6 +21093,7 @@ symbols:
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.main
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-dated-inventory-gate-uses-explicit-root-and-rejects-forged-or-excluded-scope
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-repo-wide-audit-checks-sealed-receipt-integrity-not-freshness
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.load
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.rel
@@ -21418,12 +21419,12 @@ symbols:
   kind: method
   name: add_error
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 463
+  line: 466
   signature: 'def add_error(self, rule_id: str, message: str, **kwargs: str)'
   visibility: public
   language: python
   container: Result
-  end_line: 464
+  end_line: 467
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
@@ -21463,14 +21464,15 @@ symbols:
   kind: method
   name: add_info
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 469
+  line: 472
   signature: 'def add_info(self, rule_id: str, message: str, **kwargs: str)'
   visibility: public
   language: python
   container: Result
-  end_line: 470
+  end_line: 473
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-kg-inventory
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.finding
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
@@ -21478,12 +21480,12 @@ symbols:
   kind: method
   name: add_warning
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 466
+  line: 469
   signature: 'def add_warning(self, rule_id: str, message: str, **kwargs: str)'
   visibility: public
   language: python
   container: Result
-  end_line: 467
+  end_line: 470
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.apply-validator-defect-downgrades
@@ -21498,12 +21500,12 @@ symbols:
   kind: method
   name: to_json
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 472
+  line: 475
   signature: def to_json(self)
   visibility: public
   language: python
   container: Result
-  end_line: 487
+  end_line: 490
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.invocation-failure
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.output-result
@@ -23073,6 +23075,24 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.registry-row
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.result
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-kg-inventory
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-repo-wide-audit-checks-sealed-receipt-integrity-not-freshness
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_repo_wide_audit_checks_sealed_receipt_integrity_not_freshness
+  file: agents/product-manager/scripts/tests/test_kg_inventory_gate.py
+  line: 76
+  signature: def test_repo_wide_audit_checks_sealed_receipt_integrity_not_freshness(tmp_path)
+  visibility: public
+  language: python
+  end_line: 131
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.check
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.run
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.registry-row
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.result
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-kg-inventory
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-telemetry-attribution.test-exact-identity-window-dedup-and-compacted-session
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
@@ -23233,6 +23253,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-generation-receipts.test-generation-fingerprint-tolerates-symlinks
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-generation-receipts.test-typed-runner-repeated-generation-reuses-only-same-process-stage
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-dated-inventory-gate-uses-explicit-root-and-rejects-forged-or-excluded-scope
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-repo-wide-audit-checks-sealed-receipt-integrity-not-freshness
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.test-attest-missing-output-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.test-checkpoint-attest-then-resume
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.test-checkpoint-pauses-before-tail
@@ -24413,11 +24434,11 @@ symbols:
   kind: function
   name: _absolute_cwd_justified
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2937
+  line: 2940
   signature: 'def _absolute_cwd_justified(run_folder: Path)'
   visibility: private
   language: python
-  end_line: 2947
+  end_line: 2950
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-commands-log
   callees:
@@ -24428,12 +24449,12 @@ symbols:
   kind: function
   name: add_artifact_resolution_error
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 826
+  line: 829
   signature: 'def add_artifact_resolution_error(result: Result, resolution: ArtifactResolution,
     context: str, **common: str)'
   visibility: public
   language: python
-  end_line: 842
+  end_line: 845
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-artifact-reference
   callees:
@@ -24444,12 +24465,12 @@ symbols:
   kind: function
   name: add_artifact_resolution_warning
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 811
+  line: 814
   signature: 'def add_artifact_resolution_warning(result: Result, resolution: ArtifactResolution,
     context: str, **common: str)'
   visibility: public
   language: python
-  end_line: 823
+  end_line: 826
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-artifact-reference
   callees:
@@ -24459,12 +24480,12 @@ symbols:
   kind: function
   name: apply_validator_defect_downgrades
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3646
+  line: 3682
   signature: 'def apply_validator_defect_downgrades(result: Result, manifest: dict[str,
     Any] | None)'
   visibility: public
   language: python
-  end_line: 3699
+  end_line: 3735
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -24475,11 +24496,11 @@ symbols:
   kind: function
   name: archived_date
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1311
+  line: 1314
   signature: 'def archived_date(row: RegistryRow)'
   visibility: public
   language: python
-  end_line: 1312
+  end_line: 1315
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
@@ -24490,11 +24511,11 @@ symbols:
   kind: function
   name: artifact_references
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 875
+  line: 878
   signature: 'def artifact_references(content: str, relative_prefix: str)'
   visibility: public
   language: python
-  end_line: 885
+  end_line: 888
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-phase2b-additional-rules
   callees: []
@@ -24503,11 +24524,11 @@ symbols:
   kind: class
   name: ArtifactResolution
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 491
+  line: 494
   signature: class ArtifactResolution
   visibility: public
   language: python
-  end_line: 498
+  end_line: 501
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -24516,11 +24537,11 @@ symbols:
   kind: function
   name: build_parser
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3890
+  line: 3927
   signature: def build_parser()
   visibility: public
   language: python
-  end_line: 3899
+  end_line: 3936
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees: []
@@ -24529,11 +24550,11 @@ symbols:
   kind: function
   name: build_secret_scanner
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1042
+  line: 1045
   signature: 'def build_secret_scanner(patterns: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 1054
+  end_line: 1057
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees:
@@ -24544,11 +24565,11 @@ symbols:
   kind: function
   name: classify_retired
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1319
+  line: 1322
   signature: 'def classify_retired(row: RegistryRow, result: Result)'
   visibility: public
   language: python
-  end_line: 1324
+  end_line: 1327
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
@@ -24558,11 +24579,11 @@ symbols:
   kind: function
   name: collect_headings
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 584
+  line: 587
   signature: 'def collect_headings(content: str)'
   visibility: public
   language: python
-  end_line: 585
+  end_line: 588
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.headings-present
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-lifecycle-gates
@@ -24573,11 +24594,11 @@ symbols:
   kind: function
   name: _command_checks_decisions
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 621
+  line: 624
   signature: 'def _command_checks_decisions(command: str)'
   visibility: private
   language: python
-  end_line: 623
+  end_line: 626
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.successful-kg-generated-command-flags
   callees: []
@@ -24586,11 +24607,11 @@ symbols:
   kind: function
   name: _command_checks_symbols
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 608
+  line: 611
   signature: 'def _command_checks_symbols(command: str)'
   visibility: private
   language: python
-  end_line: 610
+  end_line: 613
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.successful-kg-generated-command-flags
   callees: []
@@ -24611,11 +24632,11 @@ symbols:
   kind: function
   name: _command_regenerates_decisions
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 613
+  line: 616
   signature: 'def _command_regenerates_decisions(command: str)'
   visibility: private
   language: python
-  end_line: 618
+  end_line: 621
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.successful-kg-generated-command-flags
   callees: []
@@ -24624,11 +24645,11 @@ symbols:
   kind: function
   name: _command_regenerates_symbols
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 600
+  line: 603
   signature: 'def _command_regenerates_symbols(command: str)'
   visibility: private
   language: python
-  end_line: 605
+  end_line: 608
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.successful-kg-generated-command-flags
   callees: []
@@ -24637,11 +24658,11 @@ symbols:
   kind: function
   name: _command_writes_coverage_report
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 626
+  line: 629
   signature: 'def _command_writes_coverage_report(command: str)'
   visibility: private
   language: python
-  end_line: 628
+  end_line: 631
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.successful-kg-generated-command-flags
   callees: []
@@ -24663,11 +24684,11 @@ symbols:
   kind: function
   name: compile_regex_class
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1028
+  line: 1031
   signature: 'def compile_regex_class(entry: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 1032
+  end_line: 1035
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.build-secret-scanner
   callees: []
@@ -24676,11 +24697,11 @@ symbols:
   kind: function
   name: _contains_parent_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 704
+  line: 707
   signature: 'def _contains_parent_reference(value: str)'
   visibility: private
   language: python
-  end_line: 705
+  end_line: 708
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest-deep
@@ -24719,12 +24740,12 @@ symbols:
   kind: function
   name: emit_malformed_closeout_date_rule_if_missing
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1373
+  line: 1376
   signature: 'def emit_malformed_closeout_date_rule_if_missing(row: RegistryRow, product_root:
     Path, result: Result)'
   visibility: public
   language: python
-  end_line: 1387
+  end_line: 1390
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
@@ -24737,12 +24758,12 @@ symbols:
   kind: function
   name: emit_reopened_reentry_rule_if_missing
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1356
+  line: 1359
   signature: 'def emit_reopened_reentry_rule_if_missing(row: RegistryRow, product_root:
     Path, result: Result)'
   visibility: public
   language: python
-  end_line: 1370
+  end_line: 1373
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
@@ -24755,11 +24776,11 @@ symbols:
   kind: function
   name: evidence_operations_root
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1268
+  line: 1271
   signature: 'def evidence_operations_root(product_root: Path)'
   visibility: public
   language: python
-  end_line: 1269
+  end_line: 1272
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.evidence-runs-root
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-index-root-for
@@ -24769,11 +24790,11 @@ symbols:
   kind: function
   name: evidence_reentry_date
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1315
+  line: 1318
   signature: 'def evidence_reentry_date(row: RegistryRow)'
   visibility: public
   language: python
-  end_line: 1316
+  end_line: 1319
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
@@ -24784,11 +24805,11 @@ symbols:
   kind: function
   name: evidence_runs_root
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1272
+  line: 1275
   signature: 'def evidence_runs_root(product_root: Path)'
   visibility: public
   language: python
-  end_line: 1273
+  end_line: 1276
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-manifests
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.run-folder-for
@@ -24801,11 +24822,11 @@ symbols:
   kind: function
   name: extract_closeout_review_date
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1327
+  line: 1330
   signature: 'def extract_closeout_review_date(feature_path: Path)'
   visibility: public
   language: python
-  end_line: 1329
+  end_line: 1332
   callers: []
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-closeout-review-date-with-shape
@@ -24814,11 +24835,11 @@ symbols:
   kind: function
   name: extract_closeout_review_date_with_shape
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1332
+  line: 1335
   signature: 'def extract_closeout_review_date_with_shape(feature_path: Path)'
   visibility: public
   language: python
-  end_line: 1353
+  end_line: 1356
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-closeout-review-date
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
@@ -24833,11 +24854,11 @@ symbols:
   kind: function
   name: extract_section
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 564
+  line: 567
   signature: 'def extract_section(content: str, heading: str, level: int | None=None)'
   visibility: public
   language: python
-  end_line: 581
+  end_line: 584
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.absolute-cwd-justified
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-closeout-review-date-with-shape
@@ -24857,11 +24878,11 @@ symbols:
   kind: function
   name: extract_verdict
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1015
+  line: 1018
   signature: 'def extract_verdict(content: str)'
   visibility: public
   language: python
-  end_line: 1020
+  end_line: 1023
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-recommendations-in-role-reports
   callees: []
@@ -24870,11 +24891,11 @@ symbols:
   kind: function
   name: feature_index_root_for
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1276
+  line: 1279
   signature: 'def feature_index_root_for(product_root: Path, row: RegistryRow)'
   visibility: public
   language: python
-  end_line: 1277
+  end_line: 1280
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-reopened-reentry-rule-if-missing
@@ -24888,11 +24909,11 @@ symbols:
   kind: function
   name: feature_manifests
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1284
+  line: 1287
   signature: 'def feature_manifests(product_root: Path, feature_id: str)'
   visibility: public
   language: python
-  end_line: 1300
+  end_line: 1303
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest
   callees:
@@ -24903,11 +24924,11 @@ symbols:
   kind: function
   name: feature_path_for
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1303
+  line: 1306
   signature: 'def feature_path_for(product_root: Path, row: RegistryRow)'
   visibility: public
   language: python
-  end_line: 1304
+  end_line: 1307
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-status-required-roles
@@ -24920,11 +24941,11 @@ symbols:
   kind: function
   name: _find_recommendations_section
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 972
+  line: 975
   signature: 'def _find_recommendations_section(content: str)'
   visibility: private
   language: python
-  end_line: 978
+  end_line: 981
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-recommendations
   callees:
@@ -24934,11 +24955,11 @@ symbols:
   kind: function
   name: _find_signoff_table
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2327
+  line: 2330
   signature: 'def _find_signoff_table(content: str)'
   visibility: private
   language: python
-  end_line: 2345
+  end_line: 2348
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-signoff-ledger-consistency
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-status-md
@@ -24964,11 +24985,11 @@ symbols:
   kind: function
   name: forced_booleans_for_paths
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2805
+  line: 2808
   signature: 'def forced_booleans_for_paths(paths: Iterable[str])'
   visibility: public
   language: python
-  end_line: 2812
+  end_line: 2815
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-scope-booleans-against-paths
   callees:
@@ -24991,11 +25012,11 @@ symbols:
   kind: function
   name: _glob_to_regex
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2781
+  line: 2784
   signature: 'def _glob_to_regex(glob: str)'
   visibility: private
   language: python
-  end_line: 2798
+  end_line: 2801
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.matches-glob
   callees: []
@@ -25004,12 +25025,12 @@ symbols:
   kind: function
   name: governed_rows
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1390
+  line: 1393
   signature: 'def governed_rows(rows: dict[str, RegistryRow], product_root: Path,
     result: Result, effective_date: date)'
   visibility: public
   language: python
-  end_line: 1424
+  end_line: 1427
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
   callees:
@@ -25029,11 +25050,11 @@ symbols:
   kind: function
   name: headings_present
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 588
+  line: 591
   signature: 'def headings_present(content: str, required: Iterable[str])'
   visibility: public
   language: python
-  end_line: 590
+  end_line: 593
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-required-artifacts
   callees:
@@ -25044,12 +25065,12 @@ symbols:
   kind: function
   name: invocation_failure
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1138
+  line: 1141
   signature: 'def invocation_failure(args: argparse.Namespace, product_root: Path,
     effective_date: date, rule_id: str, message: str)'
   visibility: public
   language: python
-  end_line: 1147
+  end_line: 1150
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees:
@@ -25064,11 +25085,11 @@ symbols:
   kind: function
   name: _is_absolute_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 699
+  line: 702
   signature: 'def _is_absolute_reference(value: str)'
   visibility: private
   language: python
-  end_line: 701
+  end_line: 704
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25077,11 +25098,11 @@ symbols:
   kind: function
   name: _is_complete_scan_waiver
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1801
+  line: 1804
   signature: 'def _is_complete_scan_waiver(waiver: Any)'
   visibility: private
   language: python
-  end_line: 1809
+  end_line: 1812
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest-deep
   callees: []
@@ -25090,11 +25111,11 @@ symbols:
   kind: function
   name: _is_covered_by
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2855
+  line: 2858
   signature: 'def _is_covered_by(diff_path: str, manifest_paths: list[str])'
   visibility: private
   language: python
-  end_line: 2866
+  end_line: 2869
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-phase2b-additional-rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-scm-diff
@@ -25104,12 +25125,12 @@ symbols:
   kind: function
   name: _is_reentry_candidate
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1480
+  line: 1483
   signature: 'def _is_reentry_candidate(row: RegistryRow, result: Result, latest_path:
     Path, run_id: str)'
   visibility: private
   language: python
-  end_line: 1516
+  end_line: 1519
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-run
   callees:
@@ -25121,11 +25142,11 @@ symbols:
   kind: function
   name: _is_repo_relative
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1572
+  line: 1575
   signature: 'def _is_repo_relative(value: str)'
   visibility: private
   language: python
-  end_line: 1579
+  end_line: 1582
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest-deep
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-phase2b-additional-rules
@@ -25135,11 +25156,11 @@ symbols:
   kind: function
   name: _is_scratch_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 731
+  line: 734
   signature: 'def _is_scratch_reference(value: str)'
   visibility: private
   language: python
-  end_line: 733
+  end_line: 736
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25148,11 +25169,11 @@ symbols:
   kind: function
   name: is_terminal_active
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1307
+  line: 1310
   signature: 'def is_terminal_active(row: RegistryRow)'
   visibility: public
   language: python
-  end_line: 1308
+  end_line: 1311
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
@@ -25162,11 +25183,11 @@ symbols:
   kind: function
   name: _is_under_product_root
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 715
+  line: 718
   signature: 'def _is_under_product_root(product_root: Path, target: Path)'
   visibility: private
   language: python
-  end_line: 720
+  end_line: 723
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25175,11 +25196,11 @@ symbols:
   kind: function
   name: _is_url_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 694
+  line: 697
   signature: 'def _is_url_reference(value: str)'
   visibility: private
   language: python
-  end_line: 696
+  end_line: 699
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25222,11 +25243,11 @@ symbols:
   kind: class
   name: LatestRunResolution
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1438
+  line: 1441
   signature: class LatestRunResolution
   visibility: public
   language: python
-  end_line: 1442
+  end_line: 1445
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-latest-run
   callees: []
@@ -25235,11 +25256,11 @@ symbols:
   kind: function
   name: load_json_file
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 671
+  line: 674
   signature: 'def load_json_file(path: Path)'
   visibility: public
   language: python
-  end_line: 679
+  end_line: 682
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-manifests
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-reentry-candidate
@@ -25254,11 +25275,11 @@ symbols:
   kind: function
   name: _load_pm_acceptances
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1812
+  line: 1815
   signature: 'def _load_pm_acceptances(pm_closeout_path: Path)'
   visibility: private
   language: python
-  end_line: 1816
+  end_line: 1819
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest-deep
   callees:
@@ -25269,11 +25290,11 @@ symbols:
   kind: function
   name: load_registry
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1245
+  line: 1248
   signature: 'def load_registry(product_root: Path, result: Result)'
   visibility: public
   language: python
-  end_line: 1265
+  end_line: 1268
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
   callees:
@@ -25287,11 +25308,11 @@ symbols:
   kind: function
   name: main
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3902
+  line: 3939
   signature: 'def main(argv: list[str] | None=None)'
   visibility: public
   language: python
-  end_line: 3927
+  end_line: 3964
   callers: []
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.parse-args
@@ -25309,11 +25330,11 @@ symbols:
   kind: function
   name: _matches_glob
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2801
+  line: 2804
   signature: 'def _matches_glob(path: str, glob: str)'
   visibility: private
   language: python
-  end_line: 2802
+  end_line: 2805
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.forced-booleans-for-paths
   callees:
@@ -25323,11 +25344,11 @@ symbols:
   kind: function
   name: normalize_heading
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 542
+  line: 545
   signature: 'def normalize_heading(value: str)'
   visibility: public
   language: python
-  end_line: 543
+  end_line: 546
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.collect-headings
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-section
@@ -25339,12 +25360,12 @@ symbols:
   kind: function
   name: output_result
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1126
+  line: 1129
   signature: 'def output_result(result: Result, args: argparse.Namespace, exit_code:
     int)'
   visibility: public
   language: python
-  end_line: 1135
+  end_line: 1138
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees:
@@ -25356,11 +25377,11 @@ symbols:
   kind: function
   name: parse_effective_date
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1174
+  line: 1177
   signature: 'def parse_effective_date(raw: str | None)'
   visibility: public
   language: python
-  end_line: 1180
+  end_line: 1183
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees:
@@ -25370,11 +25391,11 @@ symbols:
   kind: function
   name: parse_forced_booleans
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1215
+  line: 1218
   signature: 'def parse_forced_booleans(value: str)'
   visibility: public
   language: python
-  end_line: 1221
+  end_line: 1224
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-path-class-extensions
   callees: []
@@ -25383,11 +25404,11 @@ symbols:
   kind: function
   name: parse_iso_date
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 532
+  line: 535
   signature: 'def parse_iso_date(value: str)'
   visibility: public
   language: python
-  end_line: 539
+  end_line: 542
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.apply-validator-defect-downgrades
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.archived-date
@@ -25409,11 +25430,11 @@ symbols:
   kind: function
   name: parse_pm_acceptance_lines
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 915
+  line: 918
   signature: 'def parse_pm_acceptance_lines(content: str)'
   visibility: public
   language: python
-  end_line: 929
+  end_line: 932
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-pm-acceptances
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-coverage-waiver-acceptance
@@ -25428,11 +25449,11 @@ symbols:
   kind: function
   name: parse_recommendations
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 981
+  line: 984
   signature: 'def parse_recommendations(content: str)'
   visibility: public
   language: python
-  end_line: 1009
+  end_line: 1012
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-recommendations
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-phase2b-additional-rules
@@ -25445,11 +25466,11 @@ symbols:
   kind: function
   name: parse_scm_diff_file
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2838
+  line: 2841
   signature: 'def parse_scm_diff_file(diff_path: Path)'
   visibility: public
   language: python
-  end_line: 2852
+  end_line: 2855
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-scm-diff
   callees: []
@@ -25458,11 +25479,11 @@ symbols:
   kind: function
   name: parse_status_required_roles
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2348
+  line: 2351
   signature: 'def parse_status_required_roles(row: RegistryRow, result: Result)'
   visibility: public
   language: python
-  end_line: 2363
+  end_line: 2366
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-status-md
@@ -25477,11 +25498,11 @@ symbols:
   kind: function
   name: parse_table
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 546
+  line: 549
   signature: 'def parse_table(section: str)'
   visibility: public
   language: python
-  end_line: 558
+  end_line: 561
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-closeout-review-date-with-shape
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-registry
@@ -25496,11 +25517,11 @@ symbols:
   kind: function
   name: _path_exists
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 687
+  line: 690
   signature: 'def _path_exists(path: Path)'
   visibility: private
   language: python
-  end_line: 691
+  end_line: 694
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25509,11 +25530,11 @@ symbols:
   kind: function
   name: _path_from_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 682
+  line: 685
   signature: 'def _path_from_reference(value: str)'
   visibility: private
   language: python
-  end_line: 684
+  end_line: 687
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.relative-artifact-target
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
@@ -25523,11 +25544,11 @@ symbols:
   kind: class
   name: PmAcceptance
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 910
+  line: 913
   signature: class PmAcceptance
   visibility: public
   language: python
-  end_line: 912
+  end_line: 915
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-pm-acceptance-lines
   callees: []
@@ -25536,12 +25557,12 @@ symbols:
   kind: function
   name: _pm_acceptance_for
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2116
+  line: 2119
   signature: 'def _pm_acceptance_for(acceptances: list[PmAcceptance], identifier:
     str)'
   visibility: private
   language: python
-  end_line: 2126
+  end_line: 2129
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-coverage-waiver-acceptance
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-recommendations-in-role-reports
@@ -25553,11 +25574,11 @@ symbols:
   kind: function
   name: print_human
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1150
+  line: 1153
   signature: 'def print_human(result: Result)'
   visibility: public
   language: python
-  end_line: 1166
+  end_line: 1169
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.invocation-failure
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.output-result
@@ -25581,11 +25602,11 @@ symbols:
   kind: function
   name: _recognized_product_suffix
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 723
+  line: 726
   signature: 'def _recognized_product_suffix(value: str)'
   visibility: private
   language: python
-  end_line: 728
+  end_line: 731
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25594,11 +25615,11 @@ symbols:
   kind: class
   name: Recommendation
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 959
+  line: 962
   signature: class Recommendation
   visibility: public
   language: python
-  end_line: 969
+  end_line: 972
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-recommendations
   callees: []
@@ -25607,11 +25628,11 @@ symbols:
   kind: function
   name: record_scanning_surface
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1057
+  line: 1060
   signature: 'def record_scanning_surface(record: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 1064
+  end_line: 1067
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-commands-log
   callees: []
@@ -25620,13 +25641,14 @@ symbols:
   kind: class
   name: RegistryRow
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 502
+  line: 505
   signature: class RegistryRow
   visibility: public
   language: python
-  end_line: 520
+  end_line: 523
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-dated-inventory-gate-uses-explicit-root-and-rejects-forged-or-excluded-scope
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-repo-wide-audit-checks-sealed-receipt-integrity-not-freshness
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-registry
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.relative-artifact-target
@@ -25634,12 +25656,12 @@ symbols:
   kind: function
   name: _relative_artifact_target
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 736
+  line: 739
   signature: 'def _relative_artifact_target(product_root: Path, run_folder: Path |
     None, value: str)'
   visibility: private
   language: python
-  end_line: 740
+  end_line: 743
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees:
@@ -25649,11 +25671,11 @@ symbols:
   kind: function
   name: relative_json_path
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1427
+  line: 1430
   signature: 'def relative_json_path(product_root: Path, value: str)'
   visibility: public
   language: python
-  end_line: 1429
+  end_line: 1432
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-reentry-candidate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-latest-run
@@ -25664,11 +25686,11 @@ symbols:
   kind: function
   name: _relative_to_product_root
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 708
+  line: 711
   signature: 'def _relative_to_product_root(product_root: Path, target: Path)'
   visibility: private
   language: python
-  end_line: 712
+  end_line: 715
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
   callees: []
@@ -25677,12 +25699,12 @@ symbols:
   kind: function
   name: resolve_artifact_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 743
+  line: 746
   signature: 'def resolve_artifact_reference(product_root: Path, run_folder: Path
     | None, value: str)'
   visibility: public
   language: python
-  end_line: 808
+  end_line: 811
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-artifact-reference
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest-deep
@@ -25704,12 +25726,12 @@ symbols:
   kind: function
   name: resolve_run
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1519
+  line: 1522
   signature: 'def resolve_run(row: RegistryRow, stage: str, run_id: str | None, result:
     Result)'
   visibility: public
   language: python
-  end_line: 1564
+  end_line: 1567
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -25728,11 +25750,12 @@ symbols:
   signature: class Result
   visibility: public
   language: python
-  end_line: 487
+  end_line: 490
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.load
   - symbol:capability-kg-reliability-and-efficient-retrieval:run-gate.load-spec
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-dated-inventory-gate-uses-explicit-root-and-rejects-forged-or-excluded-scope
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-repo-wide-audit-checks-sealed-receipt-integrity-not-freshness
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.invocation-failure
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.published-policy-versions
@@ -25757,11 +25780,11 @@ symbols:
   kind: function
   name: run_folder_for
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1280
+  line: 1283
   signature: 'def run_folder_for(product_root: Path, run_id: str)'
   visibility: public
   language: python
-  end_line: 1281
+  end_line: 1284
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-reentry-candidate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-run
@@ -25772,11 +25795,11 @@ symbols:
   kind: function
   name: safe_read
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 593
+  line: 596
   signature: 'def safe_read(path: Path)'
   visibility: public
   language: python
-  end_line: 597
+  end_line: 600
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.absolute-cwd-justified
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-closeout-review-date-with-shape
@@ -25803,25 +25826,38 @@ symbols:
   kind: function
   name: scan_secrets_in_records
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1067
+  line: 1070
   signature: 'def scan_secrets_in_records(scanner: SecretScanner, records: list[tuple[int,
     dict[str, Any], str]])'
   visibility: public
   language: python
-  end_line: 1118
+  end_line: 1121
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-commands-log
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.sealed-receipt-errors
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _sealed_receipt_errors
+  file: agents/product-manager/scripts/validate-feature-evidence.py
+  line: 3607
+  signature: def _sealed_receipt_errors(row, inventory)
+  visibility: private
+  language: python
+  end_line: 3619
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-kg-inventory
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.secret-scanner
   node: capability:kg-reliability-and-efficient-retrieval
   kind: class
   name: SecretScanner
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1036
+  line: 1039
   signature: class SecretScanner
   visibility: public
   language: python
-  end_line: 1039
+  end_line: 1042
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.build-secret-scanner
   callees: []
@@ -25844,11 +25880,11 @@ symbols:
   kind: function
   name: strip_code
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 528
+  line: 531
   signature: 'def strip_code(value: str)'
   visibility: public
   language: python
-  end_line: 529
+  end_line: 532
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:registry-row.folder
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-iso-date
@@ -25865,11 +25901,11 @@ symbols:
   kind: function
   name: successful_kg_generated_command_flags
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 631
+  line: 634
   signature: 'def successful_kg_generated_command_flags(commands_log: Path)'
   visibility: public
   language: python
-  end_line: 668
+  end_line: 671
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-phase2b-additional-rules
   callees:
@@ -25884,12 +25920,12 @@ symbols:
   kind: function
   name: validate
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3839
+  line: 3875
   signature: 'def validate(args: argparse.Namespace, product_root: Path, effective_date:
     date, secret_scanner: SecretScanner)'
   visibility: public
   language: python
-  end_line: 3887
+  end_line: 3924
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-absolute-path-argv-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-action-contract-version-mismatch-rejected
@@ -25929,13 +25965,13 @@ symbols:
   kind: function
   name: validate_artifact_reference
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 845
+  line: 848
   signature: 'def validate_artifact_reference(result: Result, product_root: Path,
     run_folder: Path | None, value: str, context: str, *, missing_rule_id: str | None=None,
     missing_message: str | None=None, generic_missing: bool=True, **common: str)'
   visibility: public
   language: python
-  end_line: 872
+  end_line: 875
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-command-artifact-filesystem
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-commands-log
@@ -25955,12 +25991,12 @@ symbols:
   kind: function
   name: validate_command_artifact_filesystem
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3224
+  line: 3227
   signature: 'def validate_command_artifact_filesystem(row: RegistryRow, manifest:
     dict[str, Any], run_folder: Path, result: Result)'
   visibility: public
   language: python
-  end_line: 3268
+  end_line: 3271
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -25971,12 +26007,12 @@ symbols:
   kind: function
   name: validate_commands_log
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1991
+  line: 1994
   signature: 'def validate_commands_log(run_folder: Path, manifest: dict[str, Any],
     secret_scanner: SecretScanner, row: RegistryRow, result: Result)'
   visibility: public
   language: python
-  end_line: 2093
+  end_line: 2096
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26016,12 +26052,12 @@ symbols:
   kind: function
   name: validate_coverage_waiver_acceptance
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2216
+  line: 2219
   signature: 'def validate_coverage_waiver_acceptance(row: RegistryRow, manifest:
     dict[str, Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 2241
+  end_line: 2244
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26035,12 +26071,12 @@ symbols:
   kind: function
   name: validate_cross_artifact_consistency
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3583
+  line: 3586
   signature: 'def validate_cross_artifact_consistency(row: RegistryRow, manifest:
     dict[str, Any], manifest_path: Path, run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 3601
+  end_line: 3604
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26059,12 +26095,12 @@ symbols:
   kind: function
   name: validate_cross_artifact_coverage_waiver
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3087
+  line: 3090
   signature: 'def validate_cross_artifact_coverage_waiver(row: RegistryRow, manifest:
     dict[str, Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 3130
+  end_line: 3133
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26076,12 +26112,12 @@ symbols:
   kind: function
   name: validate_cross_artifact_identity
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2955
+  line: 2958
   signature: 'def validate_cross_artifact_identity(row: RegistryRow, manifest: dict[str,
     Any], manifest_path: Path, run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 3031
+  end_line: 3034
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26095,12 +26131,12 @@ symbols:
   kind: function
   name: validate_cross_artifact_recommendations
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3133
+  line: 3136
   signature: 'def validate_cross_artifact_recommendations(row: RegistryRow, manifest:
     dict[str, Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 3192
+  end_line: 3195
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26114,12 +26150,12 @@ symbols:
   kind: function
   name: validate_gate_decisions
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1934
+  line: 1937
   signature: 'def validate_gate_decisions(run_folder: Path, manifest: dict[str, Any],
     stage: str, row: RegistryRow, result: Result)'
   visibility: public
   language: python
-  end_line: 1966
+  end_line: 1969
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26135,12 +26171,12 @@ symbols:
   kind: function
   name: validate_governed_row
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3810
+  line: 3846
   signature: 'def validate_governed_row(row: RegistryRow, result: Result, stage: str,
     run_id: str | None, secret_scanner: SecretScanner)'
   visibility: public
   language: python
-  end_line: 3836
+  end_line: 3872
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
   callees:
@@ -26163,29 +26199,32 @@ symbols:
   kind: function
   name: validate_kg_inventory
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3604
+  line: 3622
   signature: def validate_kg_inventory(row, manifest, run_folder, stage, result)
   visibility: public
   language: python
-  end_line: 3638
+  end_line: 3674
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-dated-inventory-gate-uses-explicit-root-and-rejects-forged-or-excluded-scope
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-kg-inventory-gate.test-repo-wide-audit-checks-sealed-receipt-integrity-not-freshness
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-info
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.sealed-receipt-errors
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-latest-run
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
   name: validate_latest_run
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1445
+  line: 1448
   signature: 'def validate_latest_run(row: RegistryRow, result: Result, latest_path:
     Path, supplied_run_id: str | None, require_match_rule: str | None)'
   visibility: public
   language: python
-  end_line: 1474
+  end_line: 1477
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-run
   callees:
@@ -26199,12 +26238,12 @@ symbols:
   kind: function
   name: validate_lifecycle_gates
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1969
+  line: 1972
   signature: 'def validate_lifecycle_gates(run_folder: Path, row: RegistryRow, result:
     Result)'
   visibility: public
   language: python
-  end_line: 1988
+  end_line: 1991
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26218,12 +26257,12 @@ symbols:
   kind: function
   name: validate_manifest
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3707
+  line: 3743
   signature: 'def validate_manifest(row: RegistryRow, run_id: str | None, manifest_path:
     Path | None, result: Result, stage: str, secret_scanner: SecretScanner)'
   visibility: public
   language: python
-  end_line: 3807
+  end_line: 3843
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26239,12 +26278,12 @@ symbols:
   kind: function
   name: validate_manifest_deep
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1582
+  line: 1585
   signature: 'def validate_manifest_deep(row: RegistryRow, run_id: str | None, manifest:
     dict[str, Any], manifest_path: Path, result: Result, stage: str)'
   visibility: public
   language: python
-  end_line: 1798
+  end_line: 1801
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest
   callees:
@@ -26263,12 +26302,12 @@ symbols:
   kind: function
   name: validate_omissions_filesystem
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3195
+  line: 3198
   signature: 'def validate_omissions_filesystem(row: RegistryRow, manifest: dict[str,
     Any], run_folder: Path, result: Result)'
   visibility: public
   language: python
-  end_line: 3221
+  end_line: 3224
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26279,11 +26318,11 @@ symbols:
   kind: function
   name: validate_path_class_extensions
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1224
+  line: 1227
   signature: 'def validate_path_class_extensions(product_root: Path)'
   visibility: public
   language: python
-  end_line: 1237
+  end_line: 1240
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees:
@@ -26297,12 +26336,12 @@ symbols:
   kind: function
   name: validate_phase2b_additional_rules
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3271
+  line: 3274
   signature: 'def validate_phase2b_additional_rules(row: RegistryRow, manifest: dict[str,
     Any], manifest_path: Path, run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 3580
+  end_line: 3583
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26324,12 +26363,12 @@ symbols:
   kind: function
   name: validate_recommendations_in_role_reports
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2129
+  line: 2132
   signature: 'def validate_recommendations_in_role_reports(row: RegistryRow, manifest:
     dict[str, Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 2213
+  end_line: 2216
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26345,12 +26384,12 @@ symbols:
   kind: function
   name: validate_required_artifacts
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1824
+  line: 1827
   signature: 'def validate_required_artifacts(row: RegistryRow, manifest: dict[str,
     Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 1926
+  end_line: 1929
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26366,12 +26405,12 @@ symbols:
   kind: function
   name: validate_role_and_gate_results
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2554
+  line: 2557
   signature: 'def validate_role_and_gate_results(row: RegistryRow, manifest: dict[str,
     Any], run_folder: Path, stage: str, result: Result, status_required: set[str])'
   visibility: public
   language: python
-  end_line: 2773
+  end_line: 2776
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26389,12 +26428,12 @@ symbols:
   kind: function
   name: validate_scm_diff
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2869
+  line: 2872
   signature: 'def validate_scm_diff(row: RegistryRow, manifest: dict[str, Any], run_folder:
     Path, result: Result)'
   visibility: public
   language: python
-  end_line: 2930
+  end_line: 2933
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26408,12 +26447,12 @@ symbols:
   kind: function
   name: validate_scope_booleans_against_paths
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2815
+  line: 2818
   signature: 'def validate_scope_booleans_against_paths(row: RegistryRow, manifest:
     dict[str, Any], result: Result, manifest_path: Path)'
   visibility: public
   language: python
-  end_line: 2835
+  end_line: 2838
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26425,11 +26464,11 @@ symbols:
   kind: function
   name: validate_secret_patterns
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 1183
+  line: 1186
   signature: 'def validate_secret_patterns(product_root: Path)'
   visibility: public
   language: python
-  end_line: 1212
+  end_line: 1215
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
   callees:
@@ -26439,12 +26478,12 @@ symbols:
   kind: function
   name: validate_signoff_ledger_consistency
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 3034
+  line: 3037
   signature: 'def validate_signoff_ledger_consistency(row: RegistryRow, manifest:
     dict[str, Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 3084
+  end_line: 3087
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-consistency
   callees:
@@ -26460,12 +26499,12 @@ symbols:
   kind: function
   name: validate_status_md
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2366
+  line: 2369
   signature: 'def validate_status_md(row: RegistryRow, manifest: dict[str, Any], run_folder:
     Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 2547
+  end_line: 2550
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
@@ -26487,12 +26526,12 @@ symbols:
   kind: function
   name: validate_validator_defect_waiver
   file: agents/product-manager/scripts/validate-feature-evidence.py
-  line: 2244
+  line: 2247
   signature: 'def validate_validator_defect_waiver(row: RegistryRow, manifest: dict[str,
     Any], run_folder: Path, stage: str, result: Result)'
   visibility: public
   language: python
-  end_line: 2315
+  end_line: 2318
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
