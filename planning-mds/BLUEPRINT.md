@@ -81,7 +81,7 @@ Nebula Agents should become an operator cockpit for high-quality agentic deliver
   - [F0010-S0007 - Accuracy and token economics benchmark](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md) - Done
   - [F0010-S0008 - Portable contract rollout](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md) - Done
 
-- [F0011 - Engineering Intelligence and Context Retrieval](features/F0011-engineering-intelligence-and-context-retrieval/README.md) - Planned / Next; Phase A requirements draft
+- [F0011 - Engineering Intelligence and Context Retrieval](features/F0011-engineering-intelligence-and-context-retrieval/README.md) - Planned / Next; Requirements and architecture approved; implementation not started
   - [F0011-S0001 - Baseline and evaluation protocol](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md) - Not Started
   - [F0011-S0002 - Governing-reference discovery](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md) - Not Started
   - [F0011-S0003 - Verified local source snippets](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md) - Not Started
@@ -262,3 +262,14 @@ The operator approved the F0003 architecture at `2026-08-29T11:15:45-04:00`. The
 The approval was recorded against plan-review run `2026-08-22-5ed12b9c`, which returned **READY** on the `review-family` severity profile (critical = 0, high = 0, `requires_justification: false`). That run verified this section, the runtime contract, the six schemas, the ontology bindings, and the F0003 authorization extensions. Two non-blocking findings remain open by owner decision: M1 (`nebula-agents mcp install` versus documented manual host configuration, needed before S0003 is built) and L1 (S0001's open question, answered by ADR-005 but unreconciled in the story).
 
 This Phase B package is also the intended subject of F0007's live governed pilot: running F0003 through `feature` G0-G8 supplies the pilot evidence F0007-S0009 requires, rather than exercising a throwaway feature.
+
+## 6. F0011 Technical Architecture
+
+Approved 2026-12-25; not implemented.
+
+- **Boundary:** one opt-in local read operation in `scripts/kg`, exposed through its CLI and the existing KG MCP server. No service, database, UI or model call.
+- **Data:** authored shards supply references and scope; the F0010 index supplies symbols; the working tree supplies source. Refreshed indexes and settings stay under untracked `.kg-state/explore/`.
+- **Authorization:** the local OS user, limited to Git-visible files outside `.agentignore` and the secret-file denylist.
+- **Contract:** [`kg-explore-v1`](features/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-v1.schema.json).
+- **Limits:** 16,384 bytes, 100 items, 3 s for references and 60 s for refresh, to be frozen by S0001.
+- **Decision and plan:** [ADR-011](architecture/decisions/ADR-011-governed-source-backed-exploration.md) (Accepted) and the [assembly plan](features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md).

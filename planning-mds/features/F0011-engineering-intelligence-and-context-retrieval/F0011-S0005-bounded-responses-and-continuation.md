@@ -17,7 +17,7 @@
 
 ## Context & Background
 
-This story is conditional. The S0007 pilot decides whether agents need continuation, call paths or test candidates; the hard response cap already ships in S0004. If the pilot does not trigger it, this story closes with the recorded decision and nothing is built.
+This story is conditional. The S0007 pilot decides whether agents need continuation, call paths or test candidates; the hard response cap already ships in S0004. If the pilot does not trigger it, or model trials are declined under S0007 AC11, this story closes with the recorded decision and nothing is built.
 
 ## Acceptance Criteria
 

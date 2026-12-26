@@ -48,6 +48,16 @@ These requirement changes address the subsequent feature review; implementation 
 | Known-symbol savings do not establish feature-first discovery savings | Freeze and report both task cohorts; include all discovery/read costs and distinguish ordinary follow-ups from capability gaps | S0001 AC10–AC11; S0007 AC04/AC07/AC10; S0008 AC03 |
 | Unchanged bytes do not prove old symbol-range trust | Validate range provenance and relevant extraction inputs; distinguish raw content verification from indexed range trust | S0003 AC01/AC03/AC05/AC08/AC10; S0004 AC08 |
 
+## Readiness review corrections — 2026-12-25
+
+These requirement changes address the implementation-readiness review. Requirements were approved on 2026-12-25; Phase B was approved on 2026-12-25.
+
+| Gap | Required behavior | Acceptance owner |
+|-----|-------------------|------------------|
+| Entry gate required a baseline that S0001 produces | Pin the baseline as S0001's exit gate, before S0002/S0003 | S0001 AC12; feature shard validation gate |
+| Feature could not close without separately authorized model trials | Declined trials close economics as inconclusive; S0005 not built and mode stays opt-in | S0007 AC01/AC11; S0005 |
+| CI freshness check would fail planning-only changes | Limit the check to inputs that can change extracted symbols | S0003 AC04 |
+
 ## Second-review findings incorporated
 
 | Finding | Required disposition | Owner / evidence |

@@ -12,8 +12,8 @@ Read the current feature registry, roadmap, [KG contract](../../../agents/docs/K
 
 ## Planning sequence
 
-1. Review Phase A requirements and the original handoff disposition; record explicit approval through the current plan workflow.
-2. Begin Phase B from persisted requirements. Define the exploration/applicability/legacy-evidence contracts and review matrix; resolve the schema and numeric limits before build approval. Include combined task scope/source selection, ambiguous ownership, authored-reference freshness independent of extraction, and proof of indexed range trust during failed-refresh fallback.
+1. Done 2026-12-25: Phase A requirements approved through the plan workflow (G3).
+2. Done 2026-12-25: Phase B approved (G5), from persisted requirements. Define the exploration/applicability/legacy-evidence contracts and review matrix; resolve the schema and numeric limits before build approval. Include combined task scope/source selection, ambiguous ownership, authored-reference freshness independent of extraction, and proof of indexed range trust during failed-refresh fallback.
 3. At feature activation capture current scope and baseline evidence; existing stale extraction must not be treated as fresh. Regenerate only as required by the active lifecycle with supported tools available.
 4. Implement the local opt-in slice, then evaluate it against F0010. Freeze and report feature-first and known-source task cohorts separately; include all searches and reads needed after a feature-only route list. Future compiler, storage and federation work follows the entry gates in the engineering plan.
 

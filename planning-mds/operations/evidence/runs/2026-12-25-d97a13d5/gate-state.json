@@ -26,6 +26,35 @@
       "pending_checkpoint": null,
       "project_checks": {},
       "status": "completed"
+    },
+    "G3": {
+      "attestations": [
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Claude Code recording user approval",
+          "checkpoint_id": "approve-phase-a",
+          "evidence": [
+            {
+              "path": "gate-decisions.md",
+              "sha256": "10ec15c5902311cd3b385c05a4afb8d0db989b6f6bb056904bb110c1c3e6a269"
+            },
+            {
+              "path": "artifacts/approvals/phase-a-approval.json",
+              "sha256": "e4489681d999b1026b7045f84270d14da4b8b9d47c278175bcb61ba630af39b2"
+            }
+          ],
+          "note": "User stated: yes, approve Phase A and record it at G3",
+          "role": "product-manager",
+          "timestamp": "2026-12-25T19:02:07-05:00"
+        }
+      ],
+      "completed_operations": [
+        "checkpoint:approve-phase-a",
+        "approve-plan-phase-a"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
     }
   }
 }

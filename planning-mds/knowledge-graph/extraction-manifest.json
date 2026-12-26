@@ -3,8 +3,8 @@
   "implementation": "b8cc96260ddedaae7cf2a60d82d66acb3fdd854df451d1bc0cb55dee192af50b",
   "inputs": {
     "agents/product-manager/scripts/tests/test_contract_compat.py": "2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac",
-    "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": "621147d8f672960c74a1bca45012f21162b3f587c017c89aa964f6d9211dc404",
-    "agents/product-manager/scripts/validate-feature-evidence.py": "aa914e31556ca715ce19522836010cc1cbeb4712b2f16bc806f1ee9b92faed94",
+    "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": "c7e73b271ed3544941e6500785a76df809cad86c81e7ea5e769d05067ac0af84",
+    "agents/product-manager/scripts/validate-feature-evidence.py": "1891bd2af9d32b518e86d4f96f3d4a18c0d62cb8711b20b7a6fd57aba7153ded",
     "agents/scripts/audit-contract.py": "57d84f340e56a9fa13a3f43bf49f5b5de0cf4bdcc290e117433cfaa5ed4183c9",
     "agents/scripts/capture-run-telemetry.py": "143da6ec5990b483ce0178c2b42d01a731cba6839ba75a15abb0953421bf6a42",
     "agents/scripts/gate_runtime.py": "4a152f44b60e7ffe679bc102a6e577fdfe3e800b3e094224f2f158c50fad634e",
@@ -661,12 +661,15 @@
       "planning-mds/kg-source/features/F0008.yaml",
       "planning-mds/kg-source/features/F0009.yaml",
       "planning-mds/kg-source/features/F0010.yaml",
+      "planning-mds/kg-source/features/F0011.yaml",
       "planning-mds/kg-source/nodes/adrs/adrs.yaml",
       "planning-mds/kg-source/nodes/adrs/f0010.yaml",
+      "planning-mds/kg-source/nodes/adrs/f0011.yaml",
       "planning-mds/kg-source/nodes/capabilities/compiled-kg-projection.yaml",
       "planning-mds/kg-source/nodes/capabilities/deterministic-evidence-summaries.yaml",
       "planning-mds/kg-source/nodes/capabilities/evidence-and-gate-control.yaml",
       "planning-mds/kg-source/nodes/capabilities/evidence-artifact-index.yaml",
+      "planning-mds/kg-source/nodes/capabilities/governed-context-exploration.yaml",
       "planning-mds/kg-source/nodes/capabilities/kg-reliability-and-efficient-retrieval.yaml",
       "planning-mds/kg-source/nodes/capabilities/local-run-registry.yaml",
       "planning-mds/kg-source/nodes/capabilities/native-session-preflight.yaml",
@@ -797,13 +800,13 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "d83dde88239754dd4e11339dd48c1286bac86b26211e8b85be5867c22b6d3e72",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "d7da49864f82860df4cff697d05a2e9de357a76ea95f2ec698a1388b1e44094a",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",
   "status": "complete",
   "toolchains": {
-    "dotnet": "10.0.115",
+    "dotnet": "10.0.116",
     "node": "v24.16.0",
     "python3": "Python 3.14.4"
   }

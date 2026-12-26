@@ -6,9 +6,9 @@
 **Feature Name:** Engineering Intelligence and Context Retrieval
 **Priority:** High
 **Phase:** MVP
-**Status:** Draft
+**Status:** Requirements approved 2026-12-25
 **Created:** 2026-12-25
-**Planning state:** Phase A requirements drafted; requirements approval and Phase B architecture pending.
+**Planning state:** Phase A requirements approved by the operator on 2026-12-25; Phase B architecture approved on 2026-12-25.
 
 ## Feature Statement
 
@@ -56,14 +56,14 @@ Work packages B–D are retained as conditional follow-on scope with explicit en
 
 - [ ] **AC01:** Baseline and candidate trials use independently authored expected answers, the same tasks/snapshots, declared settings, one dedicated session per trial and a frozen stopping rule. Feature-first and known-source tasks have separate frozen thresholds and reported results; known-source gains cannot establish feature-first savings. Three pairs are a pilot; confirmatory sample size comes from pilot variance.
 - [ ] **AC02:** Mandatory references (`governed_by`) are resolved before ranking and pruning, including for `coverage_excluded` features. Requests distinguish task scope from source selection; shared-source ownership cannot silently select a feature. Authored-reference freshness is checked on the first request and every reuse, separately from extraction freshness. Concept `rationale` ADRs are returned as separate related decisions. Ambiguous scope, stale reference facts, missing references, `none_recorded` and budget exhaustion cannot produce a complete mandatory-reference verdict.
-- [ ] **AC03:** Returned snippet bytes, hash, range and snapshot agree. Content identity and indexed symbol-range trust are reported separately. A stale generation refreshes into an untracked cache or returns explicit diagnostics; old offsets are never applied to new source. Failed-refresh range reuse requires intact index provenance and matching relevant extraction inputs, not just unchanged file bytes. CI rejects committed indexes that do not match their inputs.
+- [ ] **AC03:** Returned snippet bytes, hash, range and snapshot agree. Content identity and indexed symbol-range trust are reported separately. A stale generation refreshes into an untracked cache or returns explicit diagnostics; old offsets are never applied to new source. Failed-refresh range reuse requires intact index provenance and matching relevant extraction inputs, not just unchanged file bytes. CI rejects committed indexes that do not match their extraction inputs; planning-only changes do not require regeneration.
 - [ ] **AC04:** Legacy evidence remains visibly unverified with unavailable callsite/dispatch data; any paths later added are static candidates, never observed runtime execution.
 - [ ] **AC05:** CLI/MCP normalized results agree; existing lookup/hint/blast views and lifecycle approval behavior remain compatible.
 - [ ] **AC06:** Exploration defaults are 16,384 UTF-8 bytes and 100 items for the entire response. References are metadata and paths, not bodies. Oversized symbols are split on line boundaries with the omitted range reported; completeness and omissions survive trimming.
 - [ ] **AC07:** Source, authored reference edges and membership, governing documents, bindings, extraction implementation/contract and policy changes invalidate affected reuse. Receipts distinguish reference and extraction identities and the reason for any fallback. A receipt never authorizes an edit or substitutes for independent review.
 - [ ] **AC08:** Economics reports include success counts and all attempted-task costs. Missing attribution yields null/inconclusive. Default promotion requires passed quality checks, a confirmatory result and a separately recorded operator decision.
 - [ ] **AC09:** The engineering plan accounts for every original work package and all five second-review findings.
-- [ ] **AC10:** Continuation, call paths and test candidates are built only when a frozen pilot threshold and an operator decision trigger them; otherwise the not-built decision is recorded.
+- [ ] **AC10:** Continuation, call paths and test candidates are built only when a frozen pilot threshold and an operator decision trigger them; otherwise the not-built decision is recorded. If the operator declines model trials, economics close as inconclusive, S0005 is not built and the mode stays opt-in.
 
 ## UX / Screens
 
@@ -103,9 +103,9 @@ The existing graph is a retrieval aid and may be stale or incomplete. More infor
 
 - F0006: authored shards, deterministic compilation and projection regeneration.
 - F0010 and accepted ADR-010: completeness, freshness, budgets, receipts and reconciliation.
-- F0007: current planning, prompt/policy and lifecycle contracts; activation must check for concurrent changes.
+- F0007: current planning, prompt/policy and lifecycle contracts; activation must check for concurrent changes. The operator accepted its rollout HOLD and five outstanding role signoffs as a non-blocking risk on 2026-12-25.
 - Consumer validation targets: nebula-agents first; insurance-crm and insurance-brain only after framework publication and approved opt-in adoption.
-- Dependency completion evidence audit remains pending; existing archived status is not a new verification result.
+- Dependency evidence audit completed 2026-12-25; see the [assembly plan](feature-assembly-plan.md#dependency-audit).
 
 ## Related Stories
 
@@ -122,15 +122,17 @@ Listed in delivery order; story IDs are unchanged.
 
 ## Phase B Design Inputs
 
+Settled in the approved [assembly plan](feature-assembly-plan.md) and [ADR-011](../../architecture/decisions/ADR-011-governed-source-backed-exploration.md).
+
 Phase B settles how to meet the criteria above; these items are not acceptance criteria:
 
 - How excluded features keep their references: read authored shards, or retain the edges in the projection, with authored-input identity and drift checks in either case.
 - Versioned exploration request, response and error schema, including combined task scope/source selectors, scope ambiguity and mismatch diagnostics, and separate reference/content/range trust fields.
-- Local cache layout, locking and cleanup for reference projection and extraction refresh, and where the CI freshness check runs. Define how relevant per-file extraction dependencies are proven before stale-generation range reuse; inability to prove them requires a raw fallback.
+- Local cache layout, locking and cleanup for reference projection and extraction refresh, where the CI freshness check runs, and the exact extraction-input set it covers (S0003 AC04). Define how relevant per-file extraction dependencies are proven before stale-generation range reuse; inability to prove them requires a raw fallback.
 - Confirmation of the proposed 16,384-byte and 100-item defaults and ADR-010 compatibility.
 - The reviewer matrix proposed in STATUS.md.
 
-**Operator decision to confirm at requirements approval:** `governed_by` is mandatory and `rationale` is informational. If a concept-level ADR must be mandatory, author an explicit `governed_by` edge on that concept; this may need an ontology change.
+**Operator decision confirmed at requirements approval (2026-12-25):** `governed_by` is mandatory and `rationale` is informational. If a concept-level ADR must be mandatory, author an explicit `governed_by` edge on that concept; this may need an ontology change.
 
 ## Shared Story Terms
 
@@ -138,7 +140,7 @@ These terms apply to every F0011 story.
 
 - **Access:** Authorized local operators, developers and reviewers can access only product paths and evidence within their existing permissions. No external user view or permission grant is introduced. Source and contract data remain product-owned; telemetry excludes source bodies and secrets.
 - **Non-functional:** Identical inputs produce identical mechanical results. Local work and output are bounded, incomplete/error states are explicit, and no network inference is required. S0001 freezes resource thresholds before candidate trials. Existing security, reliability and regression gates still apply.
-- **Assumptions:** Requirements and Phase B approval are pending. The release relies on current F0010 data; missing compiler/callsite evidence stays unknown. Trials or rollout outside the authorized local scope need a separate operator decision.
+- **Assumptions:** Requirements were approved on 2026-12-25; Phase B was approved on 2026-12-25. The release relies on current F0010 data; missing compiler/callsite evidence stays unknown. Trials or rollout outside the authorized local scope need a separate operator decision.
 
 **Shared Definition of Done:**
 

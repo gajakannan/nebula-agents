@@ -1,0 +1,68 @@
+{
+  "action": "plan",
+  "contract_version": "2026-12-05",
+  "project_context": {
+    "action": "plan",
+    "manifest_hash": null,
+    "product_root": "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+    "scope": {
+      "plan_scope": "feature",
+      "target": "F0011"
+    }
+  },
+  "run_id": "2026-12-25-4457a941",
+  "schema_version": 1,
+  "stages": {
+    "G4": {
+      "attestations": [],
+      "completed_operations": [
+        "kg-compile",
+        "kg-check-drift"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G5": {
+      "attestations": [
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Claude Code recording user approval",
+          "checkpoint_id": "approve-phase-b",
+          "evidence": [
+            {
+              "path": "gate-decisions.md",
+              "sha256": "9bfee7c9df814e474b6d607b3b25287d531a90b9a9e18ddbeb4be22b43da9e95"
+            },
+            {
+              "path": "artifacts/approvals/phase-b-approval.json",
+              "sha256": "e0d206502a128abaecbdabfb22eb6f5366567dcd1204b5676c615ef778f07fb0"
+            }
+          ],
+          "note": "User stated: yes, approve Phase B and record it at G5",
+          "role": "architect",
+          "timestamp": "2026-12-25T19:10:24-05:00"
+        }
+      ],
+      "completed_operations": [
+        "validate-stories",
+        "generate-story-index",
+        "validate-trackers",
+        "kg-write-coverage",
+        "kg-check-drift-exit",
+        "kg-check-reproducible",
+        "validate-templates",
+        "checkpoint:approve-phase-b",
+        "kg-compile-post-approval",
+        "kg-write-coverage-post-approval",
+        "kg-check-reproducible-post-approval",
+        "kg-validate-post-approval",
+        "validate-trackers-post-approval",
+        "approve-plan"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    }
+  }
+}

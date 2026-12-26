@@ -6,14 +6,14 @@ The operator requested a new nebula-agents feature incorporating the SpannerCG-i
 
 ## Status
 
-`draft` — Phase A requirements prepared; explicit requirements approval is pending. Phase B has not started. This base-run-only plan has no feature-completion package, feature latest-run pointer or implementation signoff.
+Phase A requirements approved by the operator on 2026-12-25 (G3). Phase B has not started. This base-run-only plan has no feature-completion package, feature latest-run pointer or implementation signoff.
 
 ## Evidence Index
 
-- `evidence-manifest.json` — draft planning run identity; no claimed assembly-plan acceptance.
+- `evidence-manifest.json` — planning run identity and approval state; no claimed assembly-plan acceptance.
 - `action-context.md` — operator request, scope and assumptions.
 - `artifact-trace.md` — consulted/created artifacts and dependency audit boundary.
-- `gate-decisions.md` — G1/G2 planning decisions; G3 approval remains pending.
+- `gate-decisions.md` — G1/G2 planning decisions; G3 Phase A approval.
 - `commands.log` / `lifecycle-gates.log` — command/gate evidence.
 - `artifacts/test-results/planning-validation.json` — final planning validation results.
 - `artifacts/diffs/changed-files.txt` — planning artifacts authored or regenerated.
@@ -24,4 +24,4 @@ All eight stories passed strict validation. Tracker validation passed with zero 
 
 ## Open Follow-ups
 
-Requirements approval, Phase B architecture, dependency evidence audit and all eight implementation stories are pending. Initial F0010 routing reported stale extraction; raw implementation/contracts were used and no fresh-symbol claim was made. Re-establish freshness under the active workflow before build/trials.
+Phase B architecture, dependency evidence audit and all eight implementation stories are pending. Initial F0010 routing reported stale extraction; raw implementation/contracts were used and no fresh-symbol claim was made. Re-establish freshness under the active workflow before build/trials.

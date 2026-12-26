@@ -9,6 +9,7 @@ This file is the cross-feature sequencing view. Implementation-level detail rema
 | Feature | Status | Execution Plan | Dependency Position |
 |---------|--------|----------------|---------------------|
 | F0001 — Tmux-Native Agent Cockpit | G0 validated; implementation next | [`../features/F0001-tmux-native-agent-cockpit/feature-assembly-plan.md`](../features/F0001-tmux-native-agent-cockpit/feature-assembly-plan.md) | First runtime delivery; establishes the native-session identity and read contracts consumed by F0003 and later F0002. |
+| F0011 — Engineering Intelligence and Context Retrieval | Approved 2026-12-25; implementation not started | [`../features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md`](../features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md) | Extends delivered F0006 and F0010; F0007's open closeout is an accepted risk. |
 
 ## F0010 completed execution
 

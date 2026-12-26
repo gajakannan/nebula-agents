@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "feature_id": "F0011",
+  "run_id": "2026-12-25-d97a13d5",
+  "phase": "A",
+  "decision": "approve",
+  "approver": "operator",
+  "recorded_by": "Claude Code",
+  "recorded_at": "2026-12-25T19:01:51-05:00",
+  "user_statement": "yes, approve Phase A and record it at G3",
+  "confirmed_decisions": [
+    "governed_by references are mandatory; rationale references are informational",
+    "Declining model trials is an acceptable way to close S0007 as inconclusive (S0007 AC11)",
+    "F0007 rollout HOLD and five outstanding role signoffs accepted as a non-blocking risk"
+  ],
+  "not_approved": [
+    "Phase B architecture",
+    "implementation",
+    "model trials or budget",
+    "rollout"
+  ],
+  "validation": "artifacts/test-results/phase-a-approval-validation.json",
+  "documents": {
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md": "5a37a36327e8881a20d428ddfac73e982704aa409b5c21db76d678f8c5c55b1d",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md": "d7083b0b55268be60108c9fc28b08bf922051e033e1eb7a0ef278a8dfe5c094c",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md": "4a33141a023cb2684203d7fb5c244d29359055c16369319a4a346681d64fb334",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md": "3fbfcaae27a896272dc0a11b28cf483995ddedfde7269877088865a7e6bbfae1",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md": "e744aeb5aab1889f6a250a3c18dc155cbbdeb01f1f0e32f90150a032a32acf18",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md": "adc2d4142992e7c42bb76d2ba660b79cc5b883063f2885285358aa51c5354b68",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md": "a43f56563b52b1a27be4b79f74b10e1d1931da0da7104338e7cb3e9b4ec9ee1f",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md": "181789bf77ed004b7b43d5ec9fd093d24ef98bb12f840e69f6f23d045361cf65",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/GETTING-STARTED.md": "31fdc75876257e59309feab77d4fab3bae5a37fc4887e984be82e7db6eb790ae",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md": "d233db0ffa092beccf11ffbf3192c9512e81e5c78d408c200160266946fa8509",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/README.md": "a7bac6d478f65a93c41506459ad1a778f69b19cdcfcc7409c627cc5f77a19176",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/STATUS.md": "7d97a44848341fb39c7bd5231503ba67ca59409a2e8148f1ac02addb3743c8f1",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/acceptance-criteria-checklist.md": "e48358b47d4cbcd6a6de11268c0872872b33d69dd6cc49244ecbe9ef448500dd",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/engineering-plan.md": "ded1444197c0df3c289b3b4e6543aae813b7e47fcdabfbf741c4726b49dee411",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md": "c1de41bcceb81547aae6b659faf8d59b6e32ca823904d682c4b1be0b0729a1c5",
+    "planning-mds/kg-source/features/F0011.yaml": "2514d9e13f46bf86ae556690bb09b6a1d0a5625e14b4ed53edc7d3c0c8fdb5bc"
+  }
+}
