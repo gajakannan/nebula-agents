@@ -118,8 +118,8 @@ capabilities:
       - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0004-evidence-artifact-store-and-retrieval-index.md
   - id: capability:governed-context-exploration
     label: Governed, source-backed context exploration
-    notes: Planned by F0011; not implemented. Opt-in kg_explore returns governing references and verified
-      local source in one bounded packet. Bind its source at F0011 G7.
+    notes: Built by F0011. Opt-in kg_explore returns governing references and verified local source in
+      one bounded packet. Off by default in every checkout.
     related_nodes:
       - adr:011-governed-source-backed-exploration
       - capability:kg-reliability-and-efficient-retrieval

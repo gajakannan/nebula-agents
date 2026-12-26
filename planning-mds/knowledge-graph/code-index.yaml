@@ -61,6 +61,25 @@ node_bindings:
           - engine/tests/integration/test_artifact_index.py
           - engine/tests/security/test_f0003_boundaries.py
           - engine/tests/unit/test_artifact_identity.py
+  - id: capability:governed-context-exploration
+    paths:
+      code:
+        - scripts/kg/evaluation_protocol.py
+        - scripts/kg/exploration_events.py
+        - scripts/kg/explore.py
+        - scripts/kg/index_cache.py
+        - scripts/kg/references.py
+        - scripts/kg/source_snippets.py
+      contracts:
+        - planning-mds/schemas/kg-explore-v1.schema.json
+      tests:
+        - scripts/kg/tests/test_accepted_tasks.py
+        - scripts/kg/tests/test_evaluation_protocol.py
+        - scripts/kg/tests/test_exploration_events.py
+        - scripts/kg/tests/test_explore.py
+        - scripts/kg/tests/test_index_cache.py
+        - scripts/kg/tests/test_references.py
+        - scripts/kg/tests/test_source_snippets.py
   - id: capability:kg-reliability-and-efficient-retrieval
     paths:
       contracts:
