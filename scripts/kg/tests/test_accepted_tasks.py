@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -9,9 +10,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import benchmark
 
 REPO = Path(__file__).resolve().parents[3]
-PROTOCOL_PATH = REPO / "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/s0001/protocol-v1.json"
+PROTOCOL_PATH = Path(__file__).parent / "fixtures/accepted-tasks/protocol-v1.json"
 PROTOCOL = json.loads(PROTOCOL_PATH.read_text())
-SHA = PROTOCOL_PATH.with_suffix(".sha256").read_text().split()[0]
+SHA = hashlib.sha256(PROTOCOL_PATH.read_bytes()).hexdigest()
+FROZEN = REPO / "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/s0001/protocol-v1.sha256"
+
+
+@pytest.mark.skipif(not FROZEN.is_file(), reason="the frozen protocol exists only in nebula-agents")
+def test_the_fixture_is_the_frozen_protocol_and_the_command_accepts_it(monkeypatch, capsys):
+    assert SHA == FROZEN.read_text().split()[0]
+    monkeypatch.setattr(sys, "argv", ["benchmark", "--protocol", str(FROZEN.with_suffix(".json"))])
+    assert benchmark.main() == 0 and json.loads(capsys.readouterr().out) == score(None)
 
 
 def trials(saving=0.4, **changes):
@@ -122,11 +131,9 @@ def test_follow_up_rates_are_per_cohort_and_unobserved_trials_do_not_trigger():
     assert expansion["continuation"]["threshold_met"] and not expansion["call-paths-and-tests"]["threshold_met"]
 
 
-def test_declined_trials_are_recorded_as_not_run(monkeypatch, capsys):
+def test_declined_trials_are_recorded_as_not_run():
     result = score(None)
     assert (result["status"], result["reason"], result["trial_criteria"]) == ("inconclusive", "trials_declined", "not run")
-    monkeypatch.setattr(sys, "argv", ["benchmark", "--protocol", str(PROTOCOL_PATH)])
-    assert benchmark.main() == 0 and json.loads(capsys.readouterr().out) == result
 
 
 def test_an_altered_protocol_is_refused(tmp_path, monkeypatch):

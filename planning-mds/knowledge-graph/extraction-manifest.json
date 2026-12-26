@@ -184,13 +184,13 @@
     "scripts/kg/tests/fixtures/value-benchmark/src/extension.ts": "9b8b9eca31cfa10d27abd8ba4d61446cf826afd77637663f572f0f6c45365149",
     "scripts/kg/tests/fixtures/value-benchmark/src/service.py": "f11cef235b55f266d65dc109c4921527d7579bd94f9af345343792cb30fb8561",
     "scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py": "35bd9065d3d3547705457b4c59ae158c370b58b7e587f62e12fe59df127e40bd",
-    "scripts/kg/tests/test_accepted_tasks.py": "7d5a4abeea15c553200b7f7f1b619817bb26d7c92d879decd24722b5e6fe8234",
+    "scripts/kg/tests/test_accepted_tasks.py": "870f9060d3024d418829ade704b670cf7251f2d55bbb501a595d5d0d8225bdf0",
     "scripts/kg/tests/test_compile.py": "253f02b946645191e0375ca59f6662d494199b9d889e182d1bbafbd15f8a1cea",
     "scripts/kg/tests/test_decompile.py": "74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff",
     "scripts/kg/tests/test_eval_source.py": "697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153",
     "scripts/kg/tests/test_evaluation_protocol.py": "1d2197685229acaca00d70ac0dd59c21d639e8bf386f52973fac214d98bd395a",
     "scripts/kg/tests/test_exploration_events.py": "877fa6669ae8f6b352a96594638acaad31e71bc06844949c2c0bd420c183b801",
-    "scripts/kg/tests/test_explore.py": "cb8b68aaecd4ead2df79d6bc37b5ca9c903828f47bcd6629e312c3e4025b3a98",
+    "scripts/kg/tests/test_explore.py": "7af4e11f1445b28b56183486274547cad2d23fc785adf1c7e834bbc949dc9577",
     "scripts/kg/tests/test_extraction_contract.py": "48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46",
     "scripts/kg/tests/test_f0010_review_fixes.py": "911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e",
     "scripts/kg/tests/test_index_cache.py": "f5002af860ad080d9daf03e2b16f15115fc74614ecb9e214cb1604acbed4dbb0",
@@ -201,7 +201,7 @@
     "scripts/kg/tests/test_portable.py": "f152a771c822dcd11489881a0442e249ab669a8135185d8ae162ce664868100a",
     "scripts/kg/tests/test_real_extractors.py": "3aa6f2e7f672381b3dc655c8ff21138bfead4776331380f77f10415c7750675f",
     "scripts/kg/tests/test_reconciliation.py": "c1370314c04446174e4c6df4bdca593212b429472257ad25034069e3c62bd1a5",
-    "scripts/kg/tests/test_references.py": "fb6a550fc769cbacddf68ca38e3bfa8ee7475b2419554cb47d7babff187222d7",
+    "scripts/kg/tests/test_references.py": "3d2d6025673cd19df27bd80a9713cf210c3e19359c4124bd27ee7e6fc44aace7",
     "scripts/kg/tests/test_reproducibility.py": "37a252ab7404e60a48672b416dfa0e369e3a7a3b70ff60d6b9fa09d7eaf7a2b7",
     "scripts/kg/tests/test_routing.py": "8ea96ba7e449eaa4e5988a2aff5a31f662edbcd59d3183a0091f79699408e68f",
     "scripts/kg/tests/test_shard_validate.py": "a4962b5272b54ba704467cc3dceef80e7298b790e8aa414e251a8cc622f252e1",
@@ -891,7 +891,7 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "fc283c89305702de1b898ce048cbfa1c2ff934d751c817693a9de16342b7b02f",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "855b2638f6b4ea8c3c7595b67a40db8ae99898923ce487b875b9e349a7486654",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",

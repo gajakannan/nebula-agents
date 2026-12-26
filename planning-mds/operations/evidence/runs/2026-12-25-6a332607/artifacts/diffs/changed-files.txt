@@ -108,6 +108,7 @@ scripts/kg/references.py
 scripts/kg/shard_validate.py
 scripts/kg/source_snippets.py
 scripts/kg/symbols.py
+scripts/kg/tests/fixtures/accepted-tasks/protocol-v1.json
 scripts/kg/tests/fixtures/explore/expected.json
 scripts/kg/tests/fixtures/explore/planning-mds/architecture/decisions/ADR-001.md
 scripts/kg/tests/fixtures/explore/planning-mds/architecture/decisions/ADR-002.md

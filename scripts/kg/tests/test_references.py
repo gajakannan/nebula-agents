@@ -229,6 +229,8 @@ def test_source_matching_agrees_with_index_extraction(tmp_path):
 
 def test_f0011_reaches_its_decisions_in_this_repository():
     root = Path(__file__).resolve().parents[3]
+    if not (root / "planning-mds/kg-source/nodes/capabilities/governed-context-exploration.yaml").is_file():
+        pytest.skip("F0011 is another feature in a product repository")
     _, scope, result = R.discover(root, "F0011")
     assert "adr:010-kg-reliability-and-bounded-retrieval" in ids(result.mandatory) and result.verdict == "complete"
     _, scope, result = R.discover(root, None, "scripts/kg/routing.py")

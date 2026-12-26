@@ -6,8 +6,8 @@ summary:
   features_excluded: 6
   features_uncovered: 0
   code_bindings: 15
-  symbol_count: 2887
-  bound_symbol_count: 2887
+  symbol_count: 2888
+  bound_symbol_count: 2888
   decision_count: 0
   why_count: 0
 coverage:
@@ -178,7 +178,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: c064a1cc89d04fa4
-      hotspot_rank: 8
+      hotspot_rank: 9
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -190,7 +190,7 @@ freshness:
       source_count: 2
       last_modified: '2026-09-28'
       source_hash: 58616ae6ad36ebf2
-      hotspot_rank: 12
+      hotspot_rank: 13
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -202,7 +202,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: c9682de4076d2b9d
-      hotspot_rank: 10
+      hotspot_rank: 11
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -214,15 +214,20 @@ freshness:
       source_count: 2
       last_modified: '2026-12-26'
       source_hash: c3b63f7a18091e04
+      hotspot_rank: 4
+      hotspot_score: 0.01
+      primary_owner: gajapathi.kannan@live.com
+      primary_owner_pct: 100
+      bus_factor_flag: true
     capability:kg-reliability-and-efficient-retrieval:
       source_paths:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-17'
+      last_modified: '2026-12-25'
       source_hash: 44873ddb66c56f6a
       hotspot_rank: 2
-      hotspot_score: 0.09
+      hotspot_score: 0.06
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -233,7 +238,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-29'
       source_hash: b7c7bd47f37c992c
-      hotspot_rank: 4
+      hotspot_rank: 5
       hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -245,7 +250,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-29'
       source_hash: 152c8cf7958f1661
-      hotspot_rank: 11
+      hotspot_rank: 12
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -257,7 +262,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: 05790bee4cbeafee
-      hotspot_rank: 13
+      hotspot_rank: 14
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -269,7 +274,7 @@ freshness:
       last_modified: '2026-09-28'
       source_hash: ff24b5a6e5b00d61
       hotspot_rank: 3
-      hotspot_score: 0.04
+      hotspot_score: 0.03
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -281,7 +286,7 @@ freshness:
       source_count: 3
       last_modified: '2026-08-30'
       source_hash: 001d544da3271fdd
-      hotspot_rank: 14
+      hotspot_rank: 15
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -293,7 +298,7 @@ freshness:
       source_count: 2
       last_modified: '2026-09-28'
       source_hash: 8575e85ad8fb74e6
-      hotspot_rank: 9
+      hotspot_rank: 10
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -306,8 +311,8 @@ freshness:
       source_count: 3
       last_modified: '2026-08-30'
       source_hash: 80181e2c1b3efa6c
-      hotspot_rank: 6
-      hotspot_score: 0.01
+      hotspot_rank: 7
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -318,7 +323,7 @@ freshness:
       source_count: 2
       last_modified: '2026-08-30'
       source_hash: 740143e3f5add80e
-      hotspot_rank: 7
+      hotspot_rank: 8
       hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -330,7 +335,7 @@ freshness:
       source_count: 2
       last_modified: '2026-09-28'
       source_hash: 97f51f1ed7d75c61
-      hotspot_rank: 5
+      hotspot_rank: 6
       hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
@@ -987,7 +992,7 @@ freshness:
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
       source_count: 147
       last_modified: '2026-12-26'
-      source_hash: fff2964698d794e3
+      source_hash: 21096ab51ea9b525
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -1043,7 +1048,7 @@ freshness:
       - scripts/kg/tests/test_source_snippets.py
       source_count: 14
       last_modified: '2026-12-26'
-      source_hash: 2b5ed4ae91558f21
+      source_hash: 92e3bf402b28e772
     capability:kg-reliability-and-efficient-retrieval:
       source_paths:
       - agents/actions/spec/feature.yaml
@@ -1198,10 +1203,10 @@ freshness:
       last_modified: '2026-09-29'
       source_hash: 81a3fddbcf713226
 symbols:
-  symbol_count: 2887
-  bound_symbol_count: 2887
+  symbol_count: 2888
+  bound_symbol_count: 2888
   by_language:
-    python: 2858
+    python: 2859
     csharp: 28
     typescript: 1
 decisions:

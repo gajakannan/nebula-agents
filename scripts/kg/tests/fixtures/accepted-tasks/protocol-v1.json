@@ -1,0 +1,426 @@
+{
+  "acceptance": {
+    "change": "The hidden test and the listed regression tests pass in the finished workspace, and the diff stays within the task.",
+    "comprehension": "answer.json matches every field in the answer key (evaluation_protocol.score)."
+  },
+  "arms": {
+    "f0010": "Pinned snapshot with a freshly regenerated index; F0010 lookup, hint and blast; kg_explore absent or disabled.",
+    "f0011": "The same workspace, plus the candidate kg_explore run from a read-only checkout outside it and enabled for it. F0010 tools stay available."
+  },
+  "authorization": {
+    "audit_reference": "feature-assembly-plan.md Step 1 and F0011-S0007 AC11",
+    "effect": "Without it, model economics are inconclusive; offline cases still run.",
+    "model_trials": "not authorized"
+  },
+  "cache_regime": {
+    "primary": "Fresh session, freshly regenerated index, empty kg_explore cache. Provider prompt-cache reads are reported as their own token category.",
+    "secondary": "Stale-index behaviour is tested offline by the drift cases, not by paid trials."
+  },
+  "cohorts": {
+    "feature-first": {
+      "starts_with": "feature or story ID and task text only",
+      "tasks": [
+        "FF-1",
+        "FF-2",
+        "FF-3"
+      ]
+    },
+    "known-source": {
+      "starts_with": "exact symbol or path range, optionally with a feature or story",
+      "tasks": [
+        "KS-1",
+        "KS-2",
+        "KS-3"
+      ]
+    }
+  },
+  "economics": {
+    "not_evidence": [
+      "the pilot alone",
+      "closed-window estimates",
+      "characters divided by four"
+    ],
+    "tokens": "uncached input + cache reads + cache writes + output. Categories are also reported separately, and reasoning tokens are not added again when the vendor includes them in output.",
+    "tokens_per_accepted_task": "Total tokens of every attempt in the arm, including failures, retries, fallback and repair, divided by accepted trials.",
+    "zero_accepted": "undefined (null)"
+  },
+  "files": {
+    "answer-key.json": "97905be05659c203d059157801f4c69c42839a93b82996704a143134175d3a20",
+    "baseline-manifest.json": "7305721613c4dc7bf22b52f853779dc84c7c04f28a8cac82f2a0d1315796773f",
+    "hidden-tests/test_ff3_jwt_redaction.py": "b008d55ba848312e5029e27aa83efb7b359776ff067d14b5db87f13c6f0941ea",
+    "hidden-tests/test_ks3_jsx_tests.py": "5e44463700503dca4c023c5283c90da240092281aa65c73d582bc4f6a8b4ebc8",
+    "regeneration-timing.json": "fa07e5aaf4c61d4dd2547886c08ae63bab1af22c013b479387f9b170ef8791fb",
+    "tasks.json": "88b882b95236aae36c1d913847b36f0f6b662ebdcb887a9a7954bf13bb6861bd"
+  },
+  "follow_up_classes": {
+    "call-path-or-test-need": "needs a caller, callee or test",
+    "expected-source-selection": "feature-first choice of a routed file",
+    "omitted-source": "content dropped by the budget",
+    "required-document-read": "opening a returned governing document",
+    "scope-resolution": "choosing among reported scopes",
+    "stale-or-untrusted": "evidence refused or labeled stale",
+    "unknown": "anything else, including shell commands that cannot be parsed; reported, and never a trigger"
+  },
+  "limits": {
+    "basis": "The slowest measured full regeneration was 17.5 s (insurance-crm, cold), so 60 s leaves more than three times that. Reading and hashing authored shards took at most 0.33 s, against a 3 s limit covering two drift passes and validation. All assembly-plan defaults are confirmed unchanged.",
+    "cached_generations": 2,
+    "diagnostics": 8,
+    "follow_ups": 8,
+    "items": 100,
+    "message_characters": 300,
+    "omissions": 8,
+    "reference_resolution_seconds": 3,
+    "refresh_seconds_including_lock_wait": 60,
+    "response_bytes": 16384,
+    "source_file_bytes": 2097152
+  },
+  "measurement_scope": "From the first scoped request through independent acceptance: document reads, routing, searches, source selection, later retrieval, raw reads, retries and repairs. A returned file list alone is not acceptance.",
+  "s0005_trigger": {
+    "also_requires": "a recorded operator decision",
+    "capabilities": {
+      "call-paths-and-tests": [
+        "call-path-or-test-need"
+      ],
+      "continuation": [
+        "omitted-source"
+      ]
+    },
+    "denominator": "candidate-arm trials in one cohort (9 in the pilot, so at least 2 trials)",
+    "threshold": 0.2
+  },
+  "sampling": {
+    "confirmatory": "For each cohort, pairs = ceil(((1.96 + 0.84) * s / ln(1/0.8))^2), where s is the pilot standard deviation of the paired log token ratio; never fewer than 9, spread evenly across tasks. Record the number in an amendment before the first confirmatory trial. Pilot trials are not reused.",
+    "pilot_pairs_per_cohort": 9,
+    "pilot_pairs_per_task": 3,
+    "pilot_trials": 36
+  },
+  "schedule": [
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 1,
+      "task": "FF-1",
+      "trial": "FF-1-P1-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 1,
+      "task": "FF-1",
+      "trial": "FF-1-P1-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 2,
+      "task": "FF-1",
+      "trial": "FF-1-P2-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 2,
+      "task": "FF-1",
+      "trial": "FF-1-P2-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 3,
+      "task": "FF-1",
+      "trial": "FF-1-P3-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 3,
+      "task": "FF-1",
+      "trial": "FF-1-P3-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 1,
+      "task": "FF-2",
+      "trial": "FF-2-P1-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 1,
+      "task": "FF-2",
+      "trial": "FF-2-P1-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 2,
+      "task": "FF-2",
+      "trial": "FF-2-P2-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 2,
+      "task": "FF-2",
+      "trial": "FF-2-P2-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 3,
+      "task": "FF-2",
+      "trial": "FF-2-P3-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 3,
+      "task": "FF-2",
+      "trial": "FF-2-P3-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 1,
+      "task": "FF-3",
+      "trial": "FF-3-P1-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 1,
+      "task": "FF-3",
+      "trial": "FF-3-P1-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 2,
+      "task": "FF-3",
+      "trial": "FF-3-P2-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 2,
+      "task": "FF-3",
+      "trial": "FF-3-P2-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "feature-first",
+      "order": 1,
+      "pair": 3,
+      "task": "FF-3",
+      "trial": "FF-3-P3-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "feature-first",
+      "order": 2,
+      "pair": 3,
+      "task": "FF-3",
+      "trial": "FF-3-P3-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 1,
+      "task": "KS-1",
+      "trial": "KS-1-P1-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 1,
+      "task": "KS-1",
+      "trial": "KS-1-P1-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 2,
+      "task": "KS-1",
+      "trial": "KS-1-P2-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 2,
+      "task": "KS-1",
+      "trial": "KS-1-P2-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 3,
+      "task": "KS-1",
+      "trial": "KS-1-P3-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 3,
+      "task": "KS-1",
+      "trial": "KS-1-P3-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 1,
+      "task": "KS-2",
+      "trial": "KS-2-P1-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 1,
+      "task": "KS-2",
+      "trial": "KS-2-P1-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 2,
+      "task": "KS-2",
+      "trial": "KS-2-P2-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 2,
+      "task": "KS-2",
+      "trial": "KS-2-P2-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 3,
+      "task": "KS-2",
+      "trial": "KS-2-P3-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 3,
+      "task": "KS-2",
+      "trial": "KS-2-P3-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 1,
+      "task": "KS-3",
+      "trial": "KS-3-P1-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 1,
+      "task": "KS-3",
+      "trial": "KS-3-P1-f0011"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 2,
+      "task": "KS-3",
+      "trial": "KS-3-P2-f0011"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 2,
+      "task": "KS-3",
+      "trial": "KS-3-P2-f0010"
+    },
+    {
+      "arm": "f0010",
+      "cohort": "known-source",
+      "order": 1,
+      "pair": 3,
+      "task": "KS-3",
+      "trial": "KS-3-P3-f0010"
+    },
+    {
+      "arm": "f0011",
+      "cohort": "known-source",
+      "order": 2,
+      "pair": 3,
+      "task": "KS-3",
+      "trial": "KS-3-P3-f0011"
+    }
+  ],
+  "session_rules": [
+    "One dedicated session per trial, with no other work in it; its subagent sessions count toward it.",
+    "Cost is the measured total of those sessions.",
+    "A shared, missing or incomplete session is rejected from measured economics and reported as rejected.",
+    "Unknown attribution is null, never zero."
+  ],
+  "status": "frozen offline; no model trial is authorized",
+  "stopping": {
+    "max_attempts_per_trial": 2,
+    "max_output_tokens_per_attempt": 60000,
+    "max_wall_minutes_per_attempt": 30,
+    "pilot_ends": "After all 36 scheduled trials. Stop early only if a response reports a complete reference verdict that omits a mandatory reference; that is a quality failure, not missing data.",
+    "rule": "An attempt ends when the agent says it is done or a cap is reached. One retry is allowed after a failed acceptance check, in the same session, told only that acceptance failed. Both attempts count toward cost."
+  },
+  "supersedes": null,
+  "thresholds": {
+    "economics": {
+      "rule": "Per cohort: tokens per accepted task at least 20% lower than f0010, with a two-sided 95% interval on the mean paired log ratio that excludes zero. Both cohorts must pass for default promotion.",
+      "smallest_effect_of_interest": 0.2
+    },
+    "quality": {
+      "accepted_rate": "In each cohort, f0011 accepts at least as many trials as f0010.",
+      "mandatory_references": "Zero complete verdicts that miss a mandatory reference; 100% recall or an explicit blocked result on every offline case.",
+      "stale_source": "Zero stale ranges returned as current."
+    }
+  },
+  "trial_settings": {
+    "harness": null,
+    "model": null,
+    "reasoning_effort": null,
+    "rule": "Must be pinned by an amendment and be identical in both arms."
+  },
+  "version": 1,
+  "workspace": [
+    "Export each snapshot with git archive into a new directory and commit it as a single-commit repository, so later history, this evidence folder and the answer key are unreachable.",
+    "Regenerate the index and commit it before the session starts, then use the same prepared workspace bytes for both arms of a pair.",
+    "Both arms get the same prompt, permissions, documents and snapshot. The only difference is kg_explore and one sentence saying it exists.",
+    "A trial that reads outside its workspace or the candidate tool checkout is rejected."
+  ]
+}

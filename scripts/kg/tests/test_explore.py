@@ -364,7 +364,9 @@ def test_a_request_writes_only_local_state(product):
 
 
 def test_the_installed_schema_is_the_approved_contract():
-    approved = next((REPO / "planning-mds/features").rglob("contracts/kg-explore-v1.schema.json"))
+    approved = next((REPO / "planning-mds/features").rglob("contracts/kg-explore-v1.schema.json"), None)
+    if approved is None:
+        pytest.skip("the approved contract exists only in nebula-agents")
     assert json.loads(approved.read_text()) == SCHEMA
 
 

@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-26T01:37:34+00:00'
+generated_at: '2026-12-26T02:15:33+00:00'
 summary:
-  total_symbols: 2887
+  total_symbols: 2888
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -62,13 +62,13 @@ summary:
     scripts/kg/tests/fixtures/value-benchmark/src/extension.py: 74b8dcb9e594e11584771a6b9cac33830d431e42243ed7a3b3cf7c8be2e4f790
     scripts/kg/tests/fixtures/value-benchmark/src/service.py: f11cef235b55f266d65dc109c4921527d7579bd94f9af345343792cb30fb8561
     scripts/kg/tests/fixtures/value-benchmark/src/unmapped.py: 35bd9065d3d3547705457b4c59ae158c370b58b7e587f62e12fe59df127e40bd
-    scripts/kg/tests/test_accepted_tasks.py: 7d5a4abeea15c553200b7f7f1b619817bb26d7c92d879decd24722b5e6fe8234
+    scripts/kg/tests/test_accepted_tasks.py: 870f9060d3024d418829ade704b670cf7251f2d55bbb501a595d5d0d8225bdf0
     scripts/kg/tests/test_compile.py: 253f02b946645191e0375ca59f6662d494199b9d889e182d1bbafbd15f8a1cea
     scripts/kg/tests/test_decompile.py: 74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff
     scripts/kg/tests/test_eval_source.py: 697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153
     scripts/kg/tests/test_evaluation_protocol.py: 1d2197685229acaca00d70ac0dd59c21d639e8bf386f52973fac214d98bd395a
     scripts/kg/tests/test_exploration_events.py: 877fa6669ae8f6b352a96594638acaad31e71bc06844949c2c0bd420c183b801
-    scripts/kg/tests/test_explore.py: cb8b68aaecd4ead2df79d6bc37b5ca9c903828f47bcd6629e312c3e4025b3a98
+    scripts/kg/tests/test_explore.py: 7af4e11f1445b28b56183486274547cad2d23fc785adf1c7e834bbc949dc9577
     scripts/kg/tests/test_extraction_contract.py: 48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46
     scripts/kg/tests/test_f0010_review_fixes.py: 911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e
     scripts/kg/tests/test_index_cache.py: f5002af860ad080d9daf03e2b16f15115fc74614ecb9e214cb1604acbed4dbb0
@@ -79,7 +79,7 @@ summary:
     scripts/kg/tests/test_portable.py: f152a771c822dcd11489881a0442e249ab669a8135185d8ae162ce664868100a
     scripts/kg/tests/test_real_extractors.py: 3aa6f2e7f672381b3dc655c8ff21138bfead4776331380f77f10415c7750675f
     scripts/kg/tests/test_reconciliation.py: c1370314c04446174e4c6df4bdca593212b429472257ad25034069e3c62bd1a5
-    scripts/kg/tests/test_references.py: fb6a550fc769cbacddf68ca38e3bfa8ee7475b2419554cb47d7babff187222d7
+    scripts/kg/tests/test_references.py: 3d2d6025673cd19df27bd80a9713cf210c3e19359c4124bd27ee7e6fc44aace7
     scripts/kg/tests/test_reproducibility.py: 37a252ab7404e60a48672b416dfa0e369e3a7a3b70ff60d6b9fa09d7eaf7a2b7
     scripts/kg/tests/test_routing.py: 8ea96ba7e449eaa4e5988a2aff5a31f662edbcd59d3183a0091f79699408e68f
     scripts/kg/tests/test_shard_validate.py: a4962b5272b54ba704467cc3dceef80e7298b790e8aa414e251a8cc622f252e1
@@ -365,7 +365,7 @@ symbols:
   end_line: 279
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -602,7 +602,7 @@ symbols:
   end_line: 527
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -801,7 +801,7 @@ symbols:
   end_line: 292
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -1015,7 +1015,7 @@ symbols:
   end_line: 426
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -1499,7 +1499,7 @@ symbols:
   end_line: 344
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -1638,7 +1638,7 @@ symbols:
   end_line: 201
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -1805,7 +1805,7 @@ symbols:
   end_line: 342
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -1988,7 +1988,7 @@ symbols:
   end_line: 271
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -2156,7 +2156,7 @@ symbols:
   end_line: 436
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -2525,7 +2525,7 @@ symbols:
   end_line: 419
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -2726,7 +2726,7 @@ symbols:
   end_line: 216
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -2797,6 +2797,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-missing-trials-and-small-savings-prove-nothing
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-one-cohort-losing-quality-regresses-the-whole-result
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-records-that-break-the-protocol-are-rejected
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-unknown-tokens-stay-unknown-while-the-outcome-counts
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-zero-accepted-is-undefined
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-scoring-is-strict-about-types-and-ignores-list-order
@@ -2995,7 +2996,7 @@ symbols:
   end_line: 223
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -3360,7 +3361,7 @@ symbols:
   end_line: 595
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -4164,7 +4165,7 @@ symbols:
   end_line: 389
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -4294,7 +4295,7 @@ symbols:
   end_line: 288
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -5800,7 +5801,7 @@ symbols:
   end_line: 447
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -6288,7 +6289,7 @@ symbols:
   end_line: 993
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -7079,7 +7080,7 @@ symbols:
   end_line: 863
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -7383,7 +7384,7 @@ symbols:
   end_line: 261
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -7481,7 +7482,7 @@ symbols:
   end_line: 69
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -8103,7 +8104,7 @@ symbols:
   end_line: 239
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -8760,7 +8761,7 @@ symbols:
   end_line: 185
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -9031,7 +9032,7 @@ symbols:
   end_line: 581
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -9615,7 +9616,7 @@ symbols:
   end_line: 395
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -10521,7 +10522,7 @@ symbols:
   end_line: 1697
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -10880,7 +10881,7 @@ symbols:
   end_line: 70
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -10946,11 +10947,11 @@ symbols:
   kind: function
   name: pick
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 29
+  line: 38
   signature: def pick(rows, cohort, arm)
   visibility: public
   language: python
-  end_line: 30
+  end_line: 39
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-failed-and-blocked-attempts-keep-their-cost
@@ -10965,11 +10966,11 @@ symbols:
   kind: function
   name: score
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 33
+  line: 42
   signature: def score(rows)
   visibility: public
   language: python
-  end_line: 34
+  end_line: 43
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-a-clean-saving-is-promising-but-never-measured
@@ -10979,6 +10980,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-missing-trials-and-small-savings-prove-nothing
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-one-cohort-losing-quality-regresses-the-whole-result
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-records-that-break-the-protocol-are-rejected
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-unknown-tokens-stay-unknown-while-the-outcome-counts
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-zero-accepted-is-undefined
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-scoring-is-strict-about-types-and-ignores-list-order
@@ -10989,11 +10991,11 @@ symbols:
   kind: function
   name: test_a_clean_saving_is_promising_but_never_measured
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 37
+  line: 46
   signature: def test_a_clean_saving_is_promising_but_never_measured()
   visibility: public
   language: python
-  end_line: 43
+  end_line: 52
   is_test: true
   callers: []
   callees:
@@ -11005,11 +11007,11 @@ symbols:
   kind: function
   name: test_an_altered_protocol_is_refused
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 132
+  line: 139
   signature: def test_an_altered_protocol_is_refused(tmp_path, monkeypatch)
   visibility: public
   language: python
-  end_line: 139
+  end_line: 146
   is_test: true
   callers: []
   callees:
@@ -11047,11 +11049,111 @@ symbols:
   kind: function
   name: test_declined_trials_are_recorded_as_not_run
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 125
-  signature: def test_declined_trials_are_recorded_as_not_run(monkeypatch, capsys)
+  line: 134
+  signature: def test_declined_trials_are_recorded_as_not_run()
   visibility: public
   language: python
-  end_line: 129
+  end_line: 136
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
+- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-failed-and-blocked-attempts-keep-their-cost
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_failed_and_blocked_attempts_keep_their_cost
+  file: scripts/kg/tests/test_accepted_tasks.py
+  line: 55
+  signature: def test_failed_and_blocked_attempts_keep_their_cost()
+  visibility: public
+  language: python
+  end_line: 62
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
+- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-follow-up-rates-are-per-cohort-and-unobserved-trials-do-not-trigger
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_follow_up_rates_are_per_cohort_and_unobserved_trials_do_not_trigger
+  file: scripts/kg/tests/test_accepted_tasks.py
+  line: 120
+  signature: def test_follow_up_rates_are_per_cohort_and_unobserved_trials_do_not_trigger()
+  visibility: public
+  language: python
+  end_line: 131
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
+- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-missing-trials-and-small-savings-prove-nothing
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_missing_trials_and_small_savings_prove_nothing
+  file: scripts/kg/tests/test_accepted_tasks.py
+  line: 94
+  signature: def test_missing_trials_and_small_savings_prove_nothing()
+  visibility: public
+  language: python
+  end_line: 99
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
+- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-one-cohort-losing-quality-regresses-the-whole-result
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_one_cohort_losing_quality_regresses_the_whole_result
+  file: scripts/kg/tests/test_accepted_tasks.py
+  line: 83
+  signature: def test_one_cohort_losing_quality_regresses_the_whole_result()
+  visibility: public
+  language: python
+  end_line: 91
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
+- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-records-that-break-the-protocol-are-rejected
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_records_that_break_the_protocol_are_rejected
+  file: scripts/kg/tests/test_accepted_tasks.py
+  line: 107
+  signature: def test_records_that_break_the_protocol_are_rejected(change)
+  visibility: public
+  language: python
+  end_line: 117
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
+- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_the_fixture_is_the_frozen_protocol_and_the_command_accepts_it
+  file: scripts/kg/tests/test_accepted_tasks.py
+  line: 20
+  signature: def test_the_fixture_is_the_frozen_protocol_and_the_command_accepts_it(monkeypatch,
+    capsys)
+  visibility: public
+  language: python
+  end_line: 23
   is_test: true
   callers: []
   callees:
@@ -11086,100 +11188,16 @@ symbols:
   - symbol:capability-compiled-kg-projection:tracker-gen.main
   - symbol:capability-compiled-kg-projection:validate.main
   - symbol:capability-compiled-kg-projection:workstate.main
-- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-failed-and-blocked-attempts-keep-their-cost
-  node: capability:compiled-kg-projection
-  kind: function
-  name: test_failed_and_blocked_attempts_keep_their_cost
-  file: scripts/kg/tests/test_accepted_tasks.py
-  line: 46
-  signature: def test_failed_and_blocked_attempts_keep_their_cost()
-  visibility: public
-  language: python
-  end_line: 53
-  is_test: true
-  callers: []
-  callees:
-  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
-- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-follow-up-rates-are-per-cohort-and-unobserved-trials-do-not-trigger
-  node: capability:compiled-kg-projection
-  kind: function
-  name: test_follow_up_rates_are_per_cohort_and_unobserved_trials_do_not_trigger
-  file: scripts/kg/tests/test_accepted_tasks.py
-  line: 111
-  signature: def test_follow_up_rates_are_per_cohort_and_unobserved_trials_do_not_trigger()
-  visibility: public
-  language: python
-  end_line: 122
-  is_test: true
-  callers: []
-  callees:
-  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
-- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-missing-trials-and-small-savings-prove-nothing
-  node: capability:compiled-kg-projection
-  kind: function
-  name: test_missing_trials_and_small_savings_prove_nothing
-  file: scripts/kg/tests/test_accepted_tasks.py
-  line: 85
-  signature: def test_missing_trials_and_small_savings_prove_nothing()
-  visibility: public
-  language: python
-  end_line: 90
-  is_test: true
-  callers: []
-  callees:
-  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
-- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-one-cohort-losing-quality-regresses-the-whole-result
-  node: capability:compiled-kg-projection
-  kind: function
-  name: test_one_cohort_losing_quality_regresses_the_whole_result
-  file: scripts/kg/tests/test_accepted_tasks.py
-  line: 74
-  signature: def test_one_cohort_losing_quality_regresses_the_whole_result()
-  visibility: public
-  language: python
-  end_line: 82
-  is_test: true
-  callers: []
-  callees:
-  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.pick
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
-- id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-records-that-break-the-protocol-are-rejected
-  node: capability:compiled-kg-projection
-  kind: function
-  name: test_records_that_break_the_protocol_are_rejected
-  file: scripts/kg/tests/test_accepted_tasks.py
-  line: 98
-  signature: def test_records_that_break_the_protocol_are_rejected(change)
-  visibility: public
-  language: python
-  end_line: 108
-  is_test: true
-  callers: []
-  callees:
-  - symbol:capability-compiled-kg-projection:evaluation-protocol.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.score
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.trials
 - id: symbol:capability-compiled-kg-projection:test-accepted-tasks.test-unknown-tokens-stay-unknown-while-the-outcome-counts
   node: capability:compiled-kg-projection
   kind: function
   name: test_unknown_tokens_stay_unknown_while_the_outcome_counts
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 66
+  line: 75
   signature: def test_unknown_tokens_stay_unknown_while_the_outcome_counts(tokens)
   visibility: public
   language: python
-  end_line: 71
+  end_line: 80
   is_test: true
   callers: []
   callees:
@@ -11192,11 +11210,11 @@ symbols:
   kind: function
   name: test_zero_accepted_is_undefined
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 56
+  line: 65
   signature: def test_zero_accepted_is_undefined()
   visibility: public
   language: python
-  end_line: 62
+  end_line: 71
   is_test: true
   callers: []
   callees:
@@ -11209,11 +11227,11 @@ symbols:
   kind: function
   name: trials
   file: scripts/kg/tests/test_accepted_tasks.py
-  line: 17
+  line: 26
   signature: def trials(saving=0.4, **changes)
   visibility: public
   language: python
-  end_line: 26
+  end_line: 35
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-a-clean-saving-is-promising-but-never-measured
@@ -12463,11 +12481,11 @@ symbols:
   kind: function
   name: call
   file: scripts/kg/tests/test_explore.py
-  line: 387
+  line: 389
   signature: def call(**arguments)
   visibility: public
   language: python
-  end_line: 388
+  end_line: 390
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-explore.test-a-product-without-shard-schemas-is-blocked-and-the-server-survives
@@ -12506,11 +12524,11 @@ symbols:
   kind: function
   name: cli
   file: scripts/kg/tests/test_explore.py
-  line: 373
+  line: 375
   signature: def cli(root, *args, cwd=None, env=None)
   visibility: public
   language: python
-  end_line: 376
+  end_line: 378
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-explore.test-another-product-is-never-selected-by-accident
@@ -12699,11 +12717,11 @@ symbols:
   kind: function
   name: mcp
   file: scripts/kg/tests/test_explore.py
-  line: 379
+  line: 381
   signature: def mcp(root, *messages)
   visibility: public
   language: python
-  end_line: 384
+  end_line: 386
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-explore.test-a-product-without-shard-schemas-is-blocked-and-the-server-survives
@@ -12776,11 +12794,11 @@ symbols:
   kind: function
   name: test_a_product_without_shard_schemas_is_blocked_and_the_server_survives
   file: scripts/kg/tests/test_explore.py
-  line: 444
+  line: 446
   signature: def test_a_product_without_shard_schemas_is_blocked_and_the_server_survives(product)
   visibility: public
   language: python
-  end_line: 449
+  end_line: 451
   is_test: true
   callers: []
   callees:
@@ -12794,11 +12812,11 @@ symbols:
   kind: function
   name: test_a_redirected_setting_means_disabled
   file: scripts/kg/tests/test_explore.py
-  line: 430
+  line: 432
   signature: def test_a_redirected_setting_means_disabled(product, tmp_path)
   visibility: public
   language: python
-  end_line: 433
+  end_line: 435
   is_test: true
   callers: []
   callees:
@@ -12897,11 +12915,11 @@ symbols:
   kind: function
   name: test_another_product_is_never_selected_by_accident
   file: scripts/kg/tests/test_explore.py
-  line: 436
+  line: 438
   signature: def test_another_product_is_never_selected_by_accident(product, tmp_path)
   visibility: public
   language: python
-  end_line: 441
+  end_line: 443
   is_test: true
   callers: []
   callees:
@@ -12911,11 +12929,11 @@ symbols:
   kind: function
   name: test_any_doubtful_setting_means_disabled
   file: scripts/kg/tests/test_explore.py
-  line: 425
+  line: 427
   signature: def test_any_doubtful_setting_means_disabled(product, text)
   visibility: public
   language: python
-  end_line: 427
+  end_line: 429
   is_test: true
   callers: []
   callees:
@@ -12925,11 +12943,11 @@ symbols:
   kind: function
   name: test_bad_command_lines_use_the_contract_error
   file: scripts/kg/tests/test_explore.py
-  line: 461
+  line: 463
   signature: def test_bad_command_lines_use_the_contract_error(product)
   visibility: public
   language: python
-  end_line: 464
+  end_line: 466
   is_test: true
   callers: []
   callees:
@@ -12957,11 +12975,11 @@ symbols:
   kind: function
   name: test_cli_and_mcp_answer_identically
   file: scripts/kg/tests/test_explore.py
-  line: 391
+  line: 393
   signature: def test_cli_and_mcp_answer_identically(product)
   visibility: public
   language: python
-  end_line: 407
+  end_line: 409
   is_test: true
   callers: []
   callees:
@@ -12990,11 +13008,11 @@ symbols:
   kind: function
   name: test_existing_tools_are_unchanged
   file: scripts/kg/tests/test_explore.py
-  line: 467
+  line: 469
   signature: def test_existing_tools_are_unchanged()
   visibility: public
   language: python
-  end_line: 468
+  end_line: 470
   is_test: true
   callers: []
   callees: []
@@ -13111,11 +13129,11 @@ symbols:
   kind: function
   name: test_product_root_selects_that_products_own_rules
   file: scripts/kg/tests/test_explore.py
-  line: 452
+  line: 454
   signature: def test_product_root_selects_that_products_own_rules(product)
   visibility: public
   language: python
-  end_line: 458
+  end_line: 460
   is_test: true
   callers: []
   callees:
@@ -13227,7 +13245,7 @@ symbols:
   signature: def test_the_installed_schema_is_the_approved_contract()
   visibility: public
   language: python
-  end_line: 368
+  end_line: 370
   is_test: true
   callers: []
   callees: []
@@ -13268,11 +13286,11 @@ symbols:
   kind: function
   name: test_the_tool_exists_only_while_opted_in
   file: scripts/kg/tests/test_explore.py
-  line: 410
+  line: 412
   signature: def test_the_tool_exists_only_while_opted_in(product)
   visibility: public
   language: python
-  end_line: 420
+  end_line: 422
   is_test: true
   callers: []
   callees:
@@ -16274,7 +16292,7 @@ symbols:
   signature: def test_f0011_reaches_its_decisions_in_this_repository()
   visibility: public
   language: python
-  end_line: 235
+  end_line: 237
   is_test: true
   callers: []
   callees:
@@ -16286,11 +16304,11 @@ symbols:
   kind: function
   name: test_ignored_governing_documents_are_not_read
   file: scripts/kg/tests/test_references.py
-  line: 244
+  line: 246
   signature: def test_ignored_governing_documents_are_not_read(product, ignore)
   visibility: public
   language: python
-  end_line: 247
+  end_line: 249
   is_test: true
   callers: []
   callees:
@@ -16432,11 +16450,11 @@ symbols:
   kind: function
   name: test_scope_or_source_is_required
   file: scripts/kg/tests/test_references.py
-  line: 238
+  line: 240
   signature: def test_scope_or_source_is_required(product)
   visibility: public
   language: python
-  end_line: 240
+  end_line: 242
   is_test: true
   callers: []
   callees:
@@ -18396,7 +18414,7 @@ symbols:
   end_line: 220
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -19058,7 +19076,7 @@ symbols:
   end_line: 1382
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
@@ -19858,7 +19876,7 @@ symbols:
   end_line: 577
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
-  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
+  - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
   - symbol:capability-compiled-kg-projection:test-compile.test-all-or-nothing-writes-nothing-on-error
   - symbol:capability-compiled-kg-projection:test-compile.test-empty-source-is-noop
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback

@@ -33,6 +33,8 @@ artifacts/test-results/g2-host1.txt; g2-host2.txt; g2-host3.txt; g2-agents.txt; 
 - The first dynamic security run found that a JSON message that is not an object ended the MCP server for every tool. The defect predates F0011. It is fixed, with seven regression cases. Three other probes expected an error where the tool correctly returns `partial` without source; those probes were corrected.
 - The S0004 scoring and S0008 rehearsal ran before that MCP fix. The scoring uses the CLI only, and the fix does not change valid MCP messages.
 
+- After G2, a trial adoption in insurance-crm and insurance-brain showed that four tests depend on files or features that exist only in nebula-agents. The protocol is now a test fixture, checked against the frozen copy here, and the other framework-only checks skip in a product. This adds one test: 551 passed, 1 skipped.
+
 ## AC Coverage Result
 
 S0001–S0004 and S0006 criteria have passing automated evidence. S0007 AC02, AC03, AC05 and AC06 are tested offline; AC01, AC04, AC07 and AC10 need trials and are not run. S0008 AC01 is rehearsed; AC03 needs an operator decision. S0005 is not started.
