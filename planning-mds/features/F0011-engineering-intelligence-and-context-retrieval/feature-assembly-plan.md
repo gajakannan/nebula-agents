@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-25
 **Author:** Architect role
-**Status:** Approved 2026-12-25. Nothing here is implemented.
+**Status:** Approved 2026-12-25. Implemented through S0006 in run `2026-12-25-6a332607`; amendments are marked below.
 
 ## Overview
 
@@ -44,6 +44,7 @@ S0002 and S0003 may proceed in parallel after step 1.
 
 | New file | Responsibility | Story |
 |----------|----------------|-------|
+| `scripts/kg/evaluation_protocol.py`, `tests/test_evaluation_protocol.py` | Freeze, verify and leak-check the S0001 protocol; summarize observed retrieval usage. Added at G0 of run `2026-12-25-6a332607`: the approved table had no home for S0001's offline command | S0001 |
 | `scripts/kg/references.py` | Authored snapshot, scope resolution, reference tiers | S0002 |
 | `scripts/kg/source_snippets.py` | Path authorization, verified reads, line slicing | S0003 |
 | `scripts/kg/index_cache.py` | Generation selection, refresh, locking, range-trust proof | S0003 |
@@ -144,6 +145,15 @@ def resolve_references(snapshot, scope: ScopeResult, root: Path, *, deadline: fl
 
 **Drift.** Before returning, re-list and re-hash the shards and referenced documents. If they changed, restart once; if they change again, return `reference_drift`.
 
+**Amendments made while building S0002 (run `2026-12-25-6a332607`).** None changes the wire contract.
+
+- Source ownership uses whole-path glob matching with the same meaning as index extraction, not `match_bindings_for_path`. That matcher uses `fnmatch`, whose `**/` needs at least one directory, and it misses 12 bound files in insurance-crm.
+- When every matching story shares a rule set that the feature itself lacks, the result is `ambiguous`. Using the feature would have dropped the shared story rule.
+- Several features or stories matching through inherited `affects` count as matches.
+- A missing related decision is reported but does not block; only mandatory evidence and unknown concepts do.
+- A successor's reason names the ADR it replaces.
+- `validate.py` rejects a `supersedes` entry that names an unknown ADR, and `shard_validate.py` gains `validate_shard_data` so the exact bytes read are the bytes validated.
+
 **Fixture note.** Phase B removes `coverage_excluded` from the live F0011 shard, so S0002 AC02 must use a fixture copy of the Phase A shard. insurance-brain's 48 excluded features give a second real case.
 
 ## Step 3 — Source and index (S0003)
@@ -223,6 +233,21 @@ explore.py --enable | --disable | --status
 **Instructions.** Edit the action specs, regenerate prompts and pass `prompt_drift`. The text says: when enabled, prefer a scoped request; treat its source as read only for the exact range returned; reviewers choose their own scope.
 
 **Follow-ups.** `exploration_events.py` reads one trial session's transcript and links later tool calls to the preceding receipt. It stores tool name, path, range and an S0001 class, never content. Shell commands it cannot parse are `unknown` and cannot trigger S0005.
+
+**Amendments made while building S0003, S0004 and S0006 (run `2026-12-25-6a332607`).** The wire contract is unchanged.
+
+- Raw path requests and scope-only requests never need the index, so they report extraction `not_needed` and a null `extraction_id`. The approved example that pairs a raw path with `stale` stays valid but is not produced.
+- The extraction check matches patterns against Git's file list instead of globbing. On insurance-brain the older check takes 3.7 s and this one about 1 s.
+- Staged extraction always starts cold. The shared cache is keyed by every compilation input, so any edit already invalidates it.
+- The time limit kills the extractor's process group. When no prebuilt C# extractor exists, `dotnet run` still writes its own ignored `bin/` and `obj/`, as it does today.
+- `Container.name` selects a symbol, because the frozen `legacy-dispatch` case asks for it. Matching is always exact.
+- With a scope and a source, decisions attached to every concept that owns the source apply, not only concepts the scope affects. This can add related decisions, each naming its concept.
+- A story without its own `affects` lists its feature's routes.
+- One request selects at most one source range, so there is never an overlap to merge.
+- `reference_input_id` is 64 zeros when the authored shards could not be read at all.
+- `explore.py --product-root` selects the product before any path is bound, so that product's own schemas apply. An MCP server started with a mismatched ambient root still refuses to start, as before.
+- The new modules are bound to `capability:governed-context-exploration` now, so reviewers see the final graph. G7 still reconciles it.
+- Follow-up correlation reads Claude Code transcripts only. Another harness needs a reader before its trials.
 
 ## Step 6 — Economics (S0007)
 

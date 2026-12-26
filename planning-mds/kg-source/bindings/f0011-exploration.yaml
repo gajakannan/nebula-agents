@@ -1,0 +1,20 @@
+node_bindings:
+- id: capability:governed-context-exploration
+  paths:
+    code:
+    - scripts/kg/explore.py
+    - scripts/kg/references.py
+    - scripts/kg/source_snippets.py
+    - scripts/kg/index_cache.py
+    - scripts/kg/exploration_events.py
+    - scripts/kg/evaluation_protocol.py
+    contracts:
+    - planning-mds/schemas/kg-explore-v1.schema.json
+    tests:
+    - scripts/kg/tests/test_explore.py
+    - scripts/kg/tests/test_references.py
+    - scripts/kg/tests/test_source_snippets.py
+    - scripts/kg/tests/test_index_cache.py
+    - scripts/kg/tests/test_exploration_events.py
+    - scripts/kg/tests/test_evaluation_protocol.py
+    - scripts/kg/tests/test_accepted_tasks.py

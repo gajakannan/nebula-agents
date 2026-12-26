@@ -1,0 +1,3 @@
+{"repo": "nebula-agents", "check_s": 0.05, "check": [1, ["extraction implementation changed"]], "first_s": 5.53, "first": ["current", null], "warm_s": 0.21, "warm": "current", "symbols": 2573, "unserved": 0, "unreadable": {}, "badrange": []}
+{"repo": "nebula-insurance-brain", "check_s": 1.11, "check": [1, ["extraction implementation changed"]], "first_s": 4.85, "first": ["current", null], "warm_s": 1.71, "warm": "current", "symbols": 8358, "unserved": 0, "unreadable": {}, "badrange": []}
+{"repo": "nebula-insurance-crm", "check_s": 1.22, "check": [1, ["extraction implementation changed"]], "first_s": 18.66, "first": ["current", null], "warm_s": 1.94, "warm": "current", "symbols": 6671, "unserved": 0, "unreadable": {}, "badrange": []}

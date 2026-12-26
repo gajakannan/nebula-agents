@@ -1,0 +1,25 @@
+{
+ "exit_codes": {
+  "sast": 0,
+  "secrets": 0,
+  "dependency-python": 0,
+  "dependency-pnpm": 0,
+  "dast": 0
+ },
+ "sast_files": [
+  "scripts/kg/benchmark.py",
+  "scripts/kg/evaluation_protocol.py",
+  "scripts/kg/exploration_events.py",
+  "scripts/kg/explore.py",
+  "scripts/kg/extraction_contract.py",
+  "scripts/kg/index_cache.py",
+  "scripts/kg/kg_common.py",
+  "scripts/kg/mcp_server.py",
+  "scripts/kg/references.py",
+  "scripts/kg/shard_validate.py",
+  "scripts/kg/source_snippets.py",
+  "scripts/kg/symbols.py",
+  "scripts/kg/validate.py"
+ ],
+ "secrets_files": 142
+}

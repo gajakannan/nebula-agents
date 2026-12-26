@@ -1,0 +1,300 @@
+{
+  "host_cpus": 16,
+  "python": "3.14.4",
+  "repositories": [
+    {
+      "repository": "nebula-agents",
+      "revision": "c7f876b94213583a53c2a991577bb043481baaca",
+      "inputs": 194,
+      "runs": [
+        {
+          "regime": "cold",
+          "seconds": 7.063,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 2573 symbols",
+            "  python        168 files (168 parsed, 0 cached)",
+            "  typescript      1 files (1 parsed, 0 cached)",
+            "  csharp          2 files (2 parsed, 0 cached)",
+            "  Disambiguated ids: 8",
+            "  Test symbols: 1197"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (84 bytes)\n[symbols/csharp] diagnostic received (670 bytes)"
+        },
+        {
+          "regime": "cold",
+          "seconds": 3.15,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 2573 symbols",
+            "  python        168 files (168 parsed, 0 cached)",
+            "  typescript      1 files (1 parsed, 0 cached)",
+            "  csharp          2 files (2 parsed, 0 cached)",
+            "  Disambiguated ids: 8",
+            "  Test symbols: 1197"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (84 bytes)"
+        },
+        {
+          "regime": "cold",
+          "seconds": 3.157,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 2573 symbols",
+            "  python        168 files (168 parsed, 0 cached)",
+            "  typescript      1 files (1 parsed, 0 cached)",
+            "  csharp          2 files (2 parsed, 0 cached)",
+            "  Disambiguated ids: 8",
+            "  Test symbols: 1197"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (84 bytes)"
+        },
+        {
+          "regime": "warm",
+          "seconds": 2.939,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 2573 symbols",
+            "  python        168 files (0 parsed, 168 cached)",
+            "  typescript      1 files (0 parsed, 1 cached)",
+            "  csharp          2 files (0 parsed, 2 cached)",
+            "  Disambiguated ids: 8",
+            "  Test symbols: 1197"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (84 bytes)"
+        },
+        {
+          "regime": "warm",
+          "seconds": 2.982,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 2573 symbols",
+            "  python        168 files (0 parsed, 168 cached)",
+            "  typescript      1 files (0 parsed, 1 cached)",
+            "  csharp          2 files (0 parsed, 2 cached)",
+            "  Disambiguated ids: 8",
+            "  Test symbols: 1197"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (84 bytes)"
+        },
+        {
+          "regime": "warm",
+          "seconds": 2.91,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 2573 symbols",
+            "  python        168 files (0 parsed, 168 cached)",
+            "  typescript      1 files (0 parsed, 1 cached)",
+            "  csharp          2 files (0 parsed, 2 cached)",
+            "  Disambiguated ids: 8",
+            "  Test symbols: 1197"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (84 bytes)"
+        }
+      ],
+      "committed_matches_regenerated": {
+        "symbol-index.yaml": false,
+        "unbound-but-referenced.yaml": true,
+        "extraction-manifest.json": false
+      }
+    },
+    {
+      "repository": "nebula-insurance-crm",
+      "revision": "da202a9b4a52a8c1241bab53c1af9867b07df10d",
+      "inputs": 1136,
+      "runs": [
+        {
+          "regime": "cold",
+          "seconds": 17.535,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 6671 symbols",
+            "  python         81 files (81 parsed, 0 cached)",
+            "  typescript    329 files (329 parsed, 0 cached)",
+            "  csharp        470 files (470 parsed, 0 cached)",
+            "  Disambiguated ids: 38",
+            "  Test symbols: 1755",
+            "  Unbound-but-referenced invocations: 15"
+          ],
+          "stderr": ""
+        },
+        {
+          "regime": "cold",
+          "seconds": 16.146,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 6671 symbols",
+            "  python         81 files (81 parsed, 0 cached)",
+            "  typescript    329 files (329 parsed, 0 cached)",
+            "  csharp        470 files (470 parsed, 0 cached)",
+            "  Disambiguated ids: 38",
+            "  Test symbols: 1755",
+            "  Unbound-but-referenced invocations: 15"
+          ],
+          "stderr": ""
+        },
+        {
+          "regime": "cold",
+          "seconds": 15.875,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 6671 symbols",
+            "  python         81 files (81 parsed, 0 cached)",
+            "  typescript    329 files (329 parsed, 0 cached)",
+            "  csharp        470 files (470 parsed, 0 cached)",
+            "  Disambiguated ids: 38",
+            "  Test symbols: 1755",
+            "  Unbound-but-referenced invocations: 15"
+          ],
+          "stderr": ""
+        },
+        {
+          "regime": "warm",
+          "seconds": 16.061,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 6671 symbols",
+            "  python         81 files (0 parsed, 81 cached)",
+            "  typescript    329 files (0 parsed, 329 cached)",
+            "  csharp        470 files (0 parsed, 470 cached)",
+            "  Disambiguated ids: 38",
+            "  Test symbols: 1755",
+            "  Unbound-but-referenced invocations: 15"
+          ],
+          "stderr": ""
+        },
+        {
+          "regime": "warm",
+          "seconds": 16.062,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 6671 symbols",
+            "  python         81 files (0 parsed, 81 cached)",
+            "  typescript    329 files (0 parsed, 329 cached)",
+            "  csharp        470 files (0 parsed, 470 cached)",
+            "  Disambiguated ids: 38",
+            "  Test symbols: 1755",
+            "  Unbound-but-referenced invocations: 15"
+          ],
+          "stderr": ""
+        },
+        {
+          "regime": "warm",
+          "seconds": 16.037,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 6671 symbols",
+            "  python         81 files (0 parsed, 81 cached)",
+            "  typescript    329 files (0 parsed, 329 cached)",
+            "  csharp        470 files (0 parsed, 470 cached)",
+            "  Disambiguated ids: 38",
+            "  Test symbols: 1755",
+            "  Unbound-but-referenced invocations: 15"
+          ],
+          "stderr": ""
+        }
+      ],
+      "committed_matches_regenerated": {
+        "symbol-index.yaml": false,
+        "unbound-but-referenced.yaml": false,
+        "extraction-manifest.json": false
+      }
+    },
+    {
+      "repository": "nebula-insurance-brain",
+      "revision": "be71b15bc188b4f25cc619e5091e9be95d8e4ba0",
+      "inputs": 689,
+      "runs": [
+        {
+          "regime": "cold",
+          "seconds": 7.089,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 8358 symbols",
+            "  python        382 files (382 parsed, 0 cached)",
+            "  typescript     47 files (47 parsed, 0 cached)",
+            "  Disambiguated ids: 22",
+            "  Test symbols: 2013",
+            "  Unbound-but-referenced invocations: 456"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (43 bytes)"
+        },
+        {
+          "regime": "cold",
+          "seconds": 6.943,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 8358 symbols",
+            "  python        382 files (382 parsed, 0 cached)",
+            "  typescript     47 files (47 parsed, 0 cached)",
+            "  Disambiguated ids: 22",
+            "  Test symbols: 2013",
+            "  Unbound-but-referenced invocations: 456"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (43 bytes)"
+        },
+        {
+          "regime": "cold",
+          "seconds": 6.809,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 8358 symbols",
+            "  python        382 files (382 parsed, 0 cached)",
+            "  typescript     47 files (47 parsed, 0 cached)",
+            "  Disambiguated ids: 22",
+            "  Test symbols: 2013",
+            "  Unbound-but-referenced invocations: 456"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (43 bytes)"
+        },
+        {
+          "regime": "warm",
+          "seconds": 6.309,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 8358 symbols",
+            "  python        382 files (0 parsed, 382 cached)",
+            "  typescript     47 files (0 parsed, 47 cached)",
+            "  Disambiguated ids: 22",
+            "  Test symbols: 2013",
+            "  Unbound-but-referenced invocations: 456"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (43 bytes)"
+        },
+        {
+          "regime": "warm",
+          "seconds": 6.299,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 8358 symbols",
+            "  python        382 files (0 parsed, 382 cached)",
+            "  typescript     47 files (0 parsed, 47 cached)",
+            "  Disambiguated ids: 22",
+            "  Test symbols: 2013",
+            "  Unbound-but-referenced invocations: 456"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (43 bytes)"
+        },
+        {
+          "regime": "warm",
+          "seconds": 6.296,
+          "exit": 0,
+          "summary": [
+            "Symbol index: 8358 symbols",
+            "  python        382 files (0 parsed, 382 cached)",
+            "  typescript     47 files (0 parsed, 47 cached)",
+            "  Disambiguated ids: 22",
+            "  Test symbols: 2013",
+            "  Unbound-but-referenced invocations: 456"
+          ],
+          "stderr": "[symbols/typescript] diagnostic received (43 bytes)"
+        }
+      ],
+      "committed_matches_regenerated": {
+        "symbol-index.yaml": false,
+        "unbound-but-referenced.yaml": false,
+        "extraction-manifest.json": false
+      }
+    }
+  ]
+}

@@ -86,7 +86,7 @@ Nebula Agents should become an operator cockpit for high-quality agentic deliver
   - [F0011-S0002 - Governing-reference discovery](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md) - Not Started
   - [F0011-S0003 - Verified local source snippets](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md) - Not Started
   - [F0011-S0004 - Context retrieval with legacy evidence](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md) - Not Started
-  - [F0011-S0005 - Bounded responses and continuation](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md) - Not Started
+  - [F0011-S0005 - Bounded responses and continuation](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md) - Deferred (not built)
   - [F0011-S0006 - CLI MCP and role integration](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md) - Not Started
   - [F0011-S0007 - Accepted-task economics](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md) - Not Started
   - [F0011-S0008 - Opt-in rollout and engineering handoff](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md) - Not Started

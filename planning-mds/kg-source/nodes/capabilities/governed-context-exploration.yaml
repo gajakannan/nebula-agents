@@ -1,8 +1,8 @@
 id: capability:governed-context-exploration
 label: Governed, source-backed context exploration
 notes: >-
-  Planned by F0011; not implemented. Opt-in kg_explore returns governing references
-  and verified local source in one bounded packet. Bind its source at F0011 G7.
+  Built by F0011. Opt-in kg_explore returns governing references and verified local
+  source in one bounded packet. Off by default in every checkout.
 source_docs:
 - F0011/PRD.md
 - F0011/feature-assembly-plan.md

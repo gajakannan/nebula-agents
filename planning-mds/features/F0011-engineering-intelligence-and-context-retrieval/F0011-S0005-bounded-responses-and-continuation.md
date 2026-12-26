@@ -7,7 +7,7 @@
 **Title:** Bounded responses and continuation
 **Priority:** High
 **Phase:** MVP
-**Status:** Not Started
+**Status:** Deferred (not built): model trials declined by the operator on 2026-12-25
 
 ## User Story
 

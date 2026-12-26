@@ -1,0 +1,281 @@
+{
+ "passed": 30,
+ "total": 30,
+ "slowest_warm_seconds": 2.64,
+ "slowest_cold_seconds": 20.15,
+ "largest_packet_bytes": 12020,
+ "cases": [
+  {
+   "case": "exact-symbol",
+   "status": "ok",
+   "seconds": 6.35,
+   "bytes": 4071,
+   "pass": true,
+   "cold": true
+  },
+  {
+   "case": "f0011-to-adr-010",
+   "status": "partial",
+   "seconds": 0.23,
+   "bytes": 12020,
+   "pass": true
+  },
+  {
+   "case": "f0011-to-adr-010 (excluded, Phase A)",
+   "status": "partial",
+   "seconds": 0.21,
+   "bytes": 11798,
+   "pass": true
+  },
+  {
+   "case": "unbound-source",
+   "status": "partial",
+   "seconds": 0.16,
+   "bytes": 3691,
+   "pass": true
+  },
+  {
+   "case": "shared-source",
+   "status": "partial",
+   "seconds": 0.16,
+   "bytes": 2241,
+   "pass": true
+  },
+  {
+   "case": "FF-1 routes",
+   "status": "ok",
+   "seconds": 0.16,
+   "bytes": 2715,
+   "pass": true,
+   "route_positions": {
+    "engine/src/nebula_agents/application/gates.py": 1,
+    "engine/src/nebula_agents/domain/transitions.py": null
+   },
+   "routed": 5,
+   "in_default_packet": [
+    "engine/src/nebula_agents/application/gates.py",
+    "engine/src/nebula_agents/application/gates.py"
+   ]
+  },
+  {
+   "case": "FF-1 decide by path",
+   "status": "ok",
+   "seconds": 0.16,
+   "bytes": 5665,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": []
+  },
+  {
+   "case": "FF-1 decide by name",
+   "status": "partial",
+   "seconds": 0.46,
+   "bytes": 3397,
+   "pass": true,
+   "outcome": [
+    "symbol_ambiguous"
+   ]
+  },
+  {
+   "case": "FF-1 _require_fresh_approval by path",
+   "status": "ok",
+   "seconds": 0.16,
+   "bytes": 3389,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": []
+  },
+  {
+   "case": "FF-1 _require_fresh_approval by name",
+   "status": "ok",
+   "seconds": 0.46,
+   "bytes": 3802,
+   "pass": true,
+   "outcome": "exact"
+  },
+  {
+   "case": "FF-1 decide_gate by path",
+   "status": "partial",
+   "seconds": 0.16,
+   "bytes": 3327,
+   "pass": true,
+   "scope": "mismatch",
+   "extra_related": []
+  },
+  {
+   "case": "FF-1 decide_gate by name",
+   "status": "partial",
+   "seconds": 0.4,
+   "bytes": 3654,
+   "pass": true,
+   "outcome": "exact"
+  },
+  {
+   "case": "FF-3 routes",
+   "status": "ok",
+   "seconds": 0.16,
+   "bytes": 3207,
+   "pass": true,
+   "route_positions": {
+    "engine/src/nebula_agents/domain/redaction.py": 2
+   },
+   "routed": 9,
+   "in_default_packet": [
+    "engine/src/nebula_agents/domain/redaction.py"
+   ]
+  },
+  {
+   "case": "FF-3 StreamingRedactor by path",
+   "status": "ok",
+   "seconds": 0.18,
+   "bytes": 5551,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": []
+  },
+  {
+   "case": "FF-3 StreamingRedactor by name",
+   "status": "ok",
+   "seconds": 0.45,
+   "bytes": 5948,
+   "pass": true,
+   "outcome": "exact"
+  },
+  {
+   "case": "KS-1 verify_generation by path",
+   "status": "ok",
+   "seconds": 0.16,
+   "bytes": 3676,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": []
+  },
+  {
+   "case": "KS-1 verify_generation by name",
+   "status": "ok",
+   "seconds": 0.4,
+   "bytes": 4071,
+   "pass": true,
+   "outcome": "exact"
+  },
+  {
+   "case": "KS-2 serialize_bounded by path",
+   "status": "partial",
+   "seconds": 0.16,
+   "bytes": 2241,
+   "pass": true,
+   "scope": "ambiguous",
+   "extra_related": []
+  },
+  {
+   "case": "KS-2 serialize_bounded by name",
+   "status": "partial",
+   "seconds": 0.42,
+   "bytes": 2570,
+   "pass": true,
+   "outcome": "exact"
+  },
+  {
+   "case": "KS-3 is_test_path by path",
+   "status": "ok",
+   "seconds": 0.17,
+   "bytes": 1891,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": []
+  },
+  {
+   "case": "KS-3 is_test_path by name",
+   "status": "ok",
+   "seconds": 0.52,
+   "bytes": 2235,
+   "pass": true,
+   "outcome": "exact"
+  },
+  {
+   "case": "source-drift",
+   "status": "ok",
+   "seconds": 2.25,
+   "bytes": 2235,
+   "pass": true,
+   "cold": true
+  },
+  {
+   "case": "reference-drift",
+   "status": "partial",
+   "seconds": 0.2,
+   "bytes": 12020,
+   "pass": true
+  },
+  {
+   "case": "legacy-dispatch",
+   "status": "partial",
+   "seconds": 20.15,
+   "bytes": 2235,
+   "pass": true,
+   "cold": true
+  },
+  {
+   "case": "consumer-rationale",
+   "status": "ok",
+   "seconds": 0.61,
+   "bytes": 9158,
+   "pass": true
+  },
+  {
+   "case": "FF-2 routes",
+   "status": "ok",
+   "seconds": 0.62,
+   "bytes": 11050,
+   "pass": true,
+   "route_positions": {
+    "engine/src/Nebula.Application/Services/RenewalService.cs": 1,
+    "engine/src/Nebula.Application/Services/WorkflowStateMachine.cs": 2
+   },
+   "routed": 63,
+   "in_default_packet": [
+    "engine/src/Nebula.Application/Services/RenewalService.cs",
+    "engine/src/Nebula.Application/Services/WorkflowStateMachine.cs"
+   ]
+  },
+  {
+   "case": "FF-2 TransitionAsync by path",
+   "status": "ok",
+   "seconds": 0.57,
+   "bytes": 7006,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": []
+  },
+  {
+   "case": "FF-2 TransitionAsync by name",
+   "status": "partial",
+   "seconds": 2.64,
+   "bytes": 3940,
+   "pass": true,
+   "outcome": [
+    "symbol_ambiguous"
+   ]
+  },
+  {
+   "case": "FF-2 ValidateRenewalTransition by path",
+   "status": "ok",
+   "seconds": 0.56,
+   "bytes": 3894,
+   "pass": true,
+   "scope": "resolved",
+   "extra_related": [
+    "ADR-025",
+    "ADR-028"
+   ]
+  },
+  {
+   "case": "FF-2 ValidateRenewalTransition by name",
+   "status": "ok",
+   "seconds": 2.58,
+   "bytes": 4352,
+   "pass": true,
+   "outcome": "exact"
+  }
+ ]
+}

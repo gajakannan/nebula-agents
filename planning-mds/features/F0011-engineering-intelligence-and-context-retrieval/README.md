@@ -29,14 +29,14 @@ Requests may combine feature/story task scope with an exact symbol or path/range
 
 | ID | Title | Status |
 |----|-------|--------|
-| [F0011-S0001](F0011-S0001-baseline-and-evaluation-protocol.md) | Baseline and evaluation protocol | Not Started |
-| [F0011-S0002](F0011-S0002-governing-reference-discovery.md) | Governing-reference discovery | Not Started |
-| [F0011-S0003](F0011-S0003-verified-local-source-snippets.md) | Verified local source snippets | Not Started |
-| [F0011-S0004](F0011-S0004-context-retrieval-with-legacy-evidence.md) | Context retrieval with legacy evidence | Not Started |
-| [F0011-S0005](F0011-S0005-bounded-responses-and-continuation.md) | Bounded responses and continuation | Not Started |
-| [F0011-S0006](F0011-S0006-cli-mcp-and-role-integration.md) | CLI MCP and role integration | Not Started |
-| [F0011-S0007](F0011-S0007-accepted-task-economics.md) | Accepted-task economics | Not Started |
-| [F0011-S0008](F0011-S0008-opt-in-rollout-and-engineering-handoff.md) | Opt-in rollout and engineering handoff | Not Started |
+| [F0011-S0001](F0011-S0001-baseline-and-evaluation-protocol.md) | Baseline and evaluation protocol | In Progress |
+| [F0011-S0002](F0011-S0002-governing-reference-discovery.md) | Governing-reference discovery | In Progress |
+| [F0011-S0003](F0011-S0003-verified-local-source-snippets.md) | Verified local source snippets | In Progress |
+| [F0011-S0004](F0011-S0004-context-retrieval-with-legacy-evidence.md) | Context retrieval with legacy evidence | In Progress |
+| [F0011-S0005](F0011-S0005-bounded-responses-and-continuation.md) | Bounded responses and continuation | Deferred (not built) |
+| [F0011-S0006](F0011-S0006-cli-mcp-and-role-integration.md) | CLI MCP and role integration | In Progress |
+| [F0011-S0007](F0011-S0007-accepted-task-economics.md) | Accepted-task economics | In Progress |
+| [F0011-S0008](F0011-S0008-opt-in-rollout-and-engineering-handoff.md) | Opt-in rollout and engineering handoff | In Progress |
 
 **Total Stories:** 8
 **Completed:** 0 / 8

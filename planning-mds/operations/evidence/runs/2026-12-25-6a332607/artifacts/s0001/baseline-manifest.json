@@ -1,0 +1,318 @@
+{
+  "contract_version": 1,
+  "recorded_on": "2026-12-25",
+  "observed": {
+    "snapshots": {
+      "nebula-agents": "c7f876b94213583a53c2a991577bb043481baaca",
+      "nebula-insurance-crm": "da202a9b4a52a8c1241bab53c1af9867b07df10d",
+      "nebula-insurance-brain": "be71b15bc188b4f25cc619e5091e9be95d8e4ba0"
+    },
+    "framework_revision": "c7f876b94213583a53c2a991577bb043481baaca",
+    "f0010_settings": {
+      "entry_point": "scripts/kg/lookup.py --view routing",
+      "default_view_without_flag": "legacy",
+      "max_output_bytes": 16384,
+      "max_items": 100,
+      "source": "scripts/kg/routing.py"
+    },
+    "f0010_index": {
+      "state": "complete and current at the pinned revision; validate.py passed with no stale-extraction finding",
+      "regeneration": {
+        "nebula-agents": {
+          "revision": "c7f876b94213583a53c2a991577bb043481baaca",
+          "cold_seconds": [
+            7.063,
+            3.15,
+            3.157
+          ],
+          "warm_seconds": [
+            2.939,
+            2.982,
+            2.91
+          ],
+          "symbols": 2573,
+          "same_symbols_and_ranges_as_committed": true,
+          "symbols_with_different_edges": 0
+        },
+        "nebula-insurance-crm": {
+          "revision": "da202a9b4a52a8c1241bab53c1af9867b07df10d",
+          "cold_seconds": [
+            17.535,
+            16.146,
+            15.875
+          ],
+          "warm_seconds": [
+            16.061,
+            16.062,
+            16.037
+          ],
+          "symbols": 6671,
+          "same_symbols_and_ranges_as_committed": true,
+          "symbols_with_different_edges": 5
+        },
+        "nebula-insurance-brain": {
+          "revision": "be71b15bc188b4f25cc619e5091e9be95d8e4ba0",
+          "cold_seconds": [
+            7.089,
+            6.943,
+            6.809
+          ],
+          "warm_seconds": [
+            6.309,
+            6.299,
+            6.296
+          ],
+          "symbols": 8358,
+          "same_symbols_and_ranges_as_committed": true,
+          "symbols_with_different_edges": 2
+        }
+      }
+    },
+    "f0010_attribution": {
+      "run": "2026-12-05-7b3eaa95",
+      "turns_attributed_to_run": 0,
+      "turns_in_session": 326,
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    "retrieval_usage": {
+      "nebula-agents": {
+        "events": 121,
+        "invalid_lines": 0,
+        "first": "2026-12-05",
+        "last": "2026-12-26",
+        "retrieval_calls": [
+          {
+            "tool": "diff-impact",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 1
+          },
+          {
+            "tool": "hint",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 1
+          },
+          {
+            "tool": "kg_context",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 21
+          },
+          {
+            "tool": "kg_context",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 1
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 43
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "explicit",
+            "count": 2
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 1
+          },
+          {
+            "tool": "risk",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 2
+          }
+        ]
+      },
+      "nebula-insurance-crm": {
+        "events": 346,
+        "invalid_lines": 0,
+        "first": "2026-06-15",
+        "last": "2026-12-11",
+        "retrieval_calls": [
+          {
+            "tool": "blast",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 32
+          },
+          {
+            "tool": "diff-impact",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 1
+          },
+          {
+            "tool": "hint",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 1
+          },
+          {
+            "tool": "hint",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 39
+          },
+          {
+            "tool": "kg_context",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 4
+          },
+          {
+            "tool": "kg_context",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 16
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 26
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 146
+          },
+          {
+            "tool": "risk",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 7
+          }
+        ]
+      },
+      "nebula-insurance-brain": {
+        "events": 493,
+        "invalid_lines": 0,
+        "first": "2026-11-22",
+        "last": "2026-12-20",
+        "retrieval_calls": [
+          {
+            "tool": "blast",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 22
+          },
+          {
+            "tool": "blast",
+            "view": "unlabelled",
+            "run_identity": "explicit",
+            "count": 2
+          },
+          {
+            "tool": "blast",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 17
+          },
+          {
+            "tool": "diff-impact",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 2
+          },
+          {
+            "tool": "diff-impact",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 4
+          },
+          {
+            "tool": "hint",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 98
+          },
+          {
+            "tool": "hint",
+            "view": "unlabelled",
+            "run_identity": "explicit",
+            "count": 2
+          },
+          {
+            "tool": "hint",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 70
+          },
+          {
+            "tool": "kg_context",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 11
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 58
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "explicit",
+            "count": 12
+          },
+          {
+            "tool": "lookup",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 57
+          },
+          {
+            "tool": "risk",
+            "view": "unlabelled",
+            "run_identity": "ad-hoc",
+            "count": 20
+          },
+          {
+            "tool": "risk",
+            "view": "unlabelled",
+            "run_identity": "unrecorded",
+            "count": 11
+          }
+        ]
+      }
+    },
+    "retrieval_usage_reading": [
+      "No event carries a trial or session identity, so none can be tied to a completed task.",
+      "Counts mix agent, test-suite and gate-driver calls; for example, F0011's G0 gate itself wrote two routing lookups in nebula-agents.",
+      "Calls without a recorded view are 'unlabelled', not assumed legacy."
+    ],
+    "host": {
+      "python": "Python 3.14.4",
+      "node": "v24.16.0",
+      "dotnet": "10.0.116",
+      "cpus": 16
+    },
+    "authored_reference_read_seconds": {
+      "method": "read, SHA-256 and yaml.SafeLoader over every kg-source shard; one pass, no shard validation",
+      "nebula-agents": 0.039,
+      "nebula-insurance-crm": 0.329,
+      "nebula-insurance-brain": 0.215
+    }
+  },
+  "assumptions": [
+    "Trial model, reasoning effort and harness version are not chosen. They must be pinned by a protocol amendment before the first trial.",
+    "Consumer clones had no application node_modules. That may explain the TypeScript edge differences on regeneration; the cause was not investigated.",
+    "The nebula-agents baseline test suite ran during part of the timing run on this 16-CPU host. The timings are far below the limit, so they were not repeated.",
+    "Only one host was measured; slower machines may need longer to refresh."
+  ],
+  "findings": [
+    "Every regeneration changes symbol-index.yaml because it records a timestamp and cache counts. S0003 must compare content identity, not raw file bytes, when deciding whether two generations agree.",
+    "Symbol identities and ranges matched the committed indexes; some TypeScript call edges in the consumers did not. This is why S0004 labels legacy edges unverified."
+  ]
+}

@@ -1,0 +1,4 @@
+[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)
+..........................s............................................. [ 84%]
+.............                                                            [100%]
+84 passed, 1 skipped in 19.34s
