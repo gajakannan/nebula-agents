@@ -1,0 +1,17 @@
+id: feature:F0005
+name: Example 5
+path: planning-mds/features/F0005-example
+status: planned
+roadmap_section: Next
+rationale: Fixture feature 5.
+affects: [capability:epsilon]
+governed_by: [adr:008]
+story_mappings:
+  - id: story:F0005-S0001
+    path: planning-mds/features/F0005-example/S0001.md
+    affects: [capability:epsilon]
+    governed_by: [adr:007]
+  - id: story:F0005-S0002
+    path: planning-mds/features/F0005-example/S0002.md
+    affects: [capability:epsilon]
+    governed_by: [adr:007]

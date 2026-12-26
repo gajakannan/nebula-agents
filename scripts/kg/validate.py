@@ -1042,6 +1042,14 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--check-extraction-inputs",
+        action="store_true",
+        help=(
+            "Fail when bound source, bindings or the extractor changed without regenerating the "
+            "committed symbol index, naming each file. Planning-only changes pass (F0011-S0003)."
+        ),
+    )
+    parser.add_argument(
         "--check-untested",
         action="store_true",
         help=(
@@ -1069,6 +1077,17 @@ def main() -> int:
         ),
     )
     args = parser.parse_args()
+
+    if args.check_extraction_inputs:
+        from extraction_contract import verify_extraction_inputs
+        problems = verify_extraction_inputs(KG_DIR / "extraction-manifest.json", REPO_ROOT)
+        for problem in problems:
+            print(f"error: {problem}", file=sys.stderr)
+        if problems:
+            print("\nThe committed symbol index is stale. Run: python3 scripts/kg/validate.py --regenerate-symbols", file=sys.stderr)
+            return 1
+        print("extraction inputs: OK — the committed symbol index matches its source, bindings and extractor")
+        return 0
 
     if args.check_reproducible:
         import reproducibility
@@ -1113,6 +1132,9 @@ def main() -> int:
             for role_id in item.get("allowed_roles", []):
                 if role_id not in all_nodes:
                     report.error(f"Unknown role reference in {node_id}.allowed_roles: {role_id}")
+            for superseded_id in item.get("supersedes", []):
+                if superseded_id not in all_nodes:
+                    report.error(f"Unknown ADR in {node_id}.supersedes: {superseded_id}")
             for rationale_entry in item.get("rationale", []):
                 validate_rationale_entry(report, rationale_entry, node_id, all_nodes)
 

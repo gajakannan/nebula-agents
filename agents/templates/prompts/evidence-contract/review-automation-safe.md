@@ -58,6 +58,10 @@ compliance, coverage verification, Result. security-review-report.md headings (Â
 threat boundary, auth/authz, validation, audit/logging, secrets/config, OWASP Top 10 coverage, findings,
 recommendation disposition, Result. feature-scoped runs also append commands and validator results to the
 parent feature run's commands.log and lifecycle-gates.log.
+NOTE[kg_explore]: Optional, and only when `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/explore.py --status` reports enabled: prefer
+`explore.py --scope <feature or story> [--symbol ID | --path FILE[:START-END]]` for governing decisions and exact
+source. Reviewers choose their own scope and verify independently; the implementer's receipts are not review evidence.
+Rules and limits: agents/docs/KNOWLEDGE-GRAPH.md, "Governed exploration (F0011)".
 NOTE[modes]: feature-scoped: FEATURE_ID + RUN_ID (the parent feature run) are required; OUTPUT_FOLDER MUST already
 exist (feature.md created it at G0) â€” do NOT create a new run folder; reports and manifest updates land
 in the parent feature run. standalone: generate REVIEW_RUN_ID and create REVIEW_RUN_FOLDER; the run

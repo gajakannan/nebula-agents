@@ -171,6 +171,12 @@ and status draft or in-progress. Ignore base-run-only planning manifests. If one
 reconcile externally — the contract assumes serial feature actions per feature. Acceptable prior
 states: approved (superseded at G8), superseded, or no prior runs.
 
+Note (kg_explore): Optional, and only when `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/explore.py --status` reports enabled: prefer
+`explore.py --scope <feature or story> [--symbol ID | --path FILE[:START-END]]` for governing decisions and exact
+source. Returned source counts as read only for the exact lines and hash returned; re-read after any change and
+before signoff. hint.py before code edits and blast.py before shared semantics still apply.
+Rules and limits: agents/docs/KNOWLEDGE-GRAPH.md, "Governed exploration (F0011)".
+
 Note (scope_booleans): At G2 set frontend_in_scope=true when any changed_paths[] entry matches experience/** frontend
 globs; runtime_bearing=true for engine/** runtime/tests/AI-runtime globs; deployment_config_changed
 =true for Dockerfile/compose/.github-workflows/ci/env/config/migration globs; security_sensitive_

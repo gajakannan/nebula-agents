@@ -202,6 +202,26 @@ def glob_paths(root: Path, pattern: str) -> list[Path]:
     return [found[key] for key in sorted(found)]
 
 
+def _segments_match(parts: tuple[str, ...], pattern: tuple[str, ...]) -> bool:
+    if not pattern:
+        return not parts
+    if pattern[0] == "**":
+        if len(pattern) == 1:
+            return bool(parts)
+        return any(_segments_match(parts[i:], pattern[1:]) for i in range(len(parts) + 1))
+    return bool(parts) and fnmatch.fnmatchcase(parts[0], pattern[0]) and _segments_match(parts[1:], pattern[1:])
+
+
+def pattern_selects(pattern: str, path: str) -> bool:
+    """Whether `glob_paths` would select this repo-relative file, without touching the disk.
+
+    `*` stays inside one path segment, unlike `match_bindings_for_path`."""
+    if not has_wildcards(pattern):
+        return pattern == path
+    literal = pattern[:WILDCARD_RE.search(pattern).start()]
+    return path.startswith(literal) and _segments_match(tuple(path.split("/")), tuple(pattern.split("/")))
+
+
 def expand_declared_pattern(pattern: str) -> list[str]:
     normalized = normalize_repo_path(pattern)
     if has_wildcards(normalized):

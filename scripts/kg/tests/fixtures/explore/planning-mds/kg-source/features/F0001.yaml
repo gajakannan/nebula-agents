@@ -1,0 +1,15 @@
+id: feature:F0001
+name: Example 1
+path: planning-mds/features/F0001-example
+status: planned
+roadmap_section: Next
+rationale: Fixture feature 1.
+affects: [capability:alpha, capability:shared]
+governed_by: [adr:001]
+story_mappings:
+  - id: story:F0001-S0001
+    path: planning-mds/features/F0001-example/S0001.md
+    affects: [capability:alpha]
+    governed_by: [adr:002]
+  - id: story:F0001-S0002
+    path: planning-mds/features/F0001-example/S0002.md

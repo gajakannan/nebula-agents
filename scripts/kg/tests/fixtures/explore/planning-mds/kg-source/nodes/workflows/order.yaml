@@ -1,0 +1,5 @@
+id: workflow:order
+label: Order
+states:
+  - id: state:order:open
+    label: Open

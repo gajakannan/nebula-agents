@@ -1,0 +1,224 @@
+{
+ "provenance": "Written by hand from the fixture's intent (which rules each scope is under), before running discovery on it.",
+ "cases": [
+  {
+   "name": "feature does not inherit its stories' rules",
+   "scope": "F0001",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:001"
+   ],
+   "related": []
+  },
+  {
+   "name": "story inherits its feature's rule",
+   "scope": "F0001-S0001",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:001",
+    "adr:002"
+   ],
+   "related": []
+  },
+  {
+   "name": "story without its own rules or concepts",
+   "scope": "F0001-S0002",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:001"
+   ],
+   "related": []
+  },
+  {
+   "name": "excluded feature keeps its rule",
+   "scope": "F0002",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:003"
+   ],
+   "related": []
+  },
+  {
+   "name": "rationale is related, never mandatory",
+   "scope": "F0003",
+   "resolution": "resolved",
+   "verdict": "none_recorded",
+   "mandatory": [],
+   "related": [
+    "adr:004"
+   ]
+  },
+  {
+   "name": "superseded decision comes with its successor",
+   "scope": "F0004",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:005",
+    "adr:006"
+   ],
+   "related": []
+  },
+  {
+   "name": "mandatory wins over related",
+   "scope": "F0007",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:001"
+   ],
+   "related": [
+    "adr:004"
+   ]
+  },
+  {
+   "name": "shared source, first feature selected",
+   "scope": "F0001",
+   "path": "src/shared/top.py",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:001"
+   ],
+   "related": []
+  },
+  {
+   "name": "shared source, second feature selected",
+   "scope": "F0002",
+   "path": "src/shared/top.py",
+   "resolution": "resolved",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:003"
+   ],
+   "related": []
+  },
+  {
+   "name": "shared source, nothing selected",
+   "path": "src/shared/deep/inner.py",
+   "resolution": "ambiguous",
+   "alternatives": [
+    "F0001",
+    "F0002"
+   ],
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "stories with different rules",
+   "path": "src/delta.py",
+   "resolution": "ambiguous",
+   "alternatives": [
+    "F0004-S0001",
+    "F0004-S0002"
+   ],
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "stories agree on a rule the feature lacks",
+   "path": "src/epsilon.py",
+   "resolution": "ambiguous",
+   "alternatives": [
+    "F0005-S0001",
+    "F0005-S0002"
+   ],
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "stories add nothing, so the feature applies",
+   "path": "src/zeta.py",
+   "resolution": "resolved",
+   "effective": "F0006",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:008"
+   ],
+   "related": []
+  },
+  {
+   "name": "a story without concepts inherits them, so two stories apply",
+   "path": "src/alpha.py",
+   "scope": null,
+   "resolution": "ambiguous",
+   "alternatives": [
+    "F0001-S0001",
+    "F0001-S0002"
+   ],
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "feature without stories is inferred",
+   "path": "src/eta.py",
+   "resolution": "resolved",
+   "effective": "F0007",
+   "verdict": "complete",
+   "mandatory": [
+    "adr:001"
+   ],
+   "related": [
+    "adr:004"
+   ]
+  },
+  {
+   "name": "star does not cross directories",
+   "path": "src/gamma/deep/two.py",
+   "resolution": "unmapped",
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "unbound source",
+   "path": "src/unbound.py",
+   "resolution": "unmapped",
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "unbound source with a scope",
+   "scope": "F0001",
+   "path": "src/unbound.py",
+   "resolution": "unmapped",
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "bound concept that no feature affects",
+   "path": "src/beta.py",
+   "resolution": "unmapped",
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "source outside the selected scope",
+   "scope": "F0002",
+   "path": "src/alpha.py",
+   "resolution": "mismatch",
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  },
+  {
+   "name": "unknown scope",
+   "scope": "F9999",
+   "resolution": "not_found",
+   "verdict": "incomplete",
+   "mandatory": [],
+   "related": []
+  }
+ ]
+}

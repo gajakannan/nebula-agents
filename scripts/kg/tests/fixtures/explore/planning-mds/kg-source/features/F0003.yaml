@@ -1,0 +1,7 @@
+id: feature:F0003
+name: Example 3
+path: planning-mds/features/F0003-example
+status: planned
+roadmap_section: Next
+rationale: Fixture feature 3.
+affects: [capability:gamma, state:order:open]

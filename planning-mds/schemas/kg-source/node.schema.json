@@ -19,6 +19,7 @@
     "notes": { "type": "string" },
     "source_docs": { "type": "array", "items": { "type": "string" } },
     "related_nodes": { "type": "array", "items": { "type": "string" } },
+    "supersedes": { "type": "array", "items": { "type": "string", "pattern": "^adr:" } },
     "related_entities": { "type": "array", "items": { "type": "string" } },
     "allowed_roles": { "type": "array", "items": { "type": "string" } },
     "states": { "type": "array" },

@@ -341,6 +341,12 @@ conflict_resolution:
   - "manifest conditional boolean false but changed_paths has a forced path class -> set the boolean true and add the required role/artifact."
 
 notes:
+  kg_explore: |
+    Optional, and only when `python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/explore.py --status` reports enabled: prefer
+    `explore.py --scope <feature or story> [--symbol ID | --path FILE[:START-END]]` for governing decisions and exact
+    source. Returned source counts as read only for the exact lines and hash returned; re-read after any change and
+    before signoff. hint.py before code edits and blast.py before shared semantics still apply.
+    Rules and limits: agents/docs/KNOWLEDGE-GRAPH.md, "Governed exploration (F0011)".
   concurrent_run_check: |
     Before starting, inspect only evidence-manifest.json files under
     {NEBULA_PRODUCT_ROOT}/planning-mds/operations/evidence/runs/*/ for any run other than RUN_FOLDER whose

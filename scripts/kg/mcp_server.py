@@ -33,6 +33,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import blast  # noqa: E402
+import explore  # noqa: E402
 import hint  # noqa: E402
 import lookup  # noqa: E402
 import routing  # noqa: E402
@@ -466,6 +467,29 @@ TOOLS: dict[str, dict[str, Any]] = {
 }
 
 
+# Listed and callable only while the checkout is opted in (F0011, ADR-011).
+EXPLORE_TOOL = {
+    "name": "kg_explore",
+    "description": "Governing decisions plus one exact verified symbol or path range in one bounded packet. "
+                   "Give a scope, a symbol or path, or both. A scope alone returns decisions and file routes, not source.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "contract_version": {"type": "integer", "enum": [1]},
+            "scope": {"type": "string", "description": "Feature or story id, e.g. F0011 or F0011-S0004"},
+            "symbol": {"type": "string", "description": "Full symbol id, exact name or Container.name; not with path"},
+            "path": {"type": "string", "description": "Repo-relative file; not with symbol"},
+            "lines": {"type": "object", "description": "1-based inclusive range; only with path",
+                      "properties": {"start": {"type": "integer", "minimum": 1}, "end": {"type": "integer", "minimum": 1}},
+                      "required": ["start", "end"]},
+            "max_output_bytes": {"type": "integer", "minimum": 1024, "maximum": 1048576},
+            "max_items": {"type": "integer", "minimum": 1, "maximum": 10000},
+        },
+        "required": ["contract_version"],
+    },
+}
+
+
 def _summary_for_telemetry(name: str, payload: Any) -> dict[str, Any]:
     return {"tool": name, "tokens_estimated": kg_common.estimate_tokens(payload)}
 
@@ -494,12 +518,16 @@ def _error(mid: Any, code: int, message: str) -> dict[str, Any]:
     return {"jsonrpc": "2.0", "id": mid, "error": {"code": code, "message": message}}
 
 
-def handle_message(msg: dict[str, Any]) -> dict[str, Any] | None:
+def handle_message(msg: Any) -> dict[str, Any] | None:
+    if not isinstance(msg, dict):
+        return _error(None, -32600, "Invalid Request: expected a JSON object")
     method = msg.get("method")
     if method is None:  # a response or malformed — nothing to do
         return None
     mid = msg.get("id")
     params = msg.get("params") or {}
+    if not isinstance(params, dict):
+        return None if mid is None else _error(mid, -32602, "Invalid params: expected a JSON object")
 
     if method == "initialize":
         return _result(mid, {
@@ -514,10 +542,16 @@ def handle_message(msg: dict[str, Any]) -> dict[str, Any] | None:
     if method == "tools/list":
         tools = [{"name": n, "description": s["description"], "inputSchema": s["inputSchema"]}
                  for n, s in TOOLS.items()]
+        if explore.enabled(kg_common.REPO_ROOT):
+            tools.append(EXPLORE_TOOL)
         return _result(mid, {"tools": tools})
     if method == "tools/call":
         name = params.get("name")
         args = params.get("arguments") or {}
+        if name == EXPLORE_TOOL["name"]:  # Has its own errors, receipt and telemetry.
+            response = explore.serve(args, root=kg_common.REPO_ROOT)
+            result = {"content": [{"type": "text", "text": routing._encode(response).decode()}]}
+            return _result(mid, {**result, "isError": True} if response["status"] == "error" else result)
         try:
             payload = call_tool(str(name), args)
         except McpToolError as exc:
@@ -543,11 +577,12 @@ def serve(stdin: Any = None, stdout: Any = None) -> int:
             continue
         try:
             msg = json.loads(line)
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RecursionError):
             continue  # can't form a response without an id
         response = handle_message(msg)
         if response is not None:
-            stdout.write(json.dumps(response, ensure_ascii=False) + "\n")
+            # ASCII escapes keep a lone surrogate echoed from a request from ending the server.
+            stdout.write(json.dumps(response) + "\n")
             stdout.flush()
     return 0
 

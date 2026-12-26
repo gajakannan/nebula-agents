@@ -1,0 +1,8 @@
+id: feature:F0007
+name: Example 7
+path: planning-mds/features/F0007-example
+status: planned
+roadmap_section: Next
+rationale: Fixture feature 7.
+affects: [capability:eta]
+governed_by: [adr:001]

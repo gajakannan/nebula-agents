@@ -1,0 +1,16 @@
+id: feature:F0004
+name: Example 4
+path: planning-mds/features/F0004-example
+status: planned
+roadmap_section: Next
+rationale: Fixture feature 4.
+affects: [capability:delta]
+governed_by: [adr:005]
+story_mappings:
+  - id: story:F0004-S0001
+    path: planning-mds/features/F0004-example/S0001.md
+    affects: [capability:delta]
+    governed_by: [adr:007]
+  - id: story:F0004-S0002
+    path: planning-mds/features/F0004-example/S0002.md
+    affects: [capability:delta]

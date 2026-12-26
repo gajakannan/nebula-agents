@@ -24,7 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from extraction_contract import (CONTRACT_VERSION, ExtractionError, ExtractionResult, cache_identity,
+from extraction_contract import (atomic_write, CONTRACT_VERSION, ExtractionError, ExtractionResult, cache_identity,
                                  digest, publication_lock, publish_generation, recover_generation, mark_stale, implementation_identity,
                                  git_visible_files, is_visible, membership, toolchain_version)
 from dataclasses import asdict, dataclass, field
@@ -35,6 +35,7 @@ from typing import Any, Iterable
 import yaml
 
 from kg_common import (
+    build_binding_index,
     KG_DIR,
     REPO_ROOT,
     collect_referenced_node_ids,
@@ -1368,6 +1369,8 @@ def build_symbol_bundle(
         if not file_map:
             continue
         files = list(file_map.keys())
+        if hasattr(extractor, "is_available") and not extractor.is_available():
+            raise ExtractionError(f"{lang} required extractor unavailable; restore its toolchain")
         tool = {"python": "python3", "typescript": "node", "csharp": "dotnet"}[lang]
         version = toolchain_version(tool)
         if version:
@@ -1607,12 +1610,12 @@ def write_unbound_but_referenced(
     return len(invocations)
 
 
-def write_symbol_index(records: list[SymbolRecord], summary: dict[str, Any]) -> None:
+def symbol_index_payload(records: list[SymbolRecord], summary: dict[str, Any]) -> dict[str, Any]:
     sidecar_languages = summary.get("sidecar_authoritative", [])
     if not sidecar_languages:
         sidecar_languages = load_existing_unbound_languages()
 
-    payload = {
+    return {
         "version": 0,
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "summary": {
@@ -1632,6 +1635,10 @@ def write_symbol_index(records: list[SymbolRecord], summary: dict[str, Any]) -> 
         },
         "symbols": [r.to_index_dict() for r in sorted(records, key=lambda x: x.id)],
     }
+
+
+def write_symbol_index(records: list[SymbolRecord], summary: dict[str, Any]) -> None:
+    payload = symbol_index_payload(records, summary)
     SYMBOL_INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
     SYMBOL_INDEX_PATH.write_text(
         yaml.safe_dump(payload, sort_keys=False, allow_unicode=False),
@@ -1672,8 +1679,13 @@ def main() -> int:
     )
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--telemetry-file", type=Path, default=None)
+    parser.add_argument("--staging-dir", type=Path, default=None,
+                        help="Extract into this directory under .kg-state/explore only, from the code-index.json "
+                             "already in it. Leaves the committed index, its receipt and the shared cache alone.")
     args = parser.parse_args()
 
+    if args.staging_dir is not None:
+        return _generate_staged(args.staging_dir)
     try:
         with publication_lock(CACHE_DIR):
             recover_generation(KG_DIR / "extraction-manifest.json", REPO_ROOT)
@@ -1683,6 +1695,46 @@ def main() -> int:
         emit_telemetry(args.telemetry_file, args.run_id, "symbols", {
             "outcome": "failed", "extraction_status": "failed", "diagnostic_code": "publication-or-state-failed"})
         return 1
+
+
+def _source_inputs(records: list[SymbolRecord]) -> dict[str, str]:
+    """Hashes of symbol-bearing files and this extractor, when it belongs to the product."""
+    paths = [*(REPO_ROOT / rel for rel in {r.file for r in records}),
+             Path(__file__), Path(__file__).with_name("extraction_contract.py")]
+    return {str(p.relative_to(REPO_ROOT)): hash_file(p) for p in paths if p.is_file() and p.is_relative_to(REPO_ROOT)}
+
+
+def _generate_staged(staging: Path) -> int:
+    """Full extraction for index_cache. Exit 3 means a required extractor is unavailable."""
+    global CACHE_DIR
+    staging = staging.absolute()
+    allowed = REPO_ROOT / ".kg-state/explore"
+    if staging == allowed or not staging.resolve().is_relative_to(allowed) or staging.resolve() != staging:
+        print("[symbols] staging directory must be under .kg-state/explore", file=sys.stderr)
+        return 2
+    CACHE_DIR = staging  # Extractors put their temporary receipts here.
+    try:
+        bindings = (staging / "code-index.json").read_bytes()
+        code_index = json.loads(bindings)
+        records, summary, *_ = build_symbol_bundle(
+            {"code_index": code_index, "bindings": build_binding_index(code_index)},
+            node_filter=None, language_filter=None, force=True)
+        payload = symbol_index_payload(records, summary)
+        payload.pop("generated_at")
+        index = json.dumps(payload, sort_keys=True).encode()
+        atomic_write(staging / "symbol-index.json", index)
+        atomic_write(staging / "receipt.json", json.dumps({
+            "contract_version": 1, "status": "complete", "scope": "full",
+            "outputs": {"code-index.json": hashlib.sha256(bindings).hexdigest(),
+                        "symbol-index.json": hashlib.sha256(index).hexdigest()},
+            "inputs": {**_source_inputs(records), **summary["generation_inputs"]},
+            "memberships": summary["memberships"], "toolchains": summary["toolchains"],
+            "implementation": implementation_identity()}, sort_keys=True).encode())
+    except (ExtractionError, OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
+        unavailable = "unavailable" in str(exc).casefold()
+        print(f"[symbols] staged extraction {'unavailable' if unavailable else 'failed'} ({type(exc).__name__})", file=sys.stderr)
+        return 3 if unavailable else 1
+    return 0
 
 
 def _generate(args) -> int:
@@ -1724,11 +1776,9 @@ def _generate(args) -> int:
                            if globals()[name].exists()}
             finally:
                 globals().update(originals)
-            source_files = {r.file for r in records}
-            inputs = {str(p.relative_to(REPO_ROOT)): hash_file(p) for p in
-                      [*(REPO_ROOT / rel for rel in source_files),
-                       KG_DIR / "code-index.yaml", Path(__file__), Path(__file__).with_name("extraction_contract.py")]
-                      if p.is_file() and p.is_relative_to(REPO_ROOT)}
+            inputs = _source_inputs(records)
+            if (KG_DIR / "code-index.yaml").is_file():
+                inputs[str((KG_DIR / "code-index.yaml").relative_to(REPO_ROOT))] = hash_file(KG_DIR / "code-index.yaml")
             inputs.update(summary["generation_inputs"])
             publish_generation(outputs, manifest, REPO_ROOT, inputs=inputs,
                                scope="partial" if node_filter or language_filter else "full",
