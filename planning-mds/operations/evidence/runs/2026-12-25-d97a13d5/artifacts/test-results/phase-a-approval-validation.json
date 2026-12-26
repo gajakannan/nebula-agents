@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "feature_id": "F0011",
+  "run_id": "2026-12-25-d97a13d5",
+  "recorded_at": "2026-12-25T19:01:51-05:00",
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "scripts/kg/compile.py"
+      ],
+      "exit_code": 0,
+      "output": "compile: wrote canonical-nodes.yaml, feature-mappings.yaml, code-index.yaml, solution-ontology.yaml\n  generated: REGISTRY.md, ROADMAP.md tracker regions\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "agents/product-manager/scripts/generate-story-index.py",
+        "--product-root",
+        "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+        "planning-mds/features"
+      ],
+      "exit_code": 0,
+      "output": "Generating story index for: planning-mds/features\n------------------------------------------------------------\nFound 62 story files\n\u2705 Story index generated: planning-mds/features/STORY-INDEX.md\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/kg/validate.py",
+        "--write-coverage-report"
+      ],
+      "exit_code": 0,
+      "output": "Knowledge graph validation\n------------------------------------------------------------\nFeatures mapped:   4\nStories mapped:    38\nFeature coverage:  4 mapped, 7 excluded, 0 uncovered\nCode bindings:     14\nSymbol index:      2571 symbols, 2571 on bound nodes (csharp: 28, python: 2542, typescript: 1)\nDecision markers: 0 markers, 0 WHY\n\nWarnings:\n- Declared edge type is unused: validated_by\n- Declared edge type is unused: supersedes\n\n[PASS] knowledge-graph integrity checks passed.\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "agents/product-manager/scripts/validate-stories.py",
+        "--product-root",
+        "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+        "--strict-warnings",
+        "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval"
+      ],
+      "exit_code": 0,
+      "output": "Strict warning mode enabled: key warnings will fail validation.\n\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\nValidating story: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md\n------------------------------------------------------------\n\n============================================================\n\u2705 Story validation PASSED - No issues found!\n[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "agents/product-manager/scripts/validate-trackers.py",
+        "--product-root",
+        "/home/gajap/uSandbox/repos/nebula/nebula-agents",
+        "--skip-feature-evidence"
+      ],
+      "exit_code": 0,
+      "output": "\nSummary:\n  errors: 0\n  warnings: 0\n  result: PASS\n[product-root] /home/gajap/uSandbox/repos/nebula/nebula-agents (source: --product-root)\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/kg/validate.py",
+        "--check-drift"
+      ],
+      "exit_code": 0,
+      "output": "Knowledge graph validation\n------------------------------------------------------------\nFeatures mapped:   4\nStories mapped:    38\nFeature coverage:  4 mapped, 7 excluded, 0 uncovered\nCode bindings:     14\nSymbol index:      2571 symbols, 2571 on bound nodes (csharp: 28, python: 2542, typescript: 1)\nDecision markers: 0 markers, 0 WHY\n\nWarnings:\n- Declared edge type is unused: validated_by\n- Declared edge type is unused: supersedes\n- policy.csv not found; skipping Casbin drift check\n\n[PASS] knowledge-graph integrity checks passed.\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/kg/validate.py",
+        "--check-reproducible"
+      ],
+      "exit_code": 0,
+      "output": "reproducibility: OK \u2014 committed generated files == compile(source); git policy consistent\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/kg/validate.py"
+      ],
+      "exit_code": 0,
+      "output": "Knowledge graph validation\n------------------------------------------------------------\nFeatures mapped:   4\nStories mapped:    38\nFeature coverage:  4 mapped, 7 excluded, 0 uncovered\nCode bindings:     14\nSymbol index:      2571 symbols, 2571 on bound nodes (csharp: 28, python: 2542, typescript: 1)\nDecision markers: 0 markers, 0 WHY\n\nWarnings:\n- Declared edge type is unused: validated_by\n- Declared edge type is unused: supersedes\n\n[PASS] knowledge-graph integrity checks passed.\n"
+    }
+  ]
+}

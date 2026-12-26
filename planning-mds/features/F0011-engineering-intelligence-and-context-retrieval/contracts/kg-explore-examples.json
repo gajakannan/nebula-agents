@@ -1,0 +1,400 @@
+[
+  {
+    "name": "scope-and-symbol-request",
+    "value": {
+      "contract_version": 1,
+      "scope": "F0011",
+      "symbol": "is_test_path"
+    }
+  },
+  {
+    "name": "scope-and-symbol",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "reference_input_id": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "extraction_id": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "policy_version": 1
+      },
+      "scope": {
+        "requested": "F0011",
+        "effective": "F0011",
+        "basis": "explicit",
+        "resolution": "resolved",
+        "alternatives": []
+      },
+      "references": {
+        "verdict": "complete",
+        "freshness": "current",
+        "mandatory_total": 1,
+        "required_limits": null,
+        "items": [
+          {
+            "id": "adr:010-kg-reliability-and-bounded-retrieval",
+            "path": "planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md",
+            "sha256": "0fc8146d0908e8a4f37e74d4ea3e2c2ed09c60daab71c9a6508848f71eae7d26",
+            "tier": "mandatory",
+            "reasons": [
+              {
+                "via": "feature:F0011",
+                "field": "governed_by"
+              }
+            ],
+            "superseded_by": null
+          }
+        ]
+      },
+      "related_decisions": [],
+      "symbols": [
+        {
+          "id": "symbol:capability-compiled-kg-projection:routing.is-test-path",
+          "name": "is_test_path",
+          "kind": "function",
+          "file": "scripts/kg/routing.py",
+          "evidence": "legacy_unverified",
+          "callsite": "unknown",
+          "dispatch": "unknown"
+        }
+      ],
+      "snippets": [
+        {
+          "path": "scripts/kg/routing.py",
+          "range": {
+            "start": 50,
+            "end": 51
+          },
+          "sha256": "1eb9724dcf2df2a88426efc2c6949dedddc30d939e0b1e83ebbc8dc9cb6d683f",
+          "file_sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+          "content_verified": true,
+          "range_origin": "current_extraction",
+          "range_trust": "current",
+          "symbol_ids": [
+            "symbol:capability-compiled-kg-projection:routing.is-test-path"
+          ],
+          "text": "def is_test_path(rel: str) -> bool:\n    path = Path(rel)\n",
+          "omitted_range": null
+        }
+      ],
+      "routes": [],
+      "completeness": {
+        "extraction": "current",
+        "relationships": "legacy_unverified",
+        "output": "complete",
+        "traversal": "not_performed"
+      },
+      "omitted": [],
+      "follow_ups": [],
+      "diagnostics": [],
+      "receipt": {
+        "id": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "recorded": true
+      }
+    }
+  },
+  {
+    "name": "feature-only-routes",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "reference_input_id": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "extraction_id": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "policy_version": 1
+      },
+      "scope": {
+        "requested": "F0011",
+        "effective": "F0011",
+        "basis": "explicit",
+        "resolution": "resolved",
+        "alternatives": []
+      },
+      "references": {
+        "verdict": "complete",
+        "freshness": "current",
+        "mandatory_total": 1,
+        "required_limits": null,
+        "items": [
+          {
+            "id": "adr:010-kg-reliability-and-bounded-retrieval",
+            "path": "planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md",
+            "sha256": "0fc8146d0908e8a4f37e74d4ea3e2c2ed09c60daab71c9a6508848f71eae7d26",
+            "tier": "mandatory",
+            "reasons": [
+              {
+                "via": "feature:F0011",
+                "field": "governed_by"
+              }
+            ],
+            "superseded_by": null
+          }
+        ]
+      },
+      "related_decisions": [],
+      "symbols": [],
+      "snippets": [],
+      "routes": [
+        {
+          "file": "scripts/kg/routing.py",
+          "node_ids": [
+            "capability:compiled-kg-projection"
+          ]
+        }
+      ],
+      "completeness": {
+        "extraction": "current",
+        "relationships": "not_returned",
+        "output": "complete",
+        "traversal": "not_performed"
+      },
+      "omitted": [],
+      "follow_ups": [
+        {
+          "reason": "select_source",
+          "command": "python3 scripts/kg/explore.py --scope F0011 --path scripts/kg/routing.py"
+        }
+      ],
+      "diagnostics": [],
+      "receipt": {
+        "id": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "recorded": true
+      }
+    }
+  },
+  {
+    "name": "shared-source-ambiguous",
+    "value": {
+      "contract_version": 1,
+      "status": "partial",
+      "snapshot": {
+        "reference_input_id": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "extraction_id": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "policy_version": 1
+      },
+      "scope": {
+        "requested": null,
+        "effective": null,
+        "basis": "none",
+        "resolution": "ambiguous",
+        "alternatives": [
+          "F0006",
+          "F0010",
+          "F0011"
+        ]
+      },
+      "references": {
+        "verdict": "incomplete",
+        "freshness": "current",
+        "mandatory_total": 0,
+        "required_limits": null,
+        "items": []
+      },
+      "related_decisions": [],
+      "symbols": [
+        {
+          "id": "symbol:capability-compiled-kg-projection:routing.is-test-path",
+          "name": "is_test_path",
+          "kind": "function",
+          "file": "scripts/kg/routing.py",
+          "evidence": "legacy_unverified",
+          "callsite": "unknown",
+          "dispatch": "unknown"
+        }
+      ],
+      "snippets": [
+        {
+          "path": "scripts/kg/routing.py",
+          "range": {
+            "start": 50,
+            "end": 51
+          },
+          "sha256": "1eb9724dcf2df2a88426efc2c6949dedddc30d939e0b1e83ebbc8dc9cb6d683f",
+          "file_sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+          "content_verified": true,
+          "range_origin": "current_extraction",
+          "range_trust": "current",
+          "symbol_ids": [
+            "symbol:capability-compiled-kg-projection:routing.is-test-path"
+          ],
+          "text": "def is_test_path(rel: str) -> bool:\n    path = Path(rel)\n",
+          "omitted_range": null
+        }
+      ],
+      "routes": [],
+      "completeness": {
+        "extraction": "current",
+        "relationships": "legacy_unverified",
+        "output": "complete",
+        "traversal": "not_performed"
+      },
+      "omitted": [],
+      "follow_ups": [
+        {
+          "reason": "select_scope",
+          "command": "python3 scripts/kg/explore.py --scope F0011 --symbol is_test_path"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "scope_ambiguous",
+          "message": "3 feature families own this source; select one with --scope"
+        }
+      ],
+      "receipt": {
+        "id": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "recorded": true
+      }
+    }
+  },
+  {
+    "name": "mandatory-references-do-not-fit",
+    "value": {
+      "contract_version": 1,
+      "status": "blocked",
+      "snapshot": {
+        "reference_input_id": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "extraction_id": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "policy_version": 1
+      },
+      "scope": {
+        "requested": "F0011",
+        "effective": "F0011",
+        "basis": "explicit",
+        "resolution": "resolved",
+        "alternatives": []
+      },
+      "references": {
+        "verdict": "blocked",
+        "freshness": "current",
+        "mandatory_total": 140,
+        "required_limits": {
+          "max_output_bytes": 48000,
+          "max_items": 140
+        },
+        "items": []
+      },
+      "related_decisions": [],
+      "symbols": [],
+      "snippets": [],
+      "routes": [],
+      "completeness": {
+        "extraction": "not_needed",
+        "relationships": "not_returned",
+        "output": "truncated",
+        "traversal": "not_performed"
+      },
+      "omitted": [
+        {
+          "category": "mandatory_references",
+          "count": 140,
+          "reason": "item_limit"
+        }
+      ],
+      "follow_ups": [
+        {
+          "reason": "raise_limit",
+          "command": "python3 scripts/kg/explore.py --scope F0011 --max-items 140 --max-output-bytes 48000"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "reference_budget_exceeded",
+          "message": "140 mandatory references do not fit; raise the limits"
+        }
+      ],
+      "receipt": {
+        "id": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "recorded": true
+      }
+    }
+  },
+  {
+    "name": "raw-range-after-failed-refresh",
+    "value": {
+      "contract_version": 1,
+      "status": "partial",
+      "snapshot": {
+        "reference_input_id": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "extraction_id": null,
+        "policy_version": 1
+      },
+      "scope": {
+        "requested": "F0011",
+        "effective": "F0011",
+        "basis": "explicit",
+        "resolution": "resolved",
+        "alternatives": []
+      },
+      "references": {
+        "verdict": "complete",
+        "freshness": "current",
+        "mandatory_total": 1,
+        "required_limits": null,
+        "items": [
+          {
+            "id": "adr:010-kg-reliability-and-bounded-retrieval",
+            "path": "planning-mds/architecture/decisions/ADR-010-kg-reliability-and-bounded-retrieval.md",
+            "sha256": "0fc8146d0908e8a4f37e74d4ea3e2c2ed09c60daab71c9a6508848f71eae7d26",
+            "tier": "mandatory",
+            "reasons": [
+              {
+                "via": "feature:F0011",
+                "field": "governed_by"
+              }
+            ],
+            "superseded_by": null
+          }
+        ]
+      },
+      "related_decisions": [],
+      "symbols": [],
+      "snippets": [
+        {
+          "path": "scripts/kg/routing.py",
+          "range": {
+            "start": 50,
+            "end": 51
+          },
+          "sha256": "1eb9724dcf2df2a88426efc2c6949dedddc30d939e0b1e83ebbc8dc9cb6d683f",
+          "file_sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+          "content_verified": true,
+          "range_origin": "raw_request",
+          "range_trust": "unavailable",
+          "symbol_ids": [],
+          "text": "def is_test_path(rel: str) -> bool:\n    path = Path(rel)\n",
+          "omitted_range": null
+        }
+      ],
+      "routes": [],
+      "completeness": {
+        "extraction": "stale",
+        "relationships": "not_returned",
+        "output": "complete",
+        "traversal": "not_performed"
+      },
+      "omitted": [],
+      "follow_ups": [],
+      "diagnostics": [
+        {
+          "code": "refresh_failed",
+          "message": "index refresh failed; returned the requested raw range"
+        }
+      ],
+      "receipt": {
+        "id": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "recorded": true
+      }
+    }
+  },
+  {
+    "name": "forbidden-path-error",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "path_forbidden",
+        "message": "path is not readable through kg_explore"
+      }
+    }
+  }
+]

@@ -3,7 +3,7 @@
 **Status:** Planned
 **Priority:** High
 **Phase:** MVP
-**Planning:** Phase A draft; requirements approval and Phase B architecture pending.
+**Planning:** Phase A requirements approved 2026-12-25; Phase B architecture approved 2026-12-25. Implementation not started.
 
 ## Overview
 
@@ -17,6 +17,9 @@ Requests may combine feature/story task scope with an exact symbol or path/range
 |----------|---------|
 | [PRD.md](PRD.md) | First-release requirements and boundaries |
 | [engineering-plan.md](engineering-plan.md) | Original package mapping, review corrections and future B–D gates |
+| [feature-assembly-plan.md](feature-assembly-plan.md) | Implementation design, limits, tests and review matrix |
+| [contracts/](contracts/kg-explore-v1.schema.json) | `kg_explore` v1 schema and examples |
+| [ADR-011](../../architecture/decisions/ADR-011-governed-source-backed-exploration.md) | Accepted architecture decision |
 | [acceptance-criteria-checklist.md](acceptance-criteria-checklist.md) | Requirement/story and verification traceability |
 | [STATUS.md](STATUS.md) | Story progress, approval state and proposed review roles |
 | [GETTING-STARTED.md](GETTING-STARTED.md) | Planning context, product-root guard and validation commands |
@@ -40,4 +43,4 @@ Requests may combine feature/story task scope with an exact symbol or path/range
 
 ## Architecture Review
 
-Phase B has not started. There is no approved assembly plan, new ADR, schema, implementation, model trial or consumer rollout. Feature creation records the requested backlog and requirements; it does not mark planning approval or implementation completion.
+The assembly plan, ADR-011 and the exploration schema were approved on 2026-12-25. There is no implementation, model trial or consumer rollout. Planning approval does not authorize model trials or rollout, or mark any story complete.

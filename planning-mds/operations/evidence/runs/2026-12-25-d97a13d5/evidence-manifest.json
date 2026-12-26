@@ -3,7 +3,7 @@
   "feature_id": "F0011",
   "feature_slug": "engineering-intelligence-and-context-retrieval",
   "run_id": "2026-12-25-d97a13d5",
-  "status": "draft",
+  "status": "superseded",
   "recorded_on": "2026-12-25",
   "contract_version": "2026-12-05",
   "contract_effective_date": "2026-12-05",
@@ -62,5 +62,26 @@
   "global_evidence_refs": {},
   "action": "plan",
   "run_scope": "base-run-only",
-  "plan_phase": "A"
+  "plan_phase": "A",
+  "approval": {
+    "checkpoint_id": "approve-phase-a",
+    "actor": "Claude Code recording user approval",
+    "role": "product-manager",
+    "timestamp": "2026-12-25T19:02:07-05:00",
+    "evidence": [
+      {
+        "path": "gate-decisions.md",
+        "sha256": "10ec15c5902311cd3b385c05a4afb8d0db989b6f6bb056904bb110c1c3e6a269"
+      },
+      {
+        "path": "artifacts/approvals/phase-a-approval.json",
+        "sha256": "e4489681d999b1026b7045f84270d14da4b8b9d47c278175bcb61ba630af39b2"
+      }
+    ]
+  },
+  "approved_phases": [
+    "A"
+  ],
+  "superseded_by": "2026-12-25-4457a941",
+  "superseded_at": "2026-12-26T00:10:29.531656+00:00"
 }

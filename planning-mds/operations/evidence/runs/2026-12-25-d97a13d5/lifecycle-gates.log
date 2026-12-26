@@ -1,0 +1,8 @@
+
+### G3
+Command: python3 agents/scripts/approve-plan.py --product-root /home/gajap/uSandbox/repos/nebula/nebula-agents --feature F0011 --run-id 2026-12-25-d97a13d5 --stage G3
+Stage: G3
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -

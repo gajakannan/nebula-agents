@@ -21,7 +21,7 @@ This story pilots the thin slice before further retrieval work is built. It exte
 
 ## Acceptance Criteria
 
-- [ ] **AC01:** Run the frozen S0001 pilot comparing F0010 with the S0004/S0006 thin slice on identical tasks, snapshots and quality gates, with independent acceptance scoring. Record all attempted, accepted, failed and blocked outcomes.
+- [ ] **AC01:** When model trials are authorized, run the frozen S0001 pilot comparing F0010 with the S0004/S0006 thin slice on identical tasks, snapshots and quality gates, with independent acceptance scoring. Record all attempted, accepted, failed and blocked outcomes.
 - [ ] **AC02:** Extend `benchmark.py` to accept incorrect trials as failed attempts, include their cost, and report acceptance rate and tokens per accepted task for each arm. Quality is judged against the frozen threshold; existing offline fixture behavior stays compatible.
 - [ ] **AC03:** Take trial cost only from the dedicated sessions defined in S0001. For each arm, divide all attempted-task tokens by the accepted-task count; a zero denominator is undefined, not zero.
 - [ ] **AC04:** Report paired comparisons, sample size, variance, cached/uncached input, output/reasoning without double counting, calls/raw reads, reference/source quality, task latency and index/maintenance resources. Report these and acceptance/blocked rates separately for the frozen feature-first and known-source cohorts, as well as the aggregate. A missing or under-sampled cohort is inconclusive, not evidence for that workflow.
@@ -31,6 +31,8 @@ This story pilots the thin slice before further retrieval work is built. It exte
 - [ ] **AC08:** Pilot results may be promising, regressed or inconclusive. A measured verdict needs the confirmatory sample size fixed under S0001; if S0005 ships, that run uses the release candidate. Publish no subscription or dollar forecast.
 - [ ] **AC09:** Persist versioned manifests, results and audit references under authorized run evidence paths. Unauthorized paid/cloud runs are rejected; offline correctness remains reportable without model trials.
 - [ ] **AC10:** Feature-first trials start without source hints and include all discovery costs through task acceptance; a feature-only route list is an intermediate result. State which workflows benefit and compare each cohort with its frozen thresholds. Known-source savings alone cannot support a feature-first or general workflow savings claim. Default promotion requires confirmatory evidence meeting both cohorts' declared thresholds; a cohort regression or inconclusive result keeps the mode opt-in and records the limitation.
+
+- [ ] **AC11:** Before the pilot, record the operator's decision to authorize model trials, with a budget, or to decline them. If declined, this story may close as `inconclusive` once AC02 and the offline correctness checks pass and the decision is recorded; trial-dependent criteria are marked not run, never passed. No S0005 capability is triggered, S0005 closes as not built, and S0008 may ship the opt-in release but cannot promote a default.
 
 ## Interaction Contract
 

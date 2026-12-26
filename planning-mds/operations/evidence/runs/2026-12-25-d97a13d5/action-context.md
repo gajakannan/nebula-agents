@@ -25,4 +25,4 @@ PM-owned requirements/stories, feature stub and synchronized planning artifacts 
 
 ## Lifecycle Stage
 
-G1 scoping/clarification and G2 tracker synchronization are prepared with validation evidence. G3 requirements approval is pending. Do not start Phase B or publish an approved planning manifest without the operator's explicit approval through the current workflow.
+G1 scoping/clarification and G2 tracker synchronization are prepared with validation evidence. The operator approved the Phase A requirements at G3 on 2026-12-25. Phase B runs separately and has not started.

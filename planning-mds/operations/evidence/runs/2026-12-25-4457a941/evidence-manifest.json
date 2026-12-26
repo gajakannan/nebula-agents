@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "feature_id": "F0011",
+  "feature_slug": "engineering-intelligence-and-context-retrieval",
+  "run_id": "2026-12-25-4457a941",
+  "status": "approved",
+  "recorded_on": "2026-12-25",
+  "contract_version": "2026-12-05",
+  "contract_effective_date": "2026-12-05",
+  "feature_path_at_run_start": "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval",
+  "feature_path_at_closeout": null,
+  "feature_state": "In Progress",
+  "rerun_of": null,
+  "changed_paths": [
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval"
+  ],
+  "scm": {
+    "base_ref": "main",
+    "head_ref": "feature/F####-{slug}",
+    "diff_artifact": "artifacts/diffs/changed-files.txt"
+  },
+  "runtime_bearing": false,
+  "deployment_config_changed": false,
+  "frontend_in_scope": false,
+  "security_sensitive_scope": false,
+  "required_roles": [
+    "Quality Engineer",
+    "Code Reviewer"
+  ],
+  "gate_results": {
+    "assembly_plan_validation": {
+      "required": true,
+      "result": "PASS",
+      "artifact": "g0-assembly-plan-validation.md"
+    }
+  },
+  "files": {
+    "readme": "README.md",
+    "action_context": "action-context.md",
+    "artifact_trace": "artifact-trace.md",
+    "gate_decisions": "gate-decisions.md",
+    "commands_log": "commands.log",
+    "lifecycle_gates_log": "lifecycle-gates.log",
+    "assembly_plan_validation": "g0-assembly-plan-validation.md"
+  },
+  "role_results": {},
+  "token_usage": {
+    "artifact": "token-usage.json",
+    "agent_tool": null,
+    "turns": null,
+    "context_tokens": null,
+    "uncached_input_tokens": null,
+    "cached_input_tokens": null,
+    "cache_creation_input_tokens": null,
+    "cache_creation_1h_input_tokens": null,
+    "cache_creation_5m_input_tokens": null,
+    "output_tokens": null,
+    "cache_hit_ratio": null,
+    "compactions": null
+  },
+  "security_scans": {
+    "dependency": {},
+    "secrets": {},
+    "sast": {},
+    "dast": {}
+  },
+  "omissions": [],
+  "waivers": {},
+  "global_evidence_refs": {},
+  "action": "plan",
+  "run_scope": "base-run-only",
+  "plan_phase": "B",
+  "supersedes": [
+    "2026-12-25-d97a13d5"
+  ],
+  "approval": {
+    "checkpoint_id": "approve-phase-b",
+    "actor": "Claude Code recording user approval",
+    "role": "architect",
+    "timestamp": "2026-12-25T19:10:24-05:00",
+    "evidence": [
+      {
+        "path": "gate-decisions.md",
+        "sha256": "9bfee7c9df814e474b6d607b3b25287d531a90b9a9e18ddbeb4be22b43da9e95"
+      },
+      {
+        "path": "artifacts/approvals/phase-b-approval.json",
+        "sha256": "e0d206502a128abaecbdabfb22eb6f5366567dcd1204b5676c615ef778f07fb0"
+      }
+    ]
+  },
+  "approved_phases": [
+    "B"
+  ]
+}

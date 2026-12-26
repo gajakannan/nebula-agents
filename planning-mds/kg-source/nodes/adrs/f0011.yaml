@@ -1,0 +1,7 @@
+adrs:
+- id: adr:011-governed-source-backed-exploration
+  label: Governed, source-backed context exploration (Accepted 2026-12-25)
+  path: planning-mds/architecture/decisions/ADR-011-governed-source-backed-exploration.md
+  related_nodes:
+  - capability:governed-context-exploration
+  - capability:kg-reliability-and-efficient-retrieval

@@ -9,9 +9,10 @@
 | Checkpoint | State | Evidence / next action |
 |------------|-------|------------------------|
 | Feature creation | Drafted | Operator requested a feature incorporating the reviewed engineering plan |
-| Phase A requirements | Draft | PRD, eight stories, engineering-plan disposition and synchronized trackers |
-| Phase A approval | Pending | No explicit requirements approval recorded |
-| Phase B architecture | Not Started | Assembly plan, contracts and proposed ADR changes follow requirements approval |
+| Phase A requirements | Approved | PRD, eight stories, engineering-plan disposition and synchronized trackers |
+| Phase A approval | Approved | Operator approval recorded 2026-12-25 at G3 of planning run `2026-12-25-d97a13d5` |
+| Phase B architecture | Approved | [Assembly plan](feature-assembly-plan.md), schema and Accepted ADR-011; planning run `2026-12-25-4457a941` |
+| Phase B approval | Approved | Operator approval recorded 2026-12-25 at G5 of planning run `2026-12-25-4457a941` |
 | Implementation | Not Started | No source changes or benchmark execution authorized by this planning package |
 | Rollout / default promotion | Not Started | Independent quality, economics and operator decision required |
 
@@ -19,7 +20,9 @@ Planning run: `2026-12-25-d97a13d5` (Phase A, base-run-only). This is not a comp
 
 Requirements revision on 2026-12-25, requested after feature review: clarified combined task scope/source selection and ambiguous ownership, independent authored-reference freshness, feature-first versus known-source evaluation, and indexed range reuse after failed refresh. PRD, all affected stories and acceptance traceability reflect these changes. See [feature review corrections](engineering-plan.md#feature-review-corrections--2026-12-25). This revision updates requirements; implementation, acceptance signoffs and Phase B approval remain pending. Earlier planning-run validation evidence does not attest to this later revision.
 
-Revision checks on 2026-12-25: `validate-stories.py --strict-warnings` passed all eight F0011 stories; `validate-trackers.py --skip-feature-evidence` passed with zero errors and warnings, both with nebula-agents explicitly selected. These are document/tracker checks, not runtime acceptance evidence.
+Readiness revision on 2026-12-25, requested by the operator: moved baseline pinning to S0001's exit gate, defined closeout when model trials are declined, and limited the CI freshness check to extraction inputs. See [readiness review corrections](engineering-plan.md#readiness-review-corrections--2026-12-25). The operator approved the requirements, including this revision, on 2026-12-25; the run's `phase-a-approval-validation.json` covers it.
+
+Revision checks on 2026-12-25 (before the readiness revision): `validate-stories.py --strict-warnings` passed all eight F0011 stories; `validate-trackers.py --skip-feature-evidence` passed with zero errors and warnings, both with nebula-agents explicitly selected. These are document/tracker checks, not runtime acceptance evidence.
 
 ## Story Checklist
 
@@ -49,17 +52,17 @@ All applicable implementation and review roles are unstarted. Phase B confirms t
 | F0011-S0007 | Not Started | — | — | Not Started | Not Started | Not Started | Not Started | Not Started |
 | F0011-S0008 | Not Started | — | — | Not Started | Not Started | Not Started | Not Started | Not Started |
 
-## Required Signoff Roles (Set in Planning)
+## Required Role Matrix
 
-Proposed by PM on 2026-12-25; Architect confirmation is pending in Phase B.
+Proposed by PM and confirmed by the Architect on 2026-12-25; in effect since Phase B approval. The heading is exact because the feature-evidence validator reads only this one.
 
 | Role | Required | Why Required | Set By | Date |
 |------|----------|--------------|--------|------|
-| Quality Engineer | Yes | Independent ground truth, source/reference correctness and economics | PM proposal | 2026-12-25 |
-| Code Reviewer | Yes | Retrieval correctness, compatibility and regression | PM proposal | 2026-12-25 |
-| Security Reviewer | Yes | New source-serving, path/permission and telemetry boundaries | PM proposal | 2026-12-25 |
-| DevOps | Yes | Packaging, portability, tool/runtime and consumer rollout contract | PM proposal | 2026-12-25 |
-| Architect | Yes | Applicability, snapshot/evidence contract and ADR-010 compatibility | PM proposal | 2026-12-25 |
+| Quality Engineer | Yes | Independent ground truth, source/reference correctness and economics | Architect | 2026-12-25 |
+| Code Reviewer | Yes | Retrieval correctness, compatibility and regression | Architect | 2026-12-25 |
+| Security Reviewer | Yes | New source-serving, path/permission and telemetry boundaries | Architect | 2026-12-25 |
+| DevOps | Yes | Packaging, portability, tool/runtime and consumer rollout contract | Architect | 2026-12-25 |
+| Architect | Yes | Applicability, snapshot/evidence contract and ADR-010 compatibility | Architect | 2026-12-25 |
 
 ## Story Signoff Provenance
 
@@ -76,14 +79,16 @@ Work packages B–D remain future proposals in [engineering-plan.md](engineering
 
 - The creation shell's ambient product root named insurance-brain; all F0011 operations explicitly target nebula-agents.
 - The initial F0010 routing query reported stale extraction. Existing raw implementation/docs were reviewed; no claim of fresh symbol coverage is made. Re-establish freshness under the active workflow before implementation or model trials.
-- Dependency evidence audit remains pending. Archived F0006/F0010 status and the F0007 contract identify dependencies but do not constitute a new audit.
+- F0007's rollout HOLD and five outstanding role signoffs were accepted by the operator as a non-blocking risk on 2026-12-25; F0007 itself remains open.
+- Dependency evidence audit completed 2026-12-25; see the [assembly plan](feature-assembly-plan.md#dependency-audit).
 
 ## Tracker Sync Checklist
 
 - [x] Feature shard compiled into REGISTRY/ROADMAP and feature mappings.
 - [x] STORY-INDEX regenerated; all eight stories linked in BLUEPRINT and this file.
 - [x] Story, tracker and graph validation results recorded in the planning run.
-- [ ] Explicit operator approval and Phase B review recorded before build readiness.
+- [x] Explicit operator approval of Phase A requirements recorded (2026-12-25).
+- [x] Phase B review and approval recorded before build readiness (2026-12-25).
 
 ## Closeout Summary
 

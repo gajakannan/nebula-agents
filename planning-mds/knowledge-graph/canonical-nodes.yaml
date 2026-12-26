@@ -66,6 +66,12 @@ adrs:
     related_nodes:
       - capability:compiled-kg-projection
       - capability:kg-reliability-and-efficient-retrieval
+  - id: adr:011-governed-source-backed-exploration
+    label: Governed, source-backed context exploration (Accepted 2026-12-25)
+    path: planning-mds/architecture/decisions/ADR-011-governed-source-backed-exploration.md
+    related_nodes:
+      - capability:governed-context-exploration
+      - capability:kg-reliability-and-efficient-retrieval
 capabilities:
   - id: capability:compiled-kg-projection
     label: Compiled knowledge-graph projection
@@ -110,6 +116,16 @@ capabilities:
     source_docs:
       - planning-mds/architecture/decisions/ADR-006-f0003-artifact-identity-and-index.md
       - planning-mds/features/archive/F0003-local-agent-runtime-control-plane/F0003-S0004-evidence-artifact-store-and-retrieval-index.md
+  - id: capability:governed-context-exploration
+    label: Governed, source-backed context exploration
+    notes: Planned by F0011; not implemented. Opt-in kg_explore returns governing references and verified
+      local source in one bounded packet. Bind its source at F0011 G7.
+    related_nodes:
+      - adr:011-governed-source-backed-exploration
+      - capability:kg-reliability-and-efficient-retrieval
+    source_docs:
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md
+      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
   - id: capability:kg-reliability-and-efficient-retrieval
     label: Knowledge Graph Reliability and Efficient Retrieval
     notes: F0010 implemented and independently reviewed; user approved implementation at G4 on 2026-12-06.

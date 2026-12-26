@@ -11,10 +11,11 @@ rationale: >-
   honest legacy edge evidence, fixed budgets and accepted-task economics. Preserve the
   SpannerCG-inspired compiler, storage and federation plan as gated follow-on proposals.
 validation_gate: >-
-  Requirements and architecture approved; current F0010 baseline/protocol pinned;
-  governing-reference and legacy-evidence contracts defined; implementation
-  authorized under the existing lifecycle.
+  Requirements and architecture approved; governing-reference and legacy-evidence
+  contracts defined; implementation authorized under the existing lifecycle. S0001
+  then pins the F0010 baseline/protocol before S0002 or S0003 starts.
 affects:
+- capability:governed-context-exploration
 - capability:compiled-kg-projection
 - capability:kg-reliability-and-efficient-retrieval
 depends_on:
@@ -23,25 +24,69 @@ depends_on:
 - feature:F0010
 governed_by:
 - adr:010-kg-reliability-and-bounded-retrieval
-coverage_excluded:
-  reason: Phase A requirements draft; no implementation or new source bindings exist. Architect completes semantic mappings after requirements approval.
+- adr:011-governed-source-backed-exploration
 notes: >-
-  Feature creation is authorized; requirements and architecture are not yet approved.
+  Requirements approved 2026-12-25; architecture approved 2026-12-25. Not implemented.
   Work packages B-D and RWR/adaptive experiments are not first-release stories.
 story_mappings:
 - id: story:F0011-S0001
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+  affects:
+  - capability:governed-context-exploration
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0002
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+  affects:
+  - capability:governed-context-exploration
+  - capability:compiled-kg-projection
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0003
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+  affects:
+  - capability:governed-context-exploration
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0004
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+  affects:
+  - capability:governed-context-exploration
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0005
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+  affects:
+  - capability:governed-context-exploration
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0006
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+  affects:
+  - capability:governed-context-exploration
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0007
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+  affects:
+  - capability:governed-context-exploration
+  - capability:kg-reliability-and-efficient-retrieval
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0008
   path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+  affects:
+  - capability:governed-context-exploration
+  governed_by:
+  - adr:010-kg-reliability-and-bounded-retrieval
+  - adr:011-governed-source-backed-exploration

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "feature_id": "F0011",
+  "run_id": "2026-12-25-4457a941",
+  "phase": "B",
+  "decision": "approve",
+  "approver": "operator",
+  "recorded_by": "Claude Code",
+  "recorded_at": "2026-12-25T19:10:23-05:00",
+  "user_statement": "yes, approve Phase B and record it at G5",
+  "approved": [
+    "F0011 Phase B architecture and assembly plan",
+    "ADR-011 (Accepted); ADR-010 unchanged",
+    "Design-default limits: 16,384 bytes, 100 items, 3 s references, 60 s refresh; S0001 measures them before freezing",
+    "Shard validator to accept `supersedes` on ADR nodes"
+  ],
+  "not_approved": [
+    "Model trials or a trial budget (S0007 AC11 decision still open)",
+    "Consumer rollout or default promotion",
+    "Commit, push or pull request"
+  ],
+  "documents": {
+    "planning-mds/architecture/decisions/ADR-011-governed-source-backed-exploration.md": "21eef4e10b2c7b92e6005f172e7529d5aaf3d50572e4b6a9b2f0289a3eb3c9a6",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md": "5a37a36327e8881a20d428ddfac73e982704aa409b5c21db76d678f8c5c55b1d",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md": "d7083b0b55268be60108c9fc28b08bf922051e033e1eb7a0ef278a8dfe5c094c",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md": "4a33141a023cb2684203d7fb5c244d29359055c16369319a4a346681d64fb334",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md": "3fbfcaae27a896272dc0a11b28cf483995ddedfde7269877088865a7e6bbfae1",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md": "e744aeb5aab1889f6a250a3c18dc155cbbdeb01f1f0e32f90150a032a32acf18",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md": "adc2d4142992e7c42bb76d2ba660b79cc5b883063f2885285358aa51c5354b68",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md": "a43f56563b52b1a27be4b79f74b10e1d1931da0da7104338e7cb3e9b4ec9ee1f",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md": "181789bf77ed004b7b43d5ec9fd093d24ef98bb12f840e69f6f23d045361cf65",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/GETTING-STARTED.md": "e44e1a7d8b6fc817f86d125d74fe8f550839d8be1375fab56033be8f6a96d45b",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md": "bbefeb1bc1241f3df6d41e3577c5230ff649b67526eff247b7aaedb1fca3f421",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/README.md": "f1da878b3b77023ce70594619321d7712e1f78c341cc359e4e77a2d1c63906ab",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/STATUS.md": "1ac16529436d4585036face07384dfeba354d06bd2f22a169e17431bb91dd662",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/acceptance-criteria-checklist.md": "f68d927d810b781b55413fb5b3931036ce4bc10810c718859ed337eba4b41869",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/engineering-plan.md": "949f118e091a750ae75ba9d654713e109a381872b0d7a73bc87f78d7d8f13a84",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md": "ef00a7cc74129739452aa96b7b26eb3c76c156a06d178aedbc668c43b27b21eb",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md": "c1de41bcceb81547aae6b659faf8d59b6e32ca823904d682c4b1be0b0729a1c5",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-examples.json": "f472172275b3b914286b3161790bddfca637399de0a2241a28b555f2160504cb",
+    "planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-v1.schema.json": "2ea1ea92c3cbcf9dce6034f40e6d800a4194d47c4910b74a2302ac2a3d27705a",
+    "planning-mds/kg-source/features/F0011.yaml": "89dc3ca4f3b7d83025b02e4783540866d6a3c45ce60df2730766dda19b9d806e",
+    "planning-mds/kg-source/nodes/adrs/f0011.yaml": "fb1c45655a8a7be74eacb52d52638cdc90bbecb64fe8bccbd1def4de408bf99c",
+    "planning-mds/kg-source/nodes/capabilities/governed-context-exploration.yaml": "52b73d28883c37ef4fbf8454edb7f7535ce47cde69a75ae852ceed7af6e7a44c"
+  }
+}

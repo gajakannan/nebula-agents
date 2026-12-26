@@ -27,10 +27,6 @@ coverage:
       path: planning-mds/features/F0009-project-owned-instructions-and-checks
       reason: Reserved for lifecycle review and release coordination; working-tree implementation is not
         an approved or delivered feature, and canonical mappings await that review.
-    - id: feature:F0011
-      path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval
-      reason: Phase A requirements draft; no implementation or new source bindings exist. Architect completes
-        semantic mappings after requirements approval.
 features:
   - status: archived-done
     id: feature:F0001
@@ -116,6 +112,22 @@ features:
       - feature:F0007
     governed_by:
       - adr:010-kg-reliability-and-bounded-retrieval
+  - status: planned
+    id: feature:F0011
+    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval
+    affects:
+      - capability:compiled-kg-projection
+      - capability:governed-context-exploration
+      - capability:kg-reliability-and-efficient-retrieval
+    depends_on:
+      - feature:F0006
+      - feature:F0007
+      - feature:F0010
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
+    notes: Requirements approved 2026-12-25; architecture approved 2026-12-25. Not implemented. Work packages
+      B-D and RWR/adaptive experiments are not first-release stories.
 rules:
   - Mappings must reference canonical IDs declared in canonical-nodes.yaml.
   - Product Manager owns feature and story mapping freshness.
@@ -367,24 +379,69 @@ stories:
   - id: story:F0011-S0001
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+    affects:
+      - capability:governed-context-exploration
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0002
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+    affects:
+      - capability:compiled-kg-projection
+      - capability:governed-context-exploration
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0003
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+    affects:
+      - capability:governed-context-exploration
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0004
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+    affects:
+      - capability:governed-context-exploration
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0005
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+    affects:
+      - capability:governed-context-exploration
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0006
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+    affects:
+      - capability:governed-context-exploration
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0007
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+    affects:
+      - capability:governed-context-exploration
+      - capability:kg-reliability-and-efficient-retrieval
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0008
     feature: feature:F0011
     path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+    affects:
+      - capability:governed-context-exploration
+    governed_by:
+      - adr:010-kg-reliability-and-bounded-retrieval
+      - adr:011-governed-source-backed-exploration
