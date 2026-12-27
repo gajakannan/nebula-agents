@@ -135,8 +135,7 @@ def test_concurrent_callers_share_one_refresh(product, monkeypatch):
 
 
 def test_waiting_for_the_lock_counts_toward_the_limit(product):
-    state = I.state_folder(product)
-    with I._locked(state, time.monotonic() + 1):
+    with I._cache(product) as cache, I._locked(cache, time.monotonic() + 1):
         started = time.monotonic()
         result = current(product, seconds=0.2)
     assert (result.status, result.problem.code) == ("unavailable", "refresh_timeout")
@@ -183,7 +182,7 @@ def test_a_crash_before_publication_keeps_the_previous_generation(product, monke
     pointer = (product / I.STATE / "current.json").read_bytes()
     (product / "src/eta.py").write_text("def eta():\n    return 5\n")
     with monkeypatch.context() as patch:
-        def crash(*args):
+        def crash(*args, **options):
             raise KeyboardInterrupt
         patch.setattr(I.os, "rename", crash)
         with pytest.raises(KeyboardInterrupt):
@@ -238,6 +237,103 @@ def test_a_symlinked_state_folder_is_refused(product, tmp_path):
     assert not (tmp_path / "elsewhere/explore/generations").exists()
 
 
+@pytest.fixture
+def outside(tmp_path):
+    """A folder beside the product whose contents no refresh may touch, some named like generations."""
+    folder = tmp_path / "outside"
+    for name in ["unrelated-0", "unrelated-1", "unrelated-2", "a" * 64, "b" * 64, "c" * 64]:
+        (folder / name).mkdir(parents=True)
+        (folder / name / "keep.txt").write_text(name)
+    return folder
+
+
+def contents(folder):
+    return {p.relative_to(folder).as_posix(): p.read_bytes() if p.is_file() else None for p in folder.rglob("*")}
+
+
+@pytest.mark.parametrize("link", [".kg-state", ".kg-state/explore", ".kg-state/explore/generations"])
+def test_a_linked_cache_folder_is_refused_and_its_target_untouched(product, outside, link):
+    before = contents(outside)
+    (product / link).parent.mkdir(parents=True, exist_ok=True)
+    (product / link).symlink_to(outside, target_is_directory=True)
+    result = current(product)
+    assert (result.status, result.problem.code) == ("unavailable", "refresh_failed")
+    assert contents(outside) == before
+
+
+def test_a_cache_folder_that_is_a_file_is_refused(product):
+    I.state_folder(product)
+    (product / I.STATE / "generations").write_text("not a folder")
+    assert current(product).problem.code == "refresh_failed"
+    assert (product / I.STATE / "generations").read_text() == "not a folder"
+
+
+@pytest.mark.parametrize("name", ["generations", "explore"])
+def test_swapping_a_cache_folder_for_a_link_mid_refresh_redirects_nothing(product, outside, monkeypatch, name):
+    before, extract = contents(outside), I._extract
+    folder = product / ".kg-state/explore"
+    folder = folder / name if name == "generations" else folder
+
+    def swapping(*args):
+        extract(*args)
+        folder.rename(product / ".kg-state/moved")
+        folder.symlink_to(outside, target_is_directory=True)
+    monkeypatch.setattr(I, "_extract", swapping)
+    assert current(product).status == "unavailable"
+    assert contents(outside) == before
+
+
+@pytest.mark.parametrize("moment", ["before parsing", "after parsing"])
+def test_swapping_staging_while_the_extractor_runs_redirects_none_of_its_writes(product, outside, monkeypatch, moment):
+    """F0011-R03: the real extractor, whose staging folder is replaced after it has checked it."""
+    for name in ["symbol-index.json", "receipt.json", "code-index.json"]:
+        (outside / name).write_text("SENTINEL")
+    before, exits = contents(outside), []
+    child = ("import os, sys\nfrom pathlib import Path\nsys.path.insert(0, sys.argv[1])\nimport symbols\n"
+             "staging, build = Path(sys.argv[2]), symbols.build_symbol_bundle\n"
+             "def swap():\n    staging.rename(staging.with_name('held'))\n    staging.symlink_to(sys.argv[3])\n"
+             "def swapping(*args, **options):\n"
+             "    if sys.argv[4] == 'before parsing': swap()\n"
+             "    built = build(*args, **options)\n"
+             "    if sys.argv[4] == 'after parsing': swap()\n"
+             "    return built\n"
+             "symbols.build_symbol_bundle = swapping\nsys.exit(symbols._generate_staged(staging))\n")
+
+    def extract(root, staging, deadline):
+        exits.append(subprocess.run([sys.executable, "-c", child, str(Path(I.__file__).parent), str(staging), str(outside),
+                                     moment], cwd=root, env={**__import__("os").environ, "NEBULA_PRODUCT_ROOT": str(root)}).returncode)
+    monkeypatch.setattr(I, "_extract", extract)
+    result = current(product)
+    assert exits == [0] and contents(outside) == before
+    assert (product / I.STATE / "generations").is_dir() and result.status != "current"
+
+
+def test_a_linked_generation_is_neither_read_nor_followed_when_replaced(product, tmp_path):
+    current(product)
+    key = json.loads((product / I.STATE / "current.json").read_text())["generation"]
+    moved = tmp_path / "moved"
+    (product / I.STATE / "generations" / key).rename(moved)
+    (product / I.STATE / "generations" / key).symlink_to(moved, target_is_directory=True)
+    before = contents(moved)
+    assert I.local_generation(product) is None
+    assert current(product).problem.code == "refresh_failed"
+    assert contents(moved) == before
+
+
+def test_cleanup_leaves_anything_that_is_not_a_generation(product, outside):
+    current(product)
+    generations = product / I.STATE / "generations"
+    (generations / "notes").mkdir()
+    (generations / ("d" * 64)).symlink_to(outside, target_is_directory=True)
+    (product / I.STATE / "staging-link").symlink_to(outside, target_is_directory=True)
+    before = contents(outside)
+    for value in range(5, 8):
+        (product / "src/eta.py").write_text(f"def eta():\n    return {value}\n")
+        assert current(product).status == "current"
+    assert (generations / "notes").is_dir() and contents(outside) == before
+    assert sum(p.is_dir() and not p.is_symlink() and p.name != "notes" for p in generations.iterdir()) == 2
+
+
 def test_staging_outside_the_cache_is_refused(product, tmp_path):
     tool = Path(I.__file__).with_name("symbols.py")
     for target in [tmp_path / "out", product / "src", product / I.STATE]:
@@ -245,6 +341,11 @@ def test_staging_outside_the_cache_is_refused(product, tmp_path):
         done = subprocess.run([sys.executable, str(tool), "--staging-dir", str(target)], capture_output=True, cwd=product,
                               env={**__import__("os").environ, "NEBULA_PRODUCT_ROOT": str(product)})
         assert done.returncode == 2 and not (target / "receipt.json").exists()
+    link = product / I.STATE / "staging-link"
+    link.symlink_to(tmp_path / "out", target_is_directory=True)
+    done = subprocess.run([sys.executable, str(tool), "--staging-dir", str(link)], capture_output=True, cwd=product,
+                          env={**__import__("os").environ, "NEBULA_PRODUCT_ROOT": str(product)})
+    assert done.returncode == 2 and not list((tmp_path / "out").iterdir())
 
 
 # --------------------------------------------------------------------------- reuse of a stale range

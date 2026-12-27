@@ -1,7 +1,7 @@
 # F0011 — Engineering Intelligence and Context Retrieval — Status
 
 **Overall Status:** Planned
-**Last Updated:** 2026-12-25
+**Last Updated:** 2026-12-27
 **Phase:** MVP
 
 ## Planning and approval state
@@ -13,7 +13,7 @@
 | Phase A approval | Approved | Operator approval recorded 2026-12-25 at G3 of planning run `2026-12-25-d97a13d5` |
 | Phase B architecture | Approved | [Assembly plan](feature-assembly-plan.md), schema and Accepted ADR-011; planning run `2026-12-25-4457a941` |
 | Phase B approval | Approved | Operator approval recorded 2026-12-25 at G5 of planning run `2026-12-25-4457a941` |
-| Implementation | In Progress | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. The operator will review later (G3); G4 approval is outstanding. Committed for review by operator decision, before G3 |
+| Implementation | In Progress | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. Merged as #111 before G3. The three G3 findings of 2026-12-27 are fixed and rechecked; G3 is not formally recorded. G4 approval is outstanding |
 | Rollout / default promotion | Not Started | Independent quality, economics and operator decision required |
 
 Planning run: `2026-12-25-d97a13d5` (Phase A, base-run-only). This is not a completed-feature evidence package.
@@ -106,6 +106,15 @@ Built 2026-12-25 in `scripts/kg/references.py`.
 
 - **Model trials: declined for now** by the operator on 2026-12-25 (S0007 AC11). No trial ran and no budget was set. The S0007 economics verdict is `inconclusive`; AC01, AC04, AC07 and AC10 are not run, and none is counted as passed. The offline scoring (AC02) and correctness checks pass. The story closes after its reviews.
 - **Rollout:** enable, restart, use, disable and rollback were rehearsed in a scratch clone, 12 of 12 steps (`artifacts/s0008/rehearsal.json`). No saving is claimed and the default stays off.
+
+## G3 review
+
+The review supplied by the operator on 2026-12-27 found one High and one Medium defect and no wrong frozen answer. The recheck the same day confirmed both fixes and found one more Medium defect; a second recheck confirmed that fix, so no finding is open. The formal G3 record is still outstanding. Evidence is in run `2026-12-25-6a332607`: `g3-review-2026-12-27.md`, `g3-recheck-2026-12-27.md`, `g3-r03-final-recheck-2026-12-27.md` and `g3-remediation-2026-12-27.md`.
+
+- **F0011-R01 (High):** a link inside the private cache could redirect a refresh outside the checkout and delete folders there.
+- **F0011-R02 (Medium):** the answer scorer accepted text where numbers are required, and extra fields.
+- **F0011-R03 (Medium):** replacing the staging folder during extraction could redirect the extractor's output files.
+- insurance-crm and insurance-brain need the same fixes after they merge.
 
 ## Deferred Scope
 

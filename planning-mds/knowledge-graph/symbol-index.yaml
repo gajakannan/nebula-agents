@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-26T02:15:33+00:00'
+generated_at: '2026-12-27T21:30:46+00:00'
 summary:
-  total_symbols: 2888
+  total_symbols: 2905
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -15,13 +15,13 @@ summary:
     scripts/kg/decompile.py: 93345822643a93c3b3a45e2781735f2438e86fb42eca2aeb3feb09df1b05a6e5
     scripts/kg/diff-impact.py: eebd15afa8d505d9a6ca0aa4535bbb3b8090228aa3c27f1be098380e9b27bfc5
     scripts/kg/eval.py: 9c681fb1b36bccb6ae4147c30e3e8a6a57573e4659d16f1e520909f528777f4f
-    scripts/kg/evaluation_protocol.py: 0361a5a04892a3cd2b9997093fedb92e3c01d0c72da8bf17a6b05ef3adadcb74
+    scripts/kg/evaluation_protocol.py: 4f6486e7b3e2fccb17a73452c3f1dfce917a802e43a45cfd938d3d479e70fab4
     scripts/kg/exploration_events.py: 526bbe4d34863d41018a12d5e985d7e6f0db344b624ba0f10c5cfb03432a0b1e
     scripts/kg/explore.py: 388a5c1e1fc662480fd88d7c2fd3ccdc71ad5b0beee027a793c0d047f036542b
-    scripts/kg/extraction_contract.py: b4415f2a6dfd7e33744665b749b0c1ecf049d4f0d1e57a70e3c114dec5932d26
+    scripts/kg/extraction_contract.py: 5b6c605bc97f3f6fac1a833292ce82b098fda3fc8e7d63122a83d7930b85ee2c
     scripts/kg/hint.py: 0dcc6e549a34feb7d07561ee45acae40b6b9cc7ba9829202664438807f105ca5
     scripts/kg/hotspots.py: 9a5d65a198eacbc7adda050c7a19b8ffeb61ac728092ccd1f73232aa0250a1b5
-    scripts/kg/index_cache.py: 0a5bf58ec1e5605ae939a6bee4f4c370727a87ff49483f0b4b27b8c3d7be1cad
+    scripts/kg/index_cache.py: 9ea9e28124545af41987a4376f3b0baed538b9f1dd24c78a4c3deb7cd75443e1
     scripts/kg/kg_common.py: 18ef3f7af76f550e40fdafef2034c5265eebf795c9628b0f6ce64dc604c3b534
     scripts/kg/kg_usage.py: f56af92cca64018435bdc99145eed87bc344acfc8546e05f25bf1721dd6781df
     scripts/kg/lookup.py: 5648ab75dc6d80ec2efa515d22ec629a84627c3df3cce838dabde3d373004905
@@ -36,7 +36,7 @@ summary:
     scripts/kg/routing.py: 818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49
     scripts/kg/shard_validate.py: 413208c3918f03750de79dc81d1b41c1a0a0bbe754e5dd4f5009d4442db44089
     scripts/kg/source_snippets.py: b4202cef5ebcea25e78653209a6d485b10e46e8444e9d82396151a0a110ec7e5
-    scripts/kg/symbols.py: ab18cdc88f8e7d8b9df344165a62754e0fdac4e0c77e7e17815783d9b3d5250e
+    scripts/kg/symbols.py: d0b5c959c89e101588c1fc0597890060233daacf988c839d64de31f97156d0a5
     scripts/kg/telemetry_rotate.py: 116054e6c890edd98724e02a220d6fffe64a8ff24dda71da8fc4dd24ba22b9a3
     scripts/kg/tracker_gen.py: a1d9531ee43d2b336c7abbd248f09d9e1ce6ce1a26c0da6d3100a814fece6e34
     scripts/kg/tracker_merge.py: 9b848af8fcfb1b6520ca77e22916b96efd276150bef5279242c5d7efcf8793cd
@@ -66,12 +66,12 @@ summary:
     scripts/kg/tests/test_compile.py: 253f02b946645191e0375ca59f6662d494199b9d889e182d1bbafbd15f8a1cea
     scripts/kg/tests/test_decompile.py: 74d0ce9d3a0dd0de5fd837050430d16e44ff5bce0c761e2183b4802656622dff
     scripts/kg/tests/test_eval_source.py: 697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153
-    scripts/kg/tests/test_evaluation_protocol.py: 1d2197685229acaca00d70ac0dd59c21d639e8bf386f52973fac214d98bd395a
+    scripts/kg/tests/test_evaluation_protocol.py: 4e8c39b09c6941cb63968209e00d600c181c238ee752f5053da745d8169106f7
     scripts/kg/tests/test_exploration_events.py: 877fa6669ae8f6b352a96594638acaad31e71bc06844949c2c0bd420c183b801
     scripts/kg/tests/test_explore.py: 7af4e11f1445b28b56183486274547cad2d23fc785adf1c7e834bbc949dc9577
-    scripts/kg/tests/test_extraction_contract.py: 48b61a46abeb2001b012967d0efcf30ee00a3c2c41d97ce0f92a8cc7e1b7be46
+    scripts/kg/tests/test_extraction_contract.py: 3301389e66fcf8e7d52cf75ec0a598ef184c82c2f087a0cfda936bcffb8a061a
     scripts/kg/tests/test_f0010_review_fixes.py: 911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e
-    scripts/kg/tests/test_index_cache.py: f5002af860ad080d9daf03e2b16f15115fc74614ecb9e214cb1604acbed4dbb0
+    scripts/kg/tests/test_index_cache.py: 35eee42c65f20afa2880dd53430eec66b2bbe7a593e8a365f97e52115d440bf6
     scripts/kg/tests/test_kg_usage.py: fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5
     scripts/kg/tests/test_lookup_tier.py: 74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14
     scripts/kg/tests/test_mcp_server.py: b6f44b2d8349e0010f873270fa61454e7b4a706a032e8e4c46d8c65fb99745a5
@@ -207,12 +207,12 @@ summary:
       cached: 0
     typescript:
       files: 1
-      parsed: 0
-      cached: 1
+      parsed: 1
+      cached: 0
     csharp:
       files: 2
-      parsed: 0
-      cached: 2
+      parsed: 2
+      cached: 0
   disambiguated_ids: 11
   compilation_roots_by_language:
     python: []
@@ -263,18 +263,20 @@ symbols:
   kind: method
   name: extract
   file: scripts/kg/symbols.py
-  line: 184
+  line: 185
   signature: 'def extract(self, files: list[Path], file_to_node: dict[str, str])'
   visibility: public
   language: python
   container: BaseExtractor
-  end_line: 194
+  end_line: 195
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
+  - symbol:capability-compiled-kg-projection:test-extraction-contract.test-helper-receipts-use-open-files-and-missing-ones-are-errors
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-parse-failure-and-valid-empty-are-distinct
   - symbol:capability-compiled-kg-projection:test-index-cache.test-concurrent-callers-share-one-refresh
   - symbol:capability-compiled-kg-projection:test-index-cache.test-source-edited-during-a-refresh-is-never-published
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-a-cache-folder-for-a-link-mid-refresh-redirects-nothing
   callees: []
 - id: symbol:capability-compiled-kg-projection:benchmark.arm
   node: capability:compiled-kg-projection
@@ -425,7 +427,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:merge3.resolve-text
   - symbol:capability-compiled-kg-projection:merge3.run-full-validate
   - symbol:capability-compiled-kg-projection:source-snippets.git
-  - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.run
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-answer-anchors-are-checked-against-the-pinned-revision
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
   - symbol:capability-compiled-kg-projection:test-exploration-events.test-an-older-answer-can-explain-a-later-read
@@ -440,6 +442,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-index-cache.commit-index
   - symbol:capability-compiled-kg-projection:test-index-cache.product
   - symbol:capability-compiled-kg-projection:test-index-cache.test-staging-outside-the-cache-is-refused
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-staging-while-the-extractor-runs-redirects-none-of-its-writes
   - symbol:capability-compiled-kg-projection:test-index-cache.validate
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-returns-unmapped-payload
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-unset-preserves-legacy-error
@@ -1589,12 +1592,12 @@ symbols:
   kind: method
   name: __init__
   file: scripts/kg/symbols.py
-  line: 604
+  line: 603
   signature: def __init__(self)
   visibility: private
   language: python
   container: CsExtractor
-  end_line: 631
+  end_line: 630
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.init
   - symbol:capability-compiled-kg-projection:reference-problem.init
@@ -1617,12 +1620,12 @@ symbols:
   kind: method
   name: to_dict
   file: scripts/kg/symbols.py
-  line: 1095
+  line: 1094
   signature: def to_dict(self)
   visibility: public
   language: python
   container: DeadCodeCandidate
-  end_line: 1096
+  end_line: 1095
   callers:
   - symbol:capability-compiled-kg-projection:dead-code.main
   callees: []
@@ -2674,11 +2677,11 @@ symbols:
   kind: function
   name: freeze
   file: scripts/kg/evaluation_protocol.py
-  line: 132
+  line: 136
   signature: 'def freeze(draft: Path, directory: Path)'
   visibility: public
   language: python
-  end_line: 159
+  end_line: 163
   callers:
   - symbol:capability-compiled-kg-projection:evaluation-protocol.main
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-amendment-adds-a-version-and-never-replaces-one
@@ -2719,11 +2722,11 @@ symbols:
   kind: function
   name: main
   file: scripts/kg/evaluation_protocol.py
-  line: 195
+  line: 199
   signature: def main()
   visibility: public
   language: python
-  end_line: 216
+  end_line: 220
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
@@ -2788,7 +2791,7 @@ symbols:
   signature: 'def score(entry: dict, answer: dict)'
   visibility: public
   language: python
-  end_line: 124
+  end_line: 128
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-a-clean-saving-is-promising-but-never-measured
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-declined-trials-are-recorded-as-not-run
@@ -2835,11 +2838,11 @@ symbols:
   kind: function
   name: usage
   file: scripts/kg/evaluation_protocol.py
-  line: 175
+  line: 179
   signature: 'def usage(telemetry: Path)'
   visibility: public
   language: python
-  end_line: 192
+  end_line: 196
   callers:
   - symbol:capability-compiled-kg-projection:evaluation-protocol.main
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-usage-keeps-unlabelled-and-unattributed-calls-visible
@@ -2871,11 +2874,11 @@ symbols:
   kind: function
   name: verify
   file: scripts/kg/evaluation_protocol.py
-  line: 162
+  line: 166
   signature: 'def verify(path: Path)'
   visibility: public
   language: python
-  end_line: 172
+  end_line: 176
   callers:
   - symbol:capability-compiled-kg-projection:benchmark.main
   - symbol:capability-compiled-kg-projection:evaluation-protocol.main
@@ -2895,11 +2898,11 @@ symbols:
   kind: function
   name: _versions
   file: scripts/kg/evaluation_protocol.py
-  line: 127
+  line: 131
   signature: 'def _versions(directory: Path)'
   visibility: private
   language: python
-  end_line: 129
+  end_line: 133
   callers:
   - symbol:capability-compiled-kg-projection:evaluation-protocol.freeze
   callees: []
@@ -3655,9 +3658,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:extraction-contract.mark-stale
   - symbol:capability-compiled-kg-projection:extraction-contract.publish-generation
   - symbol:capability-compiled-kg-projection:extraction-contract.recover-generation
-  - symbol:capability-compiled-kg-projection:index-cache.refresh
   - symbol:capability-compiled-kg-projection:routing.export
-  - symbol:capability-compiled-kg-projection:symbols.generate-staged
   callees:
   - symbol:capability-compiled-kg-projection:test-compile.write
 - id: symbol:capability-compiled-kg-projection:extraction-contract.cache-identity
@@ -3681,11 +3682,11 @@ symbols:
   kind: function
   name: changed_inputs
   file: scripts/kg/extraction_contract.py
-  line: 236
+  line: 254
   signature: 'def changed_inputs(receipt: dict, root: Path)'
   visibility: public
   language: python
-  end_line: 262
+  end_line: 280
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.verify-extraction-inputs
   - symbol:capability-compiled-kg-projection:index-cache.is-current
@@ -3705,11 +3706,11 @@ symbols:
   kind: function
   name: compilation_patterns
   file: scripts/kg/extraction_contract.py
-  line: 229
+  line: 247
   signature: def compilation_patterns()
   visibility: public
   language: python
-  end_line: 233
+  end_line: 251
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.changed-inputs
   callees: []
@@ -3718,11 +3719,11 @@ symbols:
   kind: function
   name: complete_receipt
   file: scripts/kg/extraction_contract.py
-  line: 265
+  line: 283
   signature: 'def complete_receipt(receipt: object, outputs: set[str])'
   visibility: public
   language: python
-  end_line: 269
+  end_line: 287
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.verify-extraction-inputs
   - symbol:capability-compiled-kg-projection:index-cache.committed-generation
@@ -3769,6 +3770,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.collect-sidecar
   - symbol:capability-compiled-kg-projection:python-ast-extractor.extract
   - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.run
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.require-source-path
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
@@ -3805,11 +3807,11 @@ symbols:
   kind: function
   name: git_visible_files
   file: scripts/kg/extraction_contract.py
-  line: 102
+  line: 120
   signature: 'def git_visible_files(root: Path)'
   visibility: public
   language: python
-  end_line: 114
+  end_line: 132
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.changed-inputs
   - symbol:capability-compiled-kg-projection:extraction-contract.membership
@@ -3847,11 +3849,11 @@ symbols:
   kind: function
   name: is_visible
   file: scripts/kg/extraction_contract.py
-  line: 117
+  line: 135
   signature: 'def is_visible(rel: str, visible: set[str] | None)'
   visibility: public
   language: python
-  end_line: 118
+  end_line: 136
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.changed-inputs
   - symbol:capability-compiled-kg-projection:extraction-contract.membership
@@ -3865,11 +3867,11 @@ symbols:
   kind: function
   name: mark_stale
   file: scripts/kg/extraction_contract.py
-  line: 220
+  line: 238
   signature: 'def mark_stale(manifest: Path, root: Path)'
   visibility: public
   language: python
-  end_line: 223
+  end_line: 241
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   callees:
@@ -3880,11 +3882,11 @@ symbols:
   kind: function
   name: membership
   file: scripts/kg/extraction_contract.py
-  line: 121
+  line: 139
   signature: 'def membership(root: Path, pattern: str, visible: set[str] | None=None)'
   visibility: public
   language: python
-  end_line: 128
+  end_line: 146
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.changed-inputs
   - symbol:capability-compiled-kg-projection:extraction-contract.verify-generation
@@ -3895,16 +3897,30 @@ symbols:
   - symbol:capability-compiled-kg-projection:extraction-contract.git-visible-files
   - symbol:capability-compiled-kg-projection:extraction-contract.is-visible
   - symbol:capability-compiled-kg-projection:kg-common.glob-paths
+- id: symbol:capability-compiled-kg-projection:extraction-contract.open-folder
+  node: capability:compiled-kg-projection
+  kind: function
+  name: open_folder
+  file: scripts/kg/extraction_contract.py
+  line: 83
+  signature: 'def open_folder(name: str | Path, parent: int | None=None)'
+  visibility: public
+  language: python
+  end_line: 85
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.opened
+  - symbol:capability-compiled-kg-projection:symbols.generate-staged
+  callees: []
 - id: symbol:capability-compiled-kg-projection:extraction-contract.publication-lock
   node: capability:compiled-kg-projection
   kind: function
   name: publication_lock
   file: scripts/kg/extraction_contract.py
-  line: 84
+  line: 102
   signature: 'def publication_lock(state_dir: Path)'
   visibility: public
   language: python
-  end_line: 95
+  end_line: 113
   callers:
   - symbol:capability-compiled-kg-projection:symbols.main
   callees:
@@ -3914,14 +3930,14 @@ symbols:
   kind: function
   name: publish_generation
   file: scripts/kg/extraction_contract.py
-  line: 167
+  line: 185
   signature: 'def publish_generation(outputs: dict[Path, bytes], manifest: Path, root:
     Path, *, inputs: dict[str, str] | None=None, scope: str=''full'', memberships:
     dict[str, list[str]] | None=None, toolchains: dict[str, str] | None=None, implementation:
     str | None=None)'
   visibility: public
   language: python
-  end_line: 194
+  end_line: 212
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-membership-change-invalidates-valid-empty-source
@@ -3937,16 +3953,30 @@ symbols:
   - symbol:capability-compiled-kg-projection:extraction-contract.recover-generation
   - symbol:capability-compiled-kg-projection:extraction-contract.safe-target
   - symbol:capability-compiled-kg-projection:test-explore.items
+- id: symbol:capability-compiled-kg-projection:extraction-contract.read-file
+  node: capability:compiled-kg-projection
+  kind: function
+  name: read_file
+  file: scripts/kg/extraction_contract.py
+  line: 96
+  signature: 'def read_file(name: str, folder: int)'
+  visibility: public
+  language: python
+  end_line: 98
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.refresh
+  - symbol:capability-compiled-kg-projection:symbols.generate-staged
+  callees: []
 - id: symbol:capability-compiled-kg-projection:extraction-contract.recover-generation
   node: capability:compiled-kg-projection
   kind: function
   name: recover_generation
   file: scripts/kg/extraction_contract.py
-  line: 197
+  line: 215
   signature: 'def recover_generation(manifest: Path, root: Path)'
   visibility: public
   language: python
-  end_line: 217
+  end_line: 235
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.publish-generation
   - symbol:capability-compiled-kg-projection:symbols.generate
@@ -3963,11 +3993,11 @@ symbols:
   kind: function
   name: safe_target
   file: scripts/kg/extraction_contract.py
-  line: 152
+  line: 170
   signature: 'def safe_target(path: Path, root: Path)'
   visibility: public
   language: python
-  end_line: 164
+  end_line: 182
   callers:
   - symbol:capability-compiled-kg-projection:extraction-contract.mark-stale
   - symbol:capability-compiled-kg-projection:extraction-contract.publish-generation
@@ -3981,11 +4011,11 @@ symbols:
   kind: function
   name: toolchain_version
   file: scripts/kg/extraction_contract.py
-  line: 131
+  line: 149
   signature: 'def toolchain_version(name: str)'
   visibility: public
   language: python
-  end_line: 143
+  end_line: 161
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -3996,11 +4026,11 @@ symbols:
   kind: function
   name: verify_extraction_inputs
   file: scripts/kg/extraction_contract.py
-  line: 272
+  line: 290
   signature: 'def verify_extraction_inputs(manifest: Path, root: Path)'
   visibility: public
   language: python
-  end_line: 295
+  end_line: 313
   callers:
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-binding-change-fails-the-check
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-bound-edit-or-membership-change-fails-the-check-and-names-the-file
@@ -4020,11 +4050,11 @@ symbols:
   kind: function
   name: verify_generation
   file: scripts/kg/extraction_contract.py
-  line: 298
+  line: 316
   signature: 'def verify_generation(manifest: Path, root: Path)'
   visibility: public
   language: python
-  end_line: 330
+  end_line: 348
   callers:
   - symbol:capability-compiled-kg-projection:portable.check
   - symbol:capability-compiled-kg-projection:routing.build-routes
@@ -4042,6 +4072,21 @@ symbols:
   - symbol:capability-compiled-kg-projection:extraction-contract.membership
   - symbol:capability-compiled-kg-projection:extraction-contract.safe-target
   - symbol:capability-compiled-kg-projection:test-explore.items
+- id: symbol:capability-compiled-kg-projection:extraction-contract.write-new
+  node: capability:compiled-kg-projection
+  kind: function
+  name: write_new
+  file: scripts/kg/extraction_contract.py
+  line: 88
+  signature: 'def write_new(name: str, folder: int, data: bytes)'
+  visibility: public
+  language: python
+  end_line: 93
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.refresh
+  - symbol:capability-compiled-kg-projection:symbols.generate-staged
+  callees:
+  - symbol:capability-compiled-kg-projection:test-compile.write
 - id: symbol:capability-compiled-kg-projection:extraction-result.require-complete
   node: capability:compiled-kg-projection
   kind: method
@@ -4349,6 +4394,23 @@ symbols:
   callees:
   - symbol:capability-compiled-kg-projection:composer.items
   - symbol:capability-compiled-kg-projection:test-explore.items
+- id: symbol:capability-compiled-kg-projection:index-cache.cache
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _cache
+  file: scripts/kg/index_cache.py
+  line: 176
+  signature: 'def _cache(root: Path)'
+  visibility: private
+  language: python
+  end_line: 180
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.current-generation
+  - symbol:capability-compiled-kg-projection:index-cache.state-folder
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-waiting-for-the-lock-counts-toward-the-limit
+  callees:
+  - symbol:capability-compiled-kg-projection:index-cache.created
+  - symbol:capability-compiled-kg-projection:index-cache.opened
 - id: symbol:capability-compiled-kg-projection:index-cache.committed-generation
   node: capability:compiled-kg-projection
   kind: function
@@ -4368,40 +4430,55 @@ symbols:
   - symbol:capability-compiled-kg-projection:index-cache.generation-2
   - symbol:capability-compiled-kg-projection:index-cache.verified
   - symbol:capability-compiled-kg-projection:test-explore.items
+- id: symbol:capability-compiled-kg-projection:index-cache.created
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _created
+  file: scripts/kg/index_cache.py
+  line: 168
+  signature: 'def _created(name: str, parent: int)'
+  visibility: private
+  language: python
+  end_line: 172
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.cache
+  - symbol:capability-compiled-kg-projection:index-cache.refresh
+  callees:
+  - symbol:capability-compiled-kg-projection:index-cache.opened
 - id: symbol:capability-compiled-kg-projection:index-cache.current-generation
   node: capability:compiled-kg-projection
   kind: function
   name: current_generation
   file: scripts/kg/index_cache.py
-  line: 231
+  line: 271
   signature: 'def current_generation(root: Path, snapshot: AuthoredSnapshot, *, seconds:
     float=DEFAULT_SECONDS)'
   visibility: public
   language: python
-  end_line: 255
+  end_line: 294
   callers:
   - symbol:capability-compiled-kg-projection:explore.gather
   - symbol:capability-compiled-kg-projection:test-explore.built
   - symbol:capability-compiled-kg-projection:test-index-cache.current
   callees:
+  - symbol:capability-compiled-kg-projection:index-cache.cache
   - symbol:capability-compiled-kg-projection:index-cache.committed-generation
   - symbol:capability-compiled-kg-projection:index-cache.generation-result
   - symbol:capability-compiled-kg-projection:index-cache.is-current
   - symbol:capability-compiled-kg-projection:index-cache.local-generation
   - symbol:capability-compiled-kg-projection:index-cache.locked
   - symbol:capability-compiled-kg-projection:index-cache.refresh
-  - symbol:capability-compiled-kg-projection:index-cache.state-folder
   - symbol:capability-compiled-kg-projection:source-snippets.source-problem
 - id: symbol:capability-compiled-kg-projection:index-cache.extract
   node: capability:compiled-kg-projection
   kind: function
   name: _extract
   file: scripts/kg/index_cache.py
-  line: 180
+  line: 205
   signature: 'def _extract(root: Path, staging: Path, deadline: float)'
   visibility: private
   language: python
-  end_line: 199
+  end_line: 224
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.refresh
   callees:
@@ -4455,12 +4532,12 @@ symbols:
   kind: function
   name: is_current
   file: scripts/kg/index_cache.py
-  line: 135
+  line: 137
   signature: 'def is_current(generation: Generation, snapshot: AuthoredSnapshot, root:
     Path)'
   visibility: public
   language: python
-  end_line: 141
+  end_line: 143
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.current-generation
   callees:
@@ -4473,11 +4550,11 @@ symbols:
   kind: function
   name: _key
   file: scripts/kg/index_cache.py
-  line: 129
+  line: 131
   signature: 'def _key(receipt: dict)'
   visibility: private
   language: python
-  end_line: 132
+  end_line: 134
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.local-generation
   - symbol:capability-compiled-kg-projection:index-cache.refresh
@@ -4488,11 +4565,11 @@ symbols:
   kind: function
   name: _lines
   file: scripts/kg/index_cache.py
-  line: 260
+  line: 299
   signature: 'def _lines(symbol: dict, source: SourceFile)'
   visibility: private
   language: python
-  end_line: 263
+  end_line: 302
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.prove-range
   - symbol:capability-compiled-kg-projection:index-cache.symbol-range-2
@@ -4506,9 +4583,10 @@ symbols:
   signature: 'def local_generation(root: Path)'
   visibility: public
   language: python
-  end_line: 126
+  end_line: 128
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.current-generation
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-generation-is-neither-read-nor-followed-when-replaced
   - symbol:capability-compiled-kg-projection:test-index-cache.test-damaged-cache-files-are-rebuilt-not-trusted
   callees:
   - symbol:capability-compiled-kg-projection:extraction-contract.complete-receipt
@@ -4520,27 +4598,44 @@ symbols:
   kind: function
   name: _locked
   file: scripts/kg/index_cache.py
-  line: 164
-  signature: 'def _locked(state: Path, deadline: float)'
+  line: 189
+  signature: 'def _locked(cache: int, deadline: float)'
   visibility: private
   language: python
-  end_line: 177
+  end_line: 202
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.current-generation
   - symbol:capability-compiled-kg-projection:test-index-cache.test-waiting-for-the-lock-counts-toward-the-limit
   callees:
+  - symbol:capability-compiled-kg-projection:source-snippets.source-problem
+- id: symbol:capability-compiled-kg-projection:index-cache.opened
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _opened
+  file: scripts/kg/index_cache.py
+  line: 155
+  signature: 'def _opened(name: str | Path, parent: int | None=None)'
+  visibility: private
+  language: python
+  end_line: 164
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.cache
+  - symbol:capability-compiled-kg-projection:index-cache.created
+  - symbol:capability-compiled-kg-projection:index-cache.refresh
+  callees:
+  - symbol:capability-compiled-kg-projection:extraction-contract.open-folder
   - symbol:capability-compiled-kg-projection:source-snippets.source-problem
 - id: symbol:capability-compiled-kg-projection:index-cache.prove-range
   node: capability:compiled-kg-projection
   kind: function
   name: prove_range
   file: scripts/kg/index_cache.py
-  line: 266
+  line: 305
   signature: 'def prove_range(generation: Generation, snapshot: AuthoredSnapshot,
     symbol: dict, source: SourceFile, root: Path)'
   visibility: public
   language: python
-  end_line: 301
+  end_line: 340
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.symbol-range-2
   - symbol:capability-compiled-kg-projection:test-index-cache.test-compiled-languages-also-need-their-compilation-inputs
@@ -4559,37 +4654,53 @@ symbols:
   kind: function
   name: _refresh
   file: scripts/kg/index_cache.py
-  line: 202
-  signature: 'def _refresh(root: Path, state: Path, snapshot: AuthoredSnapshot, deadline:
+  line: 236
+  signature: 'def _refresh(root: Path, cache: int, snapshot: AuthoredSnapshot, deadline:
     float)'
   visibility: private
   language: python
-  end_line: 228
+  end_line: 268
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.current-generation
   callees:
-  - symbol:capability-compiled-kg-projection:extraction-contract.atomic-write
   - symbol:capability-compiled-kg-projection:extraction-contract.changed-inputs
   - symbol:capability-compiled-kg-projection:extraction-contract.complete-receipt
+  - symbol:capability-compiled-kg-projection:extraction-contract.read-file
+  - symbol:capability-compiled-kg-projection:extraction-contract.write-new
+  - symbol:capability-compiled-kg-projection:index-cache.created
   - symbol:capability-compiled-kg-projection:index-cache.extract
   - symbol:capability-compiled-kg-projection:index-cache.key
+  - symbol:capability-compiled-kg-projection:index-cache.opened
+  - symbol:capability-compiled-kg-projection:index-cache.retire
   - symbol:capability-compiled-kg-projection:source-snippets.source-problem
+- id: symbol:capability-compiled-kg-projection:index-cache.retire
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _retire
+  file: scripts/kg/index_cache.py
+  line: 227
+  signature: 'def _retire(generations: int, keep: str)'
+  visibility: private
+  language: python
+  end_line: 233
+  callers:
+  - symbol:capability-compiled-kg-projection:index-cache.refresh
+  callees: []
 - id: symbol:capability-compiled-kg-projection:index-cache.state-folder
   node: capability:compiled-kg-projection
   kind: function
   name: state_folder
   file: scripts/kg/index_cache.py
-  line: 152
+  line: 183
   signature: 'def state_folder(root: Path)'
   visibility: public
   language: python
-  end_line: 160
+  end_line: 185
   callers:
   - symbol:capability-compiled-kg-projection:explore.set-enabled
-  - symbol:capability-compiled-kg-projection:index-cache.current-generation
-  - symbol:capability-compiled-kg-projection:test-index-cache.test-waiting-for-the-lock-counts-toward-the-limit
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-cache-folder-that-is-a-file-is-refused
   callees:
-  - symbol:capability-compiled-kg-projection:source-snippets.source-problem
+  - symbol:capability-compiled-kg-projection:index-cache.cache
 - id: symbol:capability-compiled-kg-projection:index-cache.symbol-range
   node: capability:compiled-kg-projection
   kind: class
@@ -4609,12 +4720,12 @@ symbols:
   kind: function
   name: symbol_range
   file: scripts/kg/index_cache.py
-  line: 304
+  line: 343
   signature: 'def symbol_range(result: GenerationResult, snapshot: AuthoredSnapshot,
     symbol: dict, source: SourceFile, root: Path)'
   visibility: public
   language: python
-  end_line: 315
+  end_line: 354
   callers:
   - symbol:capability-compiled-kg-projection:explore.gather
   - symbol:capability-compiled-kg-projection:test-index-cache.reuse
@@ -4648,11 +4759,11 @@ symbols:
   kind: function
   name: _without_projection
   file: scripts/kg/index_cache.py
-  line: 144
+  line: 146
   signature: 'def _without_projection(receipt: dict)'
   visibility: private
   language: python
-  end_line: 147
+  end_line: 149
   callers:
   - symbol:capability-compiled-kg-projection:index-cache.is-current
   - symbol:capability-compiled-kg-projection:index-cache.prove-range
@@ -7936,12 +8047,12 @@ symbols:
   kind: method
   name: _collect_sidecar
   file: scripts/kg/symbols.py
-  line: 263
+  line: 264
   signature: 'def _collect_sidecar(self, bound_rels: set[str], bound_names: set[str])'
   visibility: private
   language: python
   container: PythonAstExtractor
-  end_line: 335
+  end_line: 336
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.extract
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
@@ -7954,18 +8065,20 @@ symbols:
   kind: method
   name: extract
   file: scripts/kg/symbols.py
-  line: 222
+  line: 223
   signature: 'def extract(self, files: list[Path], file_to_node: dict[str, str])'
   visibility: public
   language: python
   container: PythonAstExtractor
-  end_line: 261
+  end_line: 262
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
+  - symbol:capability-compiled-kg-projection:test-extraction-contract.test-helper-receipts-use-open-files-and-missing-ones-are-errors
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-parse-failure-and-valid-empty-are-distinct
   - symbol:capability-compiled-kg-projection:test-index-cache.test-concurrent-callers-share-one-refresh
   - symbol:capability-compiled-kg-projection:test-index-cache.test-source-edited-during-a-refresh-is-never-published
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-a-cache-folder-for-a-link-mid-refresh-redirects-nothing
   callees:
   - symbol:capability-compiled-kg-projection:extraction-contract.extraction-error
   - symbol:capability-compiled-kg-projection:python-ast-extractor.collect-sidecar
@@ -7975,12 +8088,12 @@ symbols:
   kind: method
   name: __init__
   file: scripts/kg/symbols.py
-  line: 216
+  line: 217
   signature: def __init__(self)
   visibility: private
   language: python
   container: PythonAstExtractor
-  end_line: 220
+  end_line: 221
   callers:
   - symbol:capability-compiled-kg-projection:cs-extractor.init
   - symbol:capability-compiled-kg-projection:reference-problem.init
@@ -8003,12 +8116,12 @@ symbols:
   kind: method
   name: _walk
   file: scripts/kg/symbols.py
-  line: 337
+  line: 338
   signature: 'def _walk(self, tree: ast.Module, rel: str, node_id: str, records: list[SymbolRecord])'
   visibility: private
   language: python
   container: PythonAstExtractor
-  end_line: 386
+  end_line: 387
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.extract
   callees:
@@ -9989,9 +10102,9 @@ symbols:
   - symbol:capability-compiled-kg-projection:index-cache.current-generation
   - symbol:capability-compiled-kg-projection:index-cache.extract
   - symbol:capability-compiled-kg-projection:index-cache.locked
+  - symbol:capability-compiled-kg-projection:index-cache.opened
   - symbol:capability-compiled-kg-projection:index-cache.prove-range
   - symbol:capability-compiled-kg-projection:index-cache.refresh
-  - symbol:capability-compiled-kg-projection:index-cache.state-folder
   - symbol:capability-compiled-kg-projection:index-cache.symbol-range-2
   - symbol:capability-compiled-kg-projection:source-file.slice
   - symbol:capability-compiled-kg-projection:source-snippets.git
@@ -10031,38 +10144,39 @@ symbols:
   kind: method
   name: extract
   file: scripts/kg/symbols.py
-  line: 421
+  line: 445
   signature: 'def extract(self, files: list[Path], file_to_node: dict[str, str])'
   visibility: public
   language: python
   container: SubprocessExtractor
-  end_line: 572
+  end_line: 571
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
+  - symbol:capability-compiled-kg-projection:test-extraction-contract.test-helper-receipts-use-open-files-and-missing-ones-are-errors
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-parse-failure-and-valid-empty-are-distinct
   - symbol:capability-compiled-kg-projection:test-index-cache.test-concurrent-callers-share-one-refresh
   - symbol:capability-compiled-kg-projection:test-index-cache.test-source-edited-during-a-refresh-is-never-published
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-a-cache-folder-for-a-link-mid-refresh-redirects-nothing
   callees:
-  - symbol:capability-compiled-kg-projection:benchmark.run
   - symbol:capability-compiled-kg-projection:extraction-contract.extraction-error
   - symbol:capability-compiled-kg-projection:extraction-contract.extraction-result
   - symbol:capability-compiled-kg-projection:extraction-result.require-complete
   - symbol:capability-compiled-kg-projection:subprocess-extractor.is-available
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.run
   - symbol:capability-compiled-kg-projection:symbols.symbol-id
   - symbol:capability-compiled-kg-projection:symbols.symbol-record
-  - symbol:capability-compiled-kg-projection:test-exploration-events.run
 - id: symbol:capability-compiled-kg-projection:subprocess-extractor.init
   node: capability:compiled-kg-projection
   kind: method
   name: __init__
   file: scripts/kg/symbols.py
-  line: 406
+  line: 407
   signature: def __init__(self)
   visibility: private
   language: python
   container: SubprocessExtractor
-  end_line: 416
+  end_line: 417
   callers:
   - symbol:capability-compiled-kg-projection:cs-extractor.init
   - symbol:capability-compiled-kg-projection:python-ast-extractor.init
@@ -10085,28 +10199,45 @@ symbols:
   kind: method
   name: is_available
   file: scripts/kg/symbols.py
-  line: 418
+  line: 419
   signature: def is_available(self)
   visibility: public
   language: python
   container: SubprocessExtractor
-  end_line: 419
+  end_line: 420
   callers:
   - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
   callees: []
+- id: symbol:capability-compiled-kg-projection:subprocess-extractor.run
+  node: capability:compiled-kg-projection
+  kind: method
+  name: _run
+  file: scripts/kg/symbols.py
+  line: 422
+  signature: 'def _run(self, cli: list[str], payload: list[str], passed: list[int])'
+  visibility: private
+  language: python
+  container: SubprocessExtractor
+  end_line: 443
+  callers:
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
+  callees:
+  - symbol:capability-compiled-kg-projection:benchmark.run
+  - symbol:capability-compiled-kg-projection:extraction-contract.extraction-error
+  - symbol:capability-compiled-kg-projection:test-exploration-events.run
 - id: symbol:capability-compiled-kg-projection:symbol-record.to-cache-dict
   node: capability:compiled-kg-projection
   kind: method
   name: to_cache_dict
   file: scripts/kg/symbols.py
-  line: 124
+  line: 125
   signature: def to_cache_dict(self)
   visibility: public
   language: python
   container: SymbolRecord
-  end_line: 125
+  end_line: 126
   callers:
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
   callees: []
@@ -10115,12 +10246,12 @@ symbols:
   kind: method
   name: to_index_dict
   file: scripts/kg/symbols.py
-  line: 127
+  line: 128
   signature: def to_index_dict(self)
   visibility: public
   language: python
   container: SymbolRecord
-  end_line: 144
+  end_line: 145
   callers:
   - symbol:capability-compiled-kg-projection:decisions.main
   - symbol:capability-compiled-kg-projection:decisions.write-decisions-index
@@ -10131,11 +10262,11 @@ symbols:
   kind: class
   name: BaseExtractor
   file: scripts/kg/symbols.py
-  line: 181
+  line: 182
   signature: class BaseExtractor
   visibility: public
   language: python
-  end_line: 194
+  end_line: 195
   callers: []
   callees: []
 - id: symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
@@ -10143,12 +10274,12 @@ symbols:
   kind: function
   name: build_symbol_bundle
   file: scripts/kg/symbols.py
-  line: 1302
+  line: 1301
   signature: 'def build_symbol_bundle(bundle: dict[str, Any], *, node_filter: set[str]
     | None, language_filter: set[str] | None, force: bool)'
   visibility: public
   language: python
-  end_line: 1449
+  end_line: 1448
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   - symbol:capability-compiled-kg-projection:symbols.generate-staged
@@ -10186,11 +10317,11 @@ symbols:
   kind: function
   name: collect_test_files
   file: scripts/kg/symbols.py
-  line: 761
+  line: 760
   signature: 'def collect_test_files(bundle: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 778
+  end_line: 777
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -10200,12 +10331,12 @@ symbols:
   kind: function
   name: collect_work_items
   file: scripts/kg/symbols.py
-  line: 781
+  line: 780
   signature: 'def collect_work_items(bundle: dict[str, Any], node_filter: set[str]
     | None, language_filter: set[str] | None)'
   visibility: public
   language: python
-  end_line: 797
+  end_line: 796
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -10217,11 +10348,11 @@ symbols:
   kind: function
   name: compilation_roots_hash
   file: scripts/kg/symbols.py
-  line: 693
+  line: 692
   signature: 'def compilation_roots_hash(roots: list[str])'
   visibility: public
   language: python
-  end_line: 697
+  end_line: 696
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -10231,12 +10362,12 @@ symbols:
   kind: function
   name: compute_reachability
   file: scripts/kg/symbols.py
-  line: 1130
+  line: 1129
   signature: 'def compute_reachability(records: list[SymbolRecord], bundle: dict[str,
     Any], *, entry_node_kinds: frozenset[str]=DEFAULT_ENTRY_NODE_KINDS)'
   visibility: public
   language: python
-  end_line: 1165
+  end_line: 1164
   callers:
   - symbol:capability-compiled-kg-projection:symbols.find-dead-code-candidates
   callees:
@@ -10247,11 +10378,11 @@ symbols:
   kind: class
   name: CsExtractor
   file: scripts/kg/symbols.py
-  line: 595
+  line: 594
   signature: class CsExtractor
   visibility: public
   language: python
-  end_line: 631
+  end_line: 630
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.test-stale-prebuilt-csharp-extractor-is-not-used
@@ -10261,11 +10392,11 @@ symbols:
   kind: class
   name: DeadCodeCandidate
   file: scripts/kg/symbols.py
-  line: 1083
+  line: 1082
   signature: class DeadCodeCandidate
   visibility: public
   language: python
-  end_line: 1096
+  end_line: 1095
   callers:
   - symbol:capability-compiled-kg-projection:symbols.find-dead-code-candidates
   callees: []
@@ -10274,11 +10405,11 @@ symbols:
   kind: function
   name: disambiguate_ids
   file: scripts/kg/symbols.py
-  line: 1283
+  line: 1282
   signature: 'def disambiguate_ids(records: list[SymbolRecord])'
   visibility: public
   language: python
-  end_line: 1299
+  end_line: 1298
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -10289,11 +10420,11 @@ symbols:
   kind: class
   name: FileCacheEntry
   file: scripts/kg/symbols.py
-  line: 640
+  line: 639
   signature: class FileCacheEntry
   visibility: public
   language: python
-  end_line: 644
+  end_line: 643
   callers:
   - symbol:capability-compiled-kg-projection:symbols.load-cache
   - symbol:capability-compiled-kg-projection:symbols.run-extractor
@@ -10304,13 +10435,13 @@ symbols:
   kind: function
   name: find_dead_code_candidates
   file: scripts/kg/symbols.py
-  line: 1211
+  line: 1210
   signature: 'def find_dead_code_candidates(records: list[SymbolRecord], bundle: dict[str,
     Any], *, min_confidence: float=0.7, entry_node_kinds: frozenset[str]=DEFAULT_ENTRY_NODE_KINDS,
     skip_kinds: frozenset[str]=DEAD_CODE_SKIP_KINDS)'
   visibility: public
   language: python
-  end_line: 1249
+  end_line: 1248
   callers:
   - symbol:capability-compiled-kg-projection:dead-code.main
   callees:
@@ -10323,11 +10454,11 @@ symbols:
   kind: function
   name: _generate
   file: scripts/kg/symbols.py
-  line: 1740
+  line: 1749
   signature: def _generate(args)
   visibility: private
   language: python
-  end_line: 1825
+  end_line: 1834
   callers:
   - symbol:capability-compiled-kg-projection:symbols.main
   callees:
@@ -10352,16 +10483,18 @@ symbols:
   kind: function
   name: _generate_staged
   file: scripts/kg/symbols.py
-  line: 1707
+  line: 1706
   signature: 'def _generate_staged(staging: Path)'
   visibility: private
   language: python
-  end_line: 1737
+  end_line: 1746
   callers:
   - symbol:capability-compiled-kg-projection:symbols.main
   callees:
-  - symbol:capability-compiled-kg-projection:extraction-contract.atomic-write
   - symbol:capability-compiled-kg-projection:extraction-contract.implementation-identity
+  - symbol:capability-compiled-kg-projection:extraction-contract.open-folder
+  - symbol:capability-compiled-kg-projection:extraction-contract.read-file
+  - symbol:capability-compiled-kg-projection:extraction-contract.write-new
   - symbol:capability-compiled-kg-projection:kg-common.build-binding-index
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.source-inputs
@@ -10371,11 +10504,11 @@ symbols:
   kind: function
   name: hash_file
   file: scripts/kg/symbols.py
-  line: 684
+  line: 683
   signature: 'def hash_file(path: Path)'
   visibility: public
   language: python
-  end_line: 685
+  end_line: 684
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.generate
@@ -10388,12 +10521,12 @@ symbols:
   kind: function
   name: identify_entry_points
   file: scripts/kg/symbols.py
-  line: 1107
+  line: 1106
   signature: 'def identify_entry_points(records: list[SymbolRecord], bundle: dict[str,
     Any], *, entry_node_kinds: frozenset[str]=DEFAULT_ENTRY_NODE_KINDS)'
   visibility: public
   language: python
-  end_line: 1127
+  end_line: 1126
   callers:
   - symbol:capability-compiled-kg-projection:symbols.compute-reachability
   callees:
@@ -10404,12 +10537,12 @@ symbols:
   kind: function
   name: invalidate_cache_by_language
   file: scripts/kg/symbols.py
-  line: 717
+  line: 716
   signature: 'def invalidate_cache_by_language(cache: dict[str, FileCacheEntry], languages:
     set[str])'
   visibility: public
   language: python
-  end_line: 729
+  end_line: 728
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees: []
@@ -10418,11 +10551,11 @@ symbols:
   kind: function
   name: _is_framework_entry_file
   file: scripts/kg/symbols.py
-  line: 1103
+  line: 1102
   signature: 'def _is_framework_entry_file(file_rel: str)'
   visibility: private
   language: python
-  end_line: 1104
+  end_line: 1103
   callers:
   - symbol:capability-compiled-kg-projection:symbols.identify-entry-points
   callees: []
@@ -10431,11 +10564,11 @@ symbols:
   kind: function
   name: _is_framework_entry_name
   file: scripts/kg/symbols.py
-  line: 1099
+  line: 1098
   signature: 'def _is_framework_entry_name(name: str)'
   visibility: private
   language: python
-  end_line: 1100
+  end_line: 1099
   callers:
   - symbol:capability-compiled-kg-projection:symbols.identify-entry-points
   callees: []
@@ -10444,11 +10577,11 @@ symbols:
   kind: function
   name: load_cache
   file: scripts/kg/symbols.py
-  line: 647
+  line: 646
   signature: def load_cache()
   visibility: public
   language: python
-  end_line: 665
+  end_line: 664
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -10460,11 +10593,11 @@ symbols:
   kind: function
   name: load_existing_unbound_invocations
   file: scripts/kg/symbols.py
-  line: 1452
+  line: 1451
   signature: 'def load_existing_unbound_invocations(authoritative_languages: set[str])'
   visibility: public
   language: python
-  end_line: 1470
+  end_line: 1469
   callers:
   - symbol:capability-compiled-kg-projection:symbols.write-unbound-but-referenced
   callees: []
@@ -10473,11 +10606,11 @@ symbols:
   kind: function
   name: load_existing_unbound_languages
   file: scripts/kg/symbols.py
-  line: 1473
+  line: 1472
   signature: def load_existing_unbound_languages()
   visibility: public
   language: python
-  end_line: 1488
+  end_line: 1487
   callers:
   - symbol:capability-compiled-kg-projection:symbols.symbol-index-payload
   callees: []
@@ -10486,11 +10619,11 @@ symbols:
   kind: function
   name: load_previous_roots_hashes
   file: scripts/kg/symbols.py
-  line: 700
+  line: 699
   signature: def load_previous_roots_hashes()
   visibility: public
   language: python
-  end_line: 707
+  end_line: 706
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees:
@@ -10501,11 +10634,11 @@ symbols:
   kind: function
   name: load_symbol_records
   file: scripts/kg/symbols.py
-  line: 1252
+  line: 1251
   signature: def load_symbol_records()
   visibility: public
   language: python
-  end_line: 1280
+  end_line: 1279
   callers:
   - symbol:capability-compiled-kg-projection:dead-code.main
   callees:
@@ -10515,11 +10648,11 @@ symbols:
   kind: function
   name: main
   file: scripts/kg/symbols.py
-  line: 1649
+  line: 1648
   signature: def main()
   visibility: public
   language: python
-  end_line: 1697
+  end_line: 1696
   callers:
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-an-altered-protocol-is-refused
   - symbol:capability-compiled-kg-projection:test-accepted-tasks.test-the-fixture-is-the-frozen-protocol-and-the-command-accepts-it
@@ -10551,11 +10684,11 @@ symbols:
   kind: function
   name: normalized_compilation_roots
   file: scripts/kg/symbols.py
-  line: 688
+  line: 687
   signature: 'def normalized_compilation_roots(roots: list[str])'
   visibility: public
   language: python
-  end_line: 690
+  end_line: 689
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:symbols.compilation-roots-hash
@@ -10565,11 +10698,11 @@ symbols:
   kind: function
   name: _py_signature
   file: scripts/kg/symbols.py
-  line: 201
+  line: 202
   signature: 'def _py_signature(node: ast.FunctionDef | ast.AsyncFunctionDef)'
   visibility: private
   language: python
-  end_line: 204
+  end_line: 205
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.walk
   callees: []
@@ -10578,11 +10711,11 @@ symbols:
   kind: function
   name: _py_visibility
   file: scripts/kg/symbols.py
-  line: 197
+  line: 198
   signature: 'def _py_visibility(name: str)'
   visibility: private
   language: python
-  end_line: 198
+  end_line: 199
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.walk
   callees: []
@@ -10591,11 +10724,11 @@ symbols:
   kind: class
   name: PythonAstExtractor
   file: scripts/kg/symbols.py
-  line: 207
+  line: 208
   signature: class PythonAstExtractor
   visibility: public
   language: python
-  end_line: 386
+  end_line: 387
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-binding-move-and-legacy-empty-cache-are-reparsed
@@ -10607,11 +10740,11 @@ symbols:
   kind: class
   name: ReachabilityRecord
   file: scripts/kg/symbols.py
-  line: 1074
+  line: 1073
   signature: class ReachabilityRecord
   visibility: public
   language: python
-  end_line: 1079
+  end_line: 1078
   callers:
   - symbol:capability-compiled-kg-projection:symbols.compute-reachability
   callees: []
@@ -10620,11 +10753,11 @@ symbols:
   kind: function
   name: require_source_path
   file: scripts/kg/symbols.py
-  line: 755
+  line: 754
   signature: 'def require_source_path(path: Path)'
   visibility: public
   language: python
-  end_line: 758
+  end_line: 757
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.collect-sidecar
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
@@ -10636,11 +10769,11 @@ symbols:
   kind: function
   name: resolve_call_edges
   file: scripts/kg/symbols.py
-  line: 858
+  line: 857
   signature: 'def resolve_call_edges(records: list[SymbolRecord])'
   visibility: public
   language: python
-  end_line: 982
+  end_line: 981
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees: []
@@ -10649,11 +10782,11 @@ symbols:
   kind: function
   name: resolve_files_for_binding
   file: scripts/kg/symbols.py
-  line: 737
+  line: 736
   signature: 'def resolve_files_for_binding(binding: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 752
+  end_line: 751
   callers:
   - symbol:capability-compiled-kg-projection:symbols.collect-work-items
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-source-symlink-cannot-escape-product-root
@@ -10665,13 +10798,13 @@ symbols:
   kind: function
   name: run_extractor
   file: scripts/kg/symbols.py
-  line: 800
+  line: 799
   signature: 'def run_extractor(extractor: BaseExtractor, files: list[Path], file_to_node:
     dict[str, str], cache: dict[str, FileCacheEntry], new_cache: dict[str, FileCacheEntry],
     force: bool, stats: dict[str, int])'
   visibility: public
   language: python
-  end_line: 855
+  end_line: 854
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-binding-move-and-legacy-empty-cache-are-reparsed
@@ -10694,11 +10827,11 @@ symbols:
   kind: function
   name: save_cache
   file: scripts/kg/symbols.py
-  line: 668
+  line: 667
   signature: 'def save_cache(cache: dict[str, FileCacheEntry])'
   visibility: public
   language: python
-  end_line: 681
+  end_line: 680
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   callees:
@@ -10709,11 +10842,11 @@ symbols:
   kind: function
   name: save_roots_hashes
   file: scripts/kg/symbols.py
-  line: 710
+  line: 709
   signature: 'def save_roots_hashes(hashes: dict[str, str])'
   visibility: public
   language: python
-  end_line: 714
+  end_line: 713
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   callees: []
@@ -10722,12 +10855,12 @@ symbols:
   kind: function
   name: _score_dead_code
   file: scripts/kg/symbols.py
-  line: 1168
+  line: 1167
   signature: 'def _score_dead_code(rec: SymbolRecord, bundle: dict[str, Any], referenced_nodes:
     set[str])'
   visibility: private
   language: python
-  end_line: 1208
+  end_line: 1207
   callers:
   - symbol:capability-compiled-kg-projection:symbols.find-dead-code-candidates
   callees: []
@@ -10736,11 +10869,11 @@ symbols:
   kind: function
   name: slug
   file: scripts/kg/symbols.py
-  line: 150
+  line: 151
   signature: 'def slug(text: str)'
   visibility: public
   language: python
-  end_line: 157
+  end_line: 158
   callers:
   - symbol:capability-compiled-kg-projection:decisions.decision-id
   - symbol:capability-compiled-kg-projection:symbols.symbol-id
@@ -10750,11 +10883,11 @@ symbols:
   kind: function
   name: _source_inputs
   file: scripts/kg/symbols.py
-  line: 1700
+  line: 1699
   signature: 'def _source_inputs(records: list[SymbolRecord])'
   visibility: private
   language: python
-  end_line: 1704
+  end_line: 1703
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   - symbol:capability-compiled-kg-projection:symbols.generate-staged
@@ -10765,12 +10898,13 @@ symbols:
   kind: class
   name: SubprocessExtractor
   file: scripts/kg/symbols.py
-  line: 394
+  line: 395
   signature: class SubprocessExtractor
   visibility: public
   language: python
-  end_line: 572
+  end_line: 571
   callers:
+  - symbol:capability-compiled-kg-projection:test-extraction-contract.test-helper-receipts-use-open-files-and-missing-ones-are-errors
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-missing-toolchain-is-checked-before-warm-cache
   callees: []
 - id: symbol:capability-compiled-kg-projection:symbols.symbol-id
@@ -10778,12 +10912,12 @@ symbols:
   kind: function
   name: symbol_id
   file: scripts/kg/symbols.py
-  line: 160
+  line: 161
   signature: 'def symbol_id(node: str, container: str | None, name: str, file_rel:
     str | None=None)'
   visibility: public
   language: python
-  end_line: 173
+  end_line: 174
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.walk
   - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
@@ -10795,12 +10929,12 @@ symbols:
   kind: function
   name: symbol_index_payload
   file: scripts/kg/symbols.py
-  line: 1613
+  line: 1612
   signature: 'def symbol_index_payload(records: list[SymbolRecord], summary: dict[str,
     Any])'
   visibility: public
   language: python
-  end_line: 1637
+  end_line: 1636
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate-staged
   - symbol:capability-compiled-kg-projection:symbols.write-symbol-index
@@ -10813,11 +10947,11 @@ symbols:
   kind: class
   name: SymbolRecord
   file: scripts/kg/symbols.py
-  line: 76
+  line: 77
   signature: class SymbolRecord
   visibility: public
   language: python
-  end_line: 144
+  end_line: 145
   callers:
   - symbol:capability-compiled-kg-projection:python-ast-extractor.walk
   - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
@@ -10830,11 +10964,11 @@ symbols:
   kind: class
   name: TsExtractor
   file: scripts/kg/symbols.py
-  line: 575
+  line: 574
   signature: class TsExtractor
   visibility: public
   language: python
-  end_line: 592
+  end_line: 591
   callers:
   - symbol:capability-compiled-kg-projection:symbols.build-symbol-bundle
   callees: []
@@ -10843,12 +10977,12 @@ symbols:
   kind: function
   name: write_symbol_index
   file: scripts/kg/symbols.py
-  line: 1640
+  line: 1639
   signature: 'def write_symbol_index(records: list[SymbolRecord], summary: dict[str,
     Any])'
   visibility: public
   language: python
-  end_line: 1646
+  end_line: 1645
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   callees:
@@ -10858,12 +10992,12 @@ symbols:
   kind: function
   name: write_unbound_but_referenced
   file: scripts/kg/symbols.py
-  line: 1491
+  line: 1490
   signature: 'def write_unbound_but_referenced(sidecar_by_language: dict[str, list[dict[str,
     Any]]], records: list[SymbolRecord], authoritative_languages: set[str])'
   visibility: public
   language: python
-  end_line: 1610
+  end_line: 1609
   callers:
   - symbol:capability-compiled-kg-projection:symbols.generate
   - symbol:capability-compiled-kg-projection:test-symbols-sidecar.test-unbound-sidecar-preserves-non-refreshed-languages
@@ -11687,6 +11821,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:evaluation-protocol.freeze
   - symbol:capability-compiled-kg-projection:explore.main
   - symbol:capability-compiled-kg-projection:extraction-contract.atomic-write
+  - symbol:capability-compiled-kg-projection:extraction-contract.write-new
   - symbol:capability-compiled-kg-projection:hint.main
   - symbol:capability-compiled-kg-projection:hotspots.main
   - symbol:capability-compiled-kg-projection:kg-common.emit-telemetry
@@ -12002,12 +12137,12 @@ symbols:
   kind: function
   name: test_command_line_reports_errors_without_a_traceback
   file: scripts/kg/tests/test_evaluation_protocol.py
-  line: 172
+  line: 176
   signature: def test_command_line_reports_errors_without_a_traceback(saved, monkeypatch,
     capsys)
   visibility: public
   language: python
-  end_line: 183
+  end_line: 187
   is_test: true
   callers: []
   callees:
@@ -12148,7 +12283,7 @@ symbols:
   signature: def test_scoring_is_strict_about_types_and_ignores_list_order()
   visibility: public
   language: python
-  end_line: 159
+  end_line: 163
   is_test: true
   callers: []
   callees:
@@ -12174,11 +12309,11 @@ symbols:
   kind: function
   name: test_usage_keeps_unlabelled_and_unattributed_calls_visible
   file: scripts/kg/tests/test_evaluation_protocol.py
-  line: 162
+  line: 166
   signature: def test_usage_keeps_unlabelled_and_unattributed_calls_visible(tmp_path)
   visibility: public
   language: python
-  end_line: 169
+  end_line: 173
   is_test: true
   callers: []
   callees:
@@ -12243,7 +12378,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:merge3.resolve-text
   - symbol:capability-compiled-kg-projection:merge3.run-full-validate
   - symbol:capability-compiled-kg-projection:source-snippets.git
-  - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.run
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-answer-anchors-are-checked-against-the-pinned-revision
   - symbol:capability-compiled-kg-projection:test-evaluation-protocol.test-command-line-reports-errors-without-a-traceback
   - symbol:capability-compiled-kg-projection:test-exploration-events.test-an-older-answer-can-explain-a-later-read
@@ -12258,6 +12393,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-index-cache.commit-index
   - symbol:capability-compiled-kg-projection:test-index-cache.product
   - symbol:capability-compiled-kg-projection:test-index-cache.test-staging-outside-the-cache-is-refused
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-staging-while-the-extractor-runs-redirects-none-of-its-writes
   - symbol:capability-compiled-kg-projection:test-index-cache.validate
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-returns-unmapped-payload
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-unset-preserves-legacy-error
@@ -13334,11 +13470,11 @@ symbols:
   kind: function
   name: fixture_outputs
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 126
+  line: 147
   signature: def fixture_outputs(tmp_path)
   visibility: public
   language: python
-  end_line: 129
+  end_line: 150
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-membership-change-invalidates-valid-empty-source
@@ -13352,11 +13488,11 @@ symbols:
   kind: function
   name: test_binding_move_and_legacy_empty_cache_are_reparsed
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 107
+  line: 128
   signature: def test_binding_move_and_legacy_empty_cache_are_reparsed(tmp_path, monkeypatch)
   visibility: public
   language: python
-  end_line: 123
+  end_line: 144
   is_test: true
   callers: []
   callees:
@@ -13415,15 +13551,33 @@ symbols:
   kind: function
   name: test_generation_requires_expected_artifacts
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 179
+  line: 200
   signature: def test_generation_requires_expected_artifacts(tmp_path)
   visibility: public
   language: python
-  end_line: 183
+  end_line: 204
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:extraction-contract.verify-generation
+- id: symbol:capability-compiled-kg-projection:test-extraction-contract.test-helper-receipts-use-open-files-and-missing-ones-are-errors
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_helper_receipts_use_open_files_and_missing_ones_are_errors
+  file: scripts/kg/tests/test_extraction_contract.py
+  line: 96
+  signature: def test_helper_receipts_use_open_files_and_missing_ones_are_errors(tmp_path,
+    monkeypatch)
+  visibility: public
+  language: python
+  end_line: 114
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:base-extractor.extract
+  - symbol:capability-compiled-kg-projection:python-ast-extractor.extract
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
+  - symbol:capability-compiled-kg-projection:symbols.subprocess-extractor
 - id: symbol:capability-compiled-kg-projection:test-extraction-contract.test-membership-change-invalidates-valid-empty-source
   node: capability:compiled-kg-projection
   kind: function
@@ -13445,11 +13599,11 @@ symbols:
   kind: function
   name: test_missing_toolchain_is_checked_before_warm_cache
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 96
+  line: 117
   signature: def test_missing_toolchain_is_checked_before_warm_cache(tmp_path, monkeypatch)
   visibility: public
   language: python
-  end_line: 104
+  end_line: 125
   is_test: true
   callers: []
   callees:
@@ -13477,11 +13631,11 @@ symbols:
   kind: function
   name: test_publication_current_partial_and_source_change
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 132
+  line: 153
   signature: def test_publication_current_partial_and_source_change(tmp_path)
   visibility: public
   language: python
-  end_line: 142
+  end_line: 163
   is_test: true
   callers: []
   callees:
@@ -13493,11 +13647,11 @@ symbols:
   kind: function
   name: test_publication_rejects_symlinked_cache
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 186
+  line: 207
   signature: def test_publication_rejects_symlinked_cache(tmp_path)
   visibility: public
   language: python
-  end_line: 196
+  end_line: 217
   is_test: true
   callers: []
   callees:
@@ -13508,11 +13662,11 @@ symbols:
   kind: function
   name: test_publication_rollback_preserves_prior_generation
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 145
+  line: 166
   signature: def test_publication_rollback_preserves_prior_generation(tmp_path, monkeypatch)
   visibility: public
   language: python
-  end_line: 162
+  end_line: 183
   is_test: true
   callers: []
   callees:
@@ -13540,11 +13694,11 @@ symbols:
   kind: function
   name: test_recovery_validates_all_paths_before_writing
   file: scripts/kg/tests/test_extraction_contract.py
-  line: 165
+  line: 186
   signature: def test_recovery_validates_all_paths_before_writing(tmp_path)
   visibility: public
   language: python
-  end_line: 176
+  end_line: 197
   is_test: true
   callers: []
   callees:
@@ -13785,15 +13939,33 @@ symbols:
   kind: function
   name: committed
   file: scripts/kg/tests/test_index_cache.py
-  line: 371
+  line: 472
   signature: def committed(product)
   visibility: public
   language: python
-  end_line: 372
+  end_line: 473
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:test-index-cache.commit-index
+- id: symbol:capability-compiled-kg-projection:test-index-cache.contents
+  node: capability:compiled-kg-projection
+  kind: function
+  name: contents
+  file: scripts/kg/tests/test_index_cache.py
+  line: 250
+  signature: def contents(folder)
+  visibility: public
+  language: python
+  end_line: 251
+  is_test: true
+  callers:
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-cache-folder-is-refused-and-its-target-untouched
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-generation-is-neither-read-nor-followed-when-replaced
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-cleanup-leaves-anything-that-is-not-a-generation
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-a-cache-folder-for-a-link-mid-refresh-redirects-nothing
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-staging-while-the-extractor-runs-redirects-none-of-its-writes
+  callees: []
 - id: symbol:capability-compiled-kg-projection:test-index-cache.current
   node: capability:compiled-kg-projection
   kind: function
@@ -13808,15 +13980,19 @@ symbols:
   callers:
   - symbol:capability-compiled-kg-projection:test-index-cache.reuse
   - symbol:capability-compiled-kg-projection:test-index-cache.stale
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-cache-folder-that-is-a-file-is-refused
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-collision-suffix-blocks-reuse
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-corrupt-index-offers-no-range
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-crash-before-publication-keeps-the-previous-generation
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-current-committed-index-is-used-without-writing
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-cache-folder-is-refused-and-its-target-untouched
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-generation-is-neither-read-nor-followed-when-replaced
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-missing-extractor-is-named
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-symlinked-state-folder-is-refused
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-timeout-kills-the-extractor-and-its-children
   - symbol:capability-compiled-kg-projection:test-index-cache.test-an-unchanged-product-is-not-extracted-twice
   - symbol:capability-compiled-kg-projection:test-index-cache.test-an-uncompiled-binding-makes-the-committed-index-stale
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-cleanup-leaves-anything-that-is-not-a-generation
   - symbol:capability-compiled-kg-projection:test-index-cache.test-concurrent-callers-share-one-refresh
   - symbol:capability-compiled-kg-projection:test-index-cache.test-damaged-cache-files-are-rebuilt-not-trusted
   - symbol:capability-compiled-kg-projection:test-index-cache.test-each-kind-of-change-refreshes
@@ -13825,10 +14001,25 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-index-cache.test-source-edited-after-the-index-was-read-is-drift
   - symbol:capability-compiled-kg-projection:test-index-cache.test-source-edited-during-a-refresh-is-never-published
   - symbol:capability-compiled-kg-projection:test-index-cache.test-source-that-does-not-parse-fails-without-marking-anything-stale
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-a-cache-folder-for-a-link-mid-refresh-redirects-nothing
+  - symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-staging-while-the-extractor-runs-redirects-none-of-its-writes
   - symbol:capability-compiled-kg-projection:test-index-cache.test-waiting-for-the-lock-counts-toward-the-limit
   callees:
   - symbol:capability-compiled-kg-projection:index-cache.current-generation
   - symbol:capability-compiled-kg-projection:test-index-cache.snap
+- id: symbol:capability-compiled-kg-projection:test-index-cache.outside
+  node: capability:compiled-kg-projection
+  kind: function
+  name: outside
+  file: scripts/kg/tests/test_index_cache.py
+  line: 241
+  signature: def outside(tmp_path)
+  visibility: public
+  language: python
+  end_line: 247
+  is_test: true
+  callers: []
+  callees: []
 - id: symbol:capability-compiled-kg-projection:test-index-cache.outside-cache
   node: capability:compiled-kg-projection
   kind: function
@@ -13864,11 +14055,11 @@ symbols:
   kind: function
   name: refused
   file: scripts/kg/tests/test_index_cache.py
-  line: 267
+  line: 368
   signature: def refused(root, name, path)
   visibility: public
   language: python
-  end_line: 271
+  end_line: 372
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-index-cache.test-a-change-beside-the-symbol-in-its-concept-blocks-reuse
@@ -13883,11 +14074,11 @@ symbols:
   kind: function
   name: reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 252
+  line: 353
   signature: def reuse(root, name, path)
   visibility: public
   language: python
-  end_line: 256
+  end_line: 357
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-index-cache.refused
@@ -13925,11 +14116,11 @@ symbols:
   kind: function
   name: stale
   file: scripts/kg/tests/test_index_cache.py
-  line: 260
+  line: 361
   signature: def stale(product, monkeypatch)
   visibility: public
   language: python
-  end_line: 264
+  end_line: 365
   is_test: true
   callers: []
   callees:
@@ -13956,11 +14147,11 @@ symbols:
   kind: function
   name: test_a_binding_change_fails_the_check
   file: scripts/kg/tests/test_index_cache.py
-  line: 384
+  line: 485
   signature: def test_a_binding_change_fails_the_check(committed)
   visibility: public
   language: python
-  end_line: 388
+  end_line: 489
   is_test: true
   callers: []
   callees:
@@ -13970,26 +14161,41 @@ symbols:
   kind: function
   name: test_a_bound_edit_or_membership_change_fails_the_check_and_names_the_file
   file: scripts/kg/tests/test_index_cache.py
-  line: 375
+  line: 476
   signature: def test_a_bound_edit_or_membership_change_fails_the_check_and_names_the_file(committed)
   visibility: public
   language: python
-  end_line: 381
+  end_line: 482
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:extraction-contract.verify-extraction-inputs
+- id: symbol:capability-compiled-kg-projection:test-index-cache.test-a-cache-folder-that-is-a-file-is-refused
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_a_cache_folder_that_is_a_file_is_refused
+  file: scripts/kg/tests/test_index_cache.py
+  line: 264
+  signature: def test_a_cache_folder_that_is_a_file_is_refused(product)
+  visibility: public
+  language: python
+  end_line: 268
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:index-cache.state-folder
+  - symbol:capability-compiled-kg-projection:test-index-cache.current
 - id: symbol:capability-compiled-kg-projection:test-index-cache.test-a-change-beside-the-symbol-in-its-concept-blocks-reuse
   node: capability:compiled-kg-projection
   kind: function
   name: test_a_change_beside_the_symbol_in_its_concept_blocks_reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 290
+  line: 391
   signature: def test_a_change_beside_the_symbol_in_its_concept_blocks_reuse(stale,
     change)
   visibility: public
   language: python
-  end_line: 292
+  end_line: 393
   is_test: true
   callers: []
   callees:
@@ -13999,11 +14205,11 @@ symbols:
   kind: function
   name: test_a_changed_binding_blocks_reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 295
+  line: 396
   signature: def test_a_changed_binding_blocks_reuse(stale)
   visibility: public
   language: python
-  end_line: 298
+  end_line: 399
   is_test: true
   callers: []
   callees:
@@ -14013,11 +14219,11 @@ symbols:
   kind: function
   name: test_a_changed_extractor_blocks_reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 307
+  line: 408
   signature: def test_a_changed_extractor_blocks_reuse(stale, monkeypatch)
   visibility: public
   language: python
-  end_line: 309
+  end_line: 410
   is_test: true
   callers: []
   callees:
@@ -14027,11 +14233,11 @@ symbols:
   kind: function
   name: test_a_collision_suffix_blocks_reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 312
+  line: 413
   signature: def test_a_collision_suffix_blocks_reuse(product, monkeypatch)
   visibility: public
   language: python
-  end_line: 320
+  end_line: 421
   is_test: true
   callers: []
   callees:
@@ -14045,11 +14251,11 @@ symbols:
   kind: function
   name: test_a_corrupt_index_offers_no_range
   file: scripts/kg/tests/test_index_cache.py
-  line: 351
+  line: 452
   signature: def test_a_corrupt_index_offers_no_range(stale)
   visibility: public
   language: python
-  end_line: 357
+  end_line: 458
   is_test: true
   callers: []
   callees:
@@ -14062,12 +14268,12 @@ symbols:
   kind: function
   name: test_a_crash_before_publication_keeps_the_previous_generation
   file: scripts/kg/tests/test_index_cache.py
-  line: 181
+  line: 180
   signature: def test_a_crash_before_publication_keeps_the_previous_generation(product,
     monkeypatch)
   visibility: public
   language: python
-  end_line: 195
+  end_line: 194
   is_test: true
   callers: []
   callees:
@@ -14094,25 +14300,58 @@ symbols:
   kind: function
   name: test_a_file_newly_bound_to_the_concept_blocks_reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 301
+  line: 402
   signature: def test_a_file_newly_bound_to_the_concept_blocks_reuse(stale)
   visibility: public
   language: python
-  end_line: 304
+  end_line: 405
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:test-index-cache.refused
+- id: symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-cache-folder-is-refused-and-its-target-untouched
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_a_linked_cache_folder_is_refused_and_its_target_untouched
+  file: scripts/kg/tests/test_index_cache.py
+  line: 255
+  signature: def test_a_linked_cache_folder_is_refused_and_its_target_untouched(product,
+    outside, link)
+  visibility: public
+  language: python
+  end_line: 261
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:test-index-cache.contents
+  - symbol:capability-compiled-kg-projection:test-index-cache.current
+- id: symbol:capability-compiled-kg-projection:test-index-cache.test-a-linked-generation-is-neither-read-nor-followed-when-replaced
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_a_linked_generation_is_neither_read_nor_followed_when_replaced
+  file: scripts/kg/tests/test_index_cache.py
+  line: 311
+  signature: def test_a_linked_generation_is_neither_read_nor_followed_when_replaced(product,
+    tmp_path)
+  visibility: public
+  language: python
+  end_line: 320
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:index-cache.local-generation
+  - symbol:capability-compiled-kg-projection:test-index-cache.contents
+  - symbol:capability-compiled-kg-projection:test-index-cache.current
 - id: symbol:capability-compiled-kg-projection:test-index-cache.test-a-missing-extractor-is-named
   node: capability:compiled-kg-projection
   kind: function
   name: test_a_missing_extractor_is_named
   file: scripts/kg/tests/test_index_cache.py
-  line: 173
+  line: 172
   signature: def test_a_missing_extractor_is_named(product)
   visibility: public
   language: python
-  end_line: 178
+  end_line: 177
   is_test: true
   callers: []
   callees:
@@ -14122,11 +14361,11 @@ symbols:
   kind: function
   name: test_a_symlinked_state_folder_is_refused
   file: scripts/kg/tests/test_index_cache.py
-  line: 234
+  line: 233
   signature: def test_a_symlinked_state_folder_is_refused(product, tmp_path)
   visibility: public
   language: python
-  end_line: 238
+  end_line: 237
   is_test: true
   callers: []
   callees:
@@ -14136,12 +14375,12 @@ symbols:
   kind: function
   name: test_a_timeout_kills_the_extractor_and_its_children
   file: scripts/kg/tests/test_index_cache.py
-  line: 146
+  line: 145
   signature: def test_a_timeout_kills_the_extractor_and_its_children(product, tmp_path,
     monkeypatch)
   visibility: public
   language: python
-  end_line: 161
+  end_line: 160
   is_test: true
   callers: []
   callees:
@@ -14151,11 +14390,11 @@ symbols:
   kind: function
   name: test_an_edited_file_is_never_sliced_with_old_lines
   file: scripts/kg/tests/test_index_cache.py
-  line: 280
+  line: 381
   signature: def test_an_edited_file_is_never_sliced_with_old_lines(stale)
   visibility: public
   language: python
-  end_line: 282
+  end_line: 383
   is_test: true
   callers: []
   callees:
@@ -14196,11 +14435,11 @@ symbols:
   kind: function
   name: test_an_unknown_superseded_decision_is_a_graph_error
   file: scripts/kg/tests/test_index_cache.py
-  line: 443
+  line: 544
   signature: def test_an_unknown_superseded_decision_is_a_graph_error(committed)
   visibility: public
   language: python
-  end_line: 448
+  end_line: 549
   is_test: true
   callers: []
   callees:
@@ -14211,26 +14450,41 @@ symbols:
   kind: function
   name: test_an_unrelated_edit_permits_reuse
   file: scripts/kg/tests/test_index_cache.py
-  line: 274
+  line: 375
   signature: def test_an_unrelated_edit_permits_reuse(stale)
   visibility: public
   language: python
-  end_line: 277
+  end_line: 378
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:test-index-cache.reuse
+- id: symbol:capability-compiled-kg-projection:test-index-cache.test-cleanup-leaves-anything-that-is-not-a-generation
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_cleanup_leaves_anything_that_is_not_a_generation
+  file: scripts/kg/tests/test_index_cache.py
+  line: 323
+  signature: def test_cleanup_leaves_anything_that_is_not_a_generation(product, outside)
+  visibility: public
+  language: python
+  end_line: 334
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:test-index-cache.contents
+  - symbol:capability-compiled-kg-projection:test-index-cache.current
 - id: symbol:capability-compiled-kg-projection:test-index-cache.test-compiled-languages-also-need-their-compilation-inputs
   node: capability:compiled-kg-projection
   kind: function
   name: test_compiled_languages_also_need_their_compilation_inputs
   file: scripts/kg/tests/test_index_cache.py
-  line: 324
+  line: 425
   signature: def test_compiled_languages_also_need_their_compilation_inputs(product,
     monkeypatch, path, blocks)
   visibility: public
   language: python
-  end_line: 348
+  end_line: 449
   is_test: true
   callers: []
   callees:
@@ -14262,11 +14516,11 @@ symbols:
   kind: function
   name: test_damaged_cache_files_are_rebuilt_not_trusted
   file: scripts/kg/tests/test_index_cache.py
-  line: 218
+  line: 217
   signature: def test_damaged_cache_files_are_rebuilt_not_trusted(product, damage)
   visibility: public
   language: python
-  end_line: 231
+  end_line: 230
   is_test: true
   callers: []
   callees:
@@ -14292,11 +14546,11 @@ symbols:
   kind: function
   name: test_only_the_two_newest_generations_are_kept
   file: scripts/kg/tests/test_index_cache.py
-  line: 210
+  line: 209
   signature: def test_only_the_two_newest_generations_are_kept(product)
   visibility: public
   language: python
-  end_line: 214
+  end_line: 213
   is_test: true
   callers: []
   callees:
@@ -14306,11 +14560,11 @@ symbols:
   kind: function
   name: test_other_damage_fails_the_check
   file: scripts/kg/tests/test_index_cache.py
-  line: 400
+  line: 501
   signature: def test_other_damage_fails_the_check(committed, monkeypatch)
   visibility: public
   language: python
-  end_line: 416
+  end_line: 517
   is_test: true
   callers: []
   callees:
@@ -14321,12 +14575,12 @@ symbols:
   kind: function
   name: test_planning_only_changes_pass_the_check_without_extraction_tools
   file: scripts/kg/tests/test_index_cache.py
-  line: 391
+  line: 492
   signature: def test_planning_only_changes_pass_the_check_without_extraction_tools(committed,
     monkeypatch)
   visibility: public
   language: python
-  end_line: 397
+  end_line: 498
   is_test: true
   callers: []
   callees:
@@ -14356,11 +14610,11 @@ symbols:
   kind: function
   name: test_source_edited_after_the_index_was_read_is_drift
   file: scripts/kg/tests/test_index_cache.py
-  line: 360
+  line: 461
   signature: def test_source_edited_after_the_index_was_read_is_drift(product)
   visibility: public
   language: python
-  end_line: 365
+  end_line: 466
   is_test: true
   callers: []
   callees:
@@ -14374,11 +14628,11 @@ symbols:
   kind: function
   name: test_source_edited_during_a_refresh_is_never_published
   file: scripts/kg/tests/test_index_cache.py
-  line: 198
+  line: 197
   signature: def test_source_edited_during_a_refresh_is_never_published(product, monkeypatch)
   visibility: public
   language: python
-  end_line: 207
+  end_line: 206
   is_test: true
   callers: []
   callees:
@@ -14391,11 +14645,11 @@ symbols:
   kind: function
   name: test_source_that_does_not_parse_fails_without_marking_anything_stale
   file: scripts/kg/tests/test_index_cache.py
-  line: 164
+  line: 163
   signature: def test_source_that_does_not_parse_fails_without_marking_anything_stale(product)
   visibility: public
   language: python
-  end_line: 170
+  end_line: 169
   is_test: true
   callers: []
   callees:
@@ -14407,26 +14661,63 @@ symbols:
   kind: function
   name: test_staging_outside_the_cache_is_refused
   file: scripts/kg/tests/test_index_cache.py
-  line: 241
+  line: 337
   signature: def test_staging_outside_the_cache_is_refused(product, tmp_path)
   visibility: public
   language: python
-  end_line: 247
+  end_line: 348
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:benchmark.run
   - symbol:capability-compiled-kg-projection:test-exploration-events.run
+- id: symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-a-cache-folder-for-a-link-mid-refresh-redirects-nothing
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_swapping_a_cache_folder_for_a_link_mid_refresh_redirects_nothing
+  file: scripts/kg/tests/test_index_cache.py
+  line: 272
+  signature: def test_swapping_a_cache_folder_for_a_link_mid_refresh_redirects_nothing(product,
+    outside, monkeypatch, name)
+  visibility: public
+  language: python
+  end_line: 283
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:base-extractor.extract
+  - symbol:capability-compiled-kg-projection:python-ast-extractor.extract
+  - symbol:capability-compiled-kg-projection:subprocess-extractor.extract
+  - symbol:capability-compiled-kg-projection:test-index-cache.contents
+  - symbol:capability-compiled-kg-projection:test-index-cache.current
+- id: symbol:capability-compiled-kg-projection:test-index-cache.test-swapping-staging-while-the-extractor-runs-redirects-none-of-its-writes
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_swapping_staging_while_the_extractor_runs_redirects_none_of_its_writes
+  file: scripts/kg/tests/test_index_cache.py
+  line: 287
+  signature: def test_swapping_staging_while_the_extractor_runs_redirects_none_of_its_writes(product,
+    outside, monkeypatch, moment)
+  visibility: public
+  language: python
+  end_line: 308
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:benchmark.run
+  - symbol:capability-compiled-kg-projection:test-exploration-events.run
+  - symbol:capability-compiled-kg-projection:test-index-cache.contents
+  - symbol:capability-compiled-kg-projection:test-index-cache.current
 - id: symbol:capability-compiled-kg-projection:test-index-cache.test-the-ci-command-passes-then-fails-naming-the-file
   node: capability:compiled-kg-projection
   kind: function
   name: test_the_ci_command_passes_then_fails_naming_the_file
   file: scripts/kg/tests/test_index_cache.py
-  line: 435
+  line: 536
   signature: def test_the_ci_command_passes_then_fails_naming_the_file(committed)
   visibility: public
   language: python
-  end_line: 440
+  end_line: 541
   is_test: true
   callers: []
   callees:
@@ -14437,11 +14728,11 @@ symbols:
   kind: function
   name: test_the_file_list_selects_what_globbing_selects
   file: scripts/kg/tests/test_index_cache.py
-  line: 419
+  line: 520
   signature: def test_the_file_list_selects_what_globbing_selects()
   visibility: public
   language: python
-  end_line: 426
+  end_line: 527
   is_test: true
   callers: []
   callees:
@@ -14458,23 +14749,23 @@ symbols:
   signature: def test_waiting_for_the_lock_counts_toward_the_limit(product)
   visibility: public
   language: python
-  end_line: 143
+  end_line: 142
   is_test: true
   callers: []
   callees:
+  - symbol:capability-compiled-kg-projection:index-cache.cache
   - symbol:capability-compiled-kg-projection:index-cache.locked
-  - symbol:capability-compiled-kg-projection:index-cache.state-folder
   - symbol:capability-compiled-kg-projection:test-index-cache.current
 - id: symbol:capability-compiled-kg-projection:test-index-cache.validate
   node: capability:compiled-kg-projection
   kind: function
   name: validate
   file: scripts/kg/tests/test_index_cache.py
-  line: 429
+  line: 530
   signature: def validate(root, *arguments)
   visibility: public
   language: python
-  end_line: 432
+  end_line: 533
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:evaluation-protocol.freeze
@@ -18900,12 +19191,12 @@ symbols:
   kind: method
   name: __init__
   file: scripts/kg/symbols.py
-  line: 584
+  line: 583
   signature: def __init__(self)
   visibility: private
   language: python
   container: TsExtractor
-  end_line: 592
+  end_line: 591
   callers:
   - symbol:capability-compiled-kg-projection:cs-extractor.init
   - symbol:capability-compiled-kg-projection:python-ast-extractor.init

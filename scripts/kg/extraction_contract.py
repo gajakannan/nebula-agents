@@ -80,6 +80,24 @@ def atomic_write(path: Path, data: bytes) -> None:
         Path(name).unlink(missing_ok=True)
 
 
+def open_folder(name: str | Path, parent: int | None = None) -> int:
+    """Hold a real folder open. Work done through the descriptor cannot be redirected by replacing its name."""
+    return os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+
+
+def write_new(name: str, folder: int, data: bytes) -> None:
+    descriptor = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=folder)
+    with os.fdopen(descriptor, "wb") as out:
+        out.write(data)
+        out.flush()
+        os.fsync(out.fileno())
+
+
+def read_file(name: str, folder: int) -> bytes:
+    with os.fdopen(os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=folder), "rb") as source:
+        return source.read()
+
+
 @contextmanager
 def publication_lock(state_dir: Path):
     for path in [state_dir, *state_dir.parents]:

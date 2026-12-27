@@ -1,0 +1,223 @@
+{
+  "reviewed_commit": "a6eff518e438e0f369116a0e389e9b8da092ebd8",
+  "frozen_protocol": {
+    "protocol": "protocol-v1.json",
+    "version": 1,
+    "sha256": "74919b08afd4a8c39c8287db3d6520637c935a78ad59500ae9b896b52dea1034",
+    "files": 6
+  },
+  "source_anchors": [
+    {
+      "case": "FF-1",
+      "repository": "nebula-agents",
+      "path": "engine/src/nebula_agents/application/gates.py",
+      "symbol": "decide",
+      "line": 211,
+      "end_line": 273,
+      "file_sha256": "69687447c0ba6733fbca967a2ee8a8b95fc1faa1461d52e8635c50073d5306e3",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "FF-1",
+      "repository": "nebula-agents",
+      "path": "engine/src/nebula_agents/application/gates.py",
+      "symbol": "_require_fresh_approval",
+      "line": 93,
+      "end_line": 112,
+      "file_sha256": "69687447c0ba6733fbca967a2ee8a8b95fc1faa1461d52e8635c50073d5306e3",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "FF-1",
+      "repository": "nebula-agents",
+      "path": "engine/src/nebula_agents/domain/transitions.py",
+      "symbol": "decide_gate",
+      "line": 63,
+      "end_line": 97,
+      "file_sha256": "796500a08e5fcd00ef414789f1743ef73184b99642a1e5bad262cd086e4a37ca",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "FF-2",
+      "repository": "nebula-insurance-crm",
+      "path": "engine/src/Nebula.Application/Services/RenewalService.cs",
+      "symbol": "TransitionAsync",
+      "line": 169,
+      "end_line": 275,
+      "file_sha256": "90e899895ffaf1b494a09a20ca31ef6ef0cd20e5b104d8e214123cf8f43650f5",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": null
+    },
+    {
+      "case": "FF-2",
+      "repository": "nebula-insurance-crm",
+      "path": "engine/src/Nebula.Application/Services/WorkflowStateMachine.cs",
+      "symbol": "ValidateRenewalTransition",
+      "line": 72,
+      "end_line": 83,
+      "file_sha256": "91300a8c3fa2187723c15d2f8c9045041691dd2a70541685cc056e41dc7d7841",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": null
+    },
+    {
+      "case": "FF-3",
+      "repository": "nebula-agents",
+      "path": "engine/src/nebula_agents/domain/redaction.py",
+      "symbol": "StreamingRedactor",
+      "line": 24,
+      "end_line": 92,
+      "file_sha256": "4eef7cfa6626840197b1f6418bb9058d112d306fcf037bd99a48f692ea40400e",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "KS-1",
+      "repository": "nebula-agents",
+      "path": "scripts/kg/extraction_contract.py",
+      "symbol": "verify_generation",
+      "line": 226,
+      "end_line": 258,
+      "file_sha256": "d5e4721aaf61852db1e63bd2ed38223f822f305a17f01288efa7b94f0191ad8e",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "KS-2",
+      "repository": "nebula-agents",
+      "path": "scripts/kg/routing.py",
+      "symbol": "serialize_bounded",
+      "line": 255,
+      "end_line": 264,
+      "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "KS-3",
+      "repository": "nebula-agents",
+      "path": "scripts/kg/routing.py",
+      "symbol": "is_test_path",
+      "line": 47,
+      "end_line": 54,
+      "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "exact-symbol",
+      "repository": "nebula-agents",
+      "path": "scripts/kg/extraction_contract.py",
+      "symbol": "verify_generation",
+      "line": 226,
+      "end_line": 258,
+      "file_sha256": "d5e4721aaf61852db1e63bd2ed38223f822f305a17f01288efa7b94f0191ad8e",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "legacy-dispatch",
+      "repository": "nebula-insurance-crm",
+      "path": "engine/src/Nebula.Application/Interfaces/IRenewalRepository.cs",
+      "symbol": "GetByIdWithRelationsAsync",
+      "line": 10,
+      "end_line": 10,
+      "file_sha256": "88c0af92e945209d9e5422477f089327c5b7ffc523a15a5320346f739486e64d",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": null
+    },
+    {
+      "case": "legacy-dispatch",
+      "repository": "nebula-insurance-crm",
+      "path": "engine/src/Nebula.Infrastructure/Repositories/RenewalRepository.cs",
+      "symbol": "GetByIdWithRelationsAsync",
+      "line": 21,
+      "end_line": 28,
+      "file_sha256": "6a1d86a3fb38a0b867602a9f58bccc2eb9d508cc2126db23e25716ab74b49719",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": null
+    },
+    {
+      "case": "unbound-source",
+      "repository": "nebula-agents",
+      "path": "agents/scripts/init-run.py",
+      "symbol": "main",
+      "line": 392,
+      "end_line": 433,
+      "file_sha256": "fdb674c348c470d6285d0ec86d05190d560235ac561f0975ab9826bae1ba0a42",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "shared-source",
+      "repository": "nebula-agents",
+      "path": "scripts/kg/routing.py",
+      "symbol": "serialize_bounded",
+      "line": 255,
+      "end_line": 264,
+      "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    },
+    {
+      "case": "source-drift",
+      "repository": "nebula-agents",
+      "path": "scripts/kg/routing.py",
+      "symbol": "is_test_path",
+      "line": 47,
+      "end_line": 54,
+      "file_sha256": "818dcf89e3caff2cb1413f4a454849ab90f7c547d63a5132f4cc25c19d575d49",
+      "hash_matches": true,
+      "declaration_line_matches": true,
+      "python_ast_range_matches": true
+    }
+  ],
+  "F0011-R02": {
+    "valid_answer_accepted": true,
+    "string_ADR_numbers_accepted": true,
+    "extra_field_accepted": true
+  },
+  "source_refusal_controls": {
+    "hidden.txt": "path_forbidden",
+    ".env.review": "path_forbidden",
+    "excluded.txt": "path_forbidden",
+    "linked.py": "path_forbidden",
+    "../outside.py": "path_forbidden"
+  },
+  "fresh_fixture_default_enabled": false,
+  "real_checkout_enabled": false,
+  "F0011-R01": {
+    "refresh_status": "current",
+    "external_directory_before": [
+      "unrelated-0",
+      "unrelated-1",
+      "unrelated-2"
+    ],
+    "external_directory_after": [
+      "d989864b3a8cd794e2ae5204a668be19517b29948acf397a9e09b27bafd56346",
+      "unrelated-2"
+    ],
+    "unrelated_external_directories_deleted": [
+      "unrelated-0",
+      "unrelated-1"
+    ],
+    "reproduced": true,
+    "scope": "Temporary fixture and temporary sibling only; real checkout configuration unchanged"
+  }
+}

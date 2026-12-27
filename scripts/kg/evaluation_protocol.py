@@ -114,14 +114,18 @@ def check_sources(key: dict, snapshots: dict, repositories: dict[str, Path]) -> 
 
 
 def score(entry: dict, answer: dict) -> dict:
-    """Mechanical comparison with the answer key. Lists are unordered sets."""
-    normal = lambda v: sorted(set(map(str, v))) if isinstance(v, list) else v
-    results = {}
-    for check in entry["checks"]:
-        actual = answer.get(check["field"]) if isinstance(answer, dict) else None
-        same_type = type(actual) is type(check["expected"])
-        results[check["field"]] = same_type and normal(actual) == normal(check["expected"])
-    return {"accepted": bool(results) and all(results.values()), "checks": results}
+    """Mechanical comparison with the answer key: exactly its fields, and values equal as JSON,
+    so 1, "1" and true differ. Lists are unordered sets."""
+    def normal(value: object) -> object:
+        return sorted({json.dumps(v, sort_keys=True) for v in value}) if isinstance(value, list) \
+            else json.dumps(value, sort_keys=True)
+
+    answer = answer if isinstance(answer, dict) else {}
+    results = {check["field"]: check["field"] in answer and normal(answer[check["field"]]) == normal(check["expected"])
+               for check in entry["checks"]}
+    unexpected = sorted(answer.keys() - results.keys())
+    return {"accepted": bool(results) and all(results.values()) and not unexpected,
+            "checks": results, "unexpected_fields": unexpected}
 
 
 def _versions(directory: Path) -> dict[int, Path]:
