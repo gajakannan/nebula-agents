@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "feature_id": "F0011",
+  "run_id": "2026-12-25-6a332607",
+  "run_path": "planning-mds/operations/evidence/runs/2026-12-25-6a332607",
+  "manifest_path": "planning-mds/operations/evidence/runs/2026-12-25-6a332607/evidence-manifest.json",
+  "status": "approved",
+  "approved_on": "2026-12-27"
+}

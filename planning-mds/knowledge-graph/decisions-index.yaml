@@ -1,13 +1,20 @@
 version: 0
-generated_at: '2026-12-06T20:55:39+00:00'
+generated_at: '2026-12-28T01:55:52+00:00'
 summary:
-  total_decisions: 0
+  total_decisions: 1
   by_kind:
     DECISION: 0
     SUPERSEDES: 0
     TRADEOFF: 0
-    WHY: 0
-  resolved_node_count: 0
-  resolved_symbol_count: 0
+    WHY: 1
+  resolved_node_count: 1
+  resolved_symbol_count: 1
   ambiguous_count: 0
-decisions: []
+decisions:
+- id: decision:agents-product-manager-scripts-validate-trackers-l91-why
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 91
+  kind: WHY
+  text: recommendation verdicts are passing forms; feature-evidence validation
+  resolved_node: capability:kg-reliability-and-efficient-retrieval
+  resolved_symbol: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.is-pass-verdict

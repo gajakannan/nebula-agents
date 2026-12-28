@@ -1,6 +1,6 @@
 # F0011 — Acceptance traceability
 
-**Status:** Requirements checklist; no implementation acceptance claimed.
+**Status:** Closed 2026-12-27. AC01, AC08 and AC10 are met only as far as they go without model trials; economics are inconclusive.
 
 | PRD criterion | Stories | Required verification |
 |---------------|---------|-----------------------|
@@ -21,7 +21,7 @@
 - [x] Operator confirms `governed_by` as mandatory and `rationale` as informational (2026-12-25).
 - [x] Phase B design inputs listed in the PRD approved (2026-12-25).
 - [x] Proposed reviewer matrix confirmed by the Architect (2026-12-25).
-- [ ] Each story has independent acceptance/regression evidence before completion.
-- [ ] Candidate rollout is opt-in until quality/economics evidence and operator decision permit a default change.
+- [x] Each built story has acceptance and regression evidence. The review was done by one Codex assistant session; the test reports are the implementer's.
+- [x] Candidate rollout is opt-in until quality/economics evidence and operator decision permit a default change.
 
 Planning validation proves document/tracker consistency only; it does not satisfy the implementation checks above.

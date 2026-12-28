@@ -10,6 +10,9 @@
 | G3   | PASS     | Code Reviewer + Security Reviewer | 2026-12-27T19:44:45-05:00 | One Codex assistant session reviewed and rechecked at the operator's request; three findings fixed, none open; severity ACCEPTABLE (critical 0, high 0) | No | G5 signoffs are separate |
 | G4   | PASS     | Operator | 2026-12-27T19:44:45-05:00 | Operator approved after merging #112; critical 0, high 0, no mitigation needed | No | insurance-crm #84 and insurance-brain #94 |
 | G5   | PASS     | Product Manager | 2026-12-27T19:47:04-05:00 | Operator signed all five required roles for the seven built stories | No | One signer for all roles; see the ledger's independence note |
+| G6   | PASS     | Quality Engineer | 2026-12-27T20:50:23-05:00 | G0-G5 evidence present and passing; changed paths match the real diff; scope flags consistent | No | - |
+| G7   | PASS     | Architect | 2026-12-27T20:50:45-05:00 | All changed source bound; graph compiled, symbols and drift clean | No | Coverage report is regenerated at G8 |
+| G8   | PASS     | Product Manager | 2026-12-27T20:52:42-05:00 | Feature archived; 7 of 8 stories Done, S0005 deferred; trackers regenerated | No | Follow-ups in pm-closeout.md |
 
 ## Operator Decisions
 
@@ -22,3 +25,4 @@
 | Second G3 recheck supplied: R03 resolved, no finding open | Operator | 2026-12-27 | `g3-r03-final-recheck-2026-12-27.md`. The formal G3 record, G4 approval and G5 signoffs are still outstanding |
 | Approve G4 on the stated terms: off by default, no savings claim, S0005 not built | Operator | 2026-12-27 | Closeout continues with G5 signoffs; the default is not promoted |
 | Sign all five roles for the seven built stories | Operator | 2026-12-27 | G5 recorded in `signoff-ledger.md` |
+| Fix the tracker check so a recorded deferral needs no signoffs, instead of signing S0005 | Operator | 2026-12-27 | `validate-trackers.py` changed with tests; S0005 has no signoff rows |

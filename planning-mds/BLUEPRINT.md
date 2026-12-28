@@ -81,15 +81,15 @@ Nebula Agents should become an operator cockpit for high-quality agentic deliver
   - [F0010-S0007 - Accuracy and token economics benchmark](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0007-accuracy-and-token-economics-benchmark.md) - Done
   - [F0010-S0008 - Portable contract rollout](features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/F0010-S0008-portable-contract-rollout.md) - Done
 
-- [F0011 - Engineering Intelligence and Context Retrieval](features/F0011-engineering-intelligence-and-context-retrieval/README.md) - Planned / Next; Requirements and architecture approved; implementation not started
-  - [F0011-S0001 - Baseline and evaluation protocol](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md) - Not Started
-  - [F0011-S0002 - Governing-reference discovery](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md) - Not Started
-  - [F0011-S0003 - Verified local source snippets](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md) - Not Started
-  - [F0011-S0004 - Context retrieval with legacy evidence](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md) - Not Started
-  - [F0011-S0005 - Bounded responses and continuation](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md) - Deferred (not built)
-  - [F0011-S0006 - CLI MCP and role integration](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md) - Not Started
-  - [F0011-S0007 - Accepted-task economics](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md) - Not Started
-  - [F0011-S0008 - Opt-in rollout and engineering handoff](features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md) - Not Started
+- [F0011 - Engineering Intelligence and Context Retrieval](features/archive/F0011-engineering-intelligence-and-context-retrieval/README.md) - Done / Archived 2026-12-27 (run `2026-12-25-6a332607`)
+  - [F0011-S0001 - Baseline and evaluation protocol](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md) - Done
+  - [F0011-S0002 - Governing-reference discovery](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md) - Done
+  - [F0011-S0003 - Verified local source snippets](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md) - Done
+  - [F0011-S0004 - Context retrieval with legacy evidence](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md) - Done
+  - [F0011-S0005 - Bounded responses and continuation](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md) - Deferred (not built)
+  - [F0011-S0006 - CLI MCP and role integration](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md) - Done
+  - [F0011-S0007 - Accepted-task economics](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md) - Done
+  - [F0011-S0008 - Opt-in rollout and engineering handoff](features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md) - Done
 
 ## Validation Policy
 
@@ -265,11 +265,11 @@ This Phase B package is also the intended subject of F0007's live governed pilot
 
 ## 6. F0011 Technical Architecture
 
-Approved 2026-12-25; not implemented.
+Approved 2026-12-25; delivered 2026-12-27, opt-in and off by default.
 
 - **Boundary:** one opt-in local read operation in `scripts/kg`, exposed through its CLI and the existing KG MCP server. No service, database, UI or model call.
 - **Data:** authored shards supply references and scope; the F0010 index supplies symbols; the working tree supplies source. Refreshed indexes and settings stay under untracked `.kg-state/explore/`.
 - **Authorization:** the local OS user, limited to Git-visible files outside `.agentignore` and the secret-file denylist.
-- **Contract:** [`kg-explore-v1`](features/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-v1.schema.json).
-- **Limits:** 16,384 bytes, 100 items, 3 s for references and 60 s for refresh, to be frozen by S0001.
-- **Decision and plan:** [ADR-011](architecture/decisions/ADR-011-governed-source-backed-exploration.md) (Accepted) and the [assembly plan](features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md).
+- **Contract:** [`kg-explore-v1`](features/archive/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-v1.schema.json).
+- **Limits:** 16,384 bytes, 100 items, 3 s for references and 60 s for refresh.
+- **Decision and plan:** [ADR-011](architecture/decisions/ADR-011-governed-source-backed-exploration.md) (Accepted) and the [assembly plan](features/archive/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md).

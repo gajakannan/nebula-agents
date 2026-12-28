@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-27T21:30:46+00:00'
+generated_at: '2026-12-28T01:55:50+00:00'
 summary:
-  total_symbols: 2905
+  total_symbols: 2959
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -107,6 +107,7 @@ summary:
     engine/tests/unit/test_artifact_identity.py: da483ac440079aaf64656064afa11a7fb2d79fa917920e40c4bd0c3f927ffdad
     agents/product-manager/scripts/tests/test_contract_compat.py: 2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac
     agents/product-manager/scripts/tests/test_kg_inventory_gate.py: c7e73b271ed3544941e6500785a76df809cad86c81e7ea5e769d05067ac0af84
+    agents/product-manager/scripts/tests/test_validate_trackers.py: b7a1c2d08f43db230d42ed004d6d2fd7ba664c49510734e63ad737fee0049fa2
     agents/scripts/tests/test_capture_run_telemetry.py: 27f93ab1d2ac333bdf02b0b48715b2e352163cb9164651bf6ef3f1c9edaccd84
     agents/scripts/tests/test_contract_conformance.py: df212c8964df3aecb781425dcc37cfe5beaee3b637532ca4ce3189fbb74beaa6
     agents/scripts/tests/test_init_run.py: e2f94dffc32fee99eea4ea07d5d80d6a4bde8d958960a1fe1ae92c14d8b80c8f
@@ -115,6 +116,7 @@ summary:
     agents/scripts/tests/test_run_gate.py: 3f4b0f7129c8fb658c7dfcebe8b6c434e14a585c49b350ee6a859fa0cb3c284d
     agents/scripts/tests/test_validate_action_specs.py: d57b81eb0567cef03ff37e26ebc4d7126b57fea4f529812ed139b443b0485d92
     agents/product-manager/scripts/validate-feature-evidence.py: 1891bd2af9d32b518e86d4f96f3d4a18c0d62cb8711b20b7a6fd57aba7153ded
+    agents/product-manager/scripts/validate-trackers.py: 69713f6643b03310064ba5eed55aa2a52e3302ffc23d4e70171737b2224e6ff7
     agents/scripts/audit-contract.py: 57d84f340e56a9fa13a3f43bf49f5b5de0cf4bdcc290e117433cfaa5ed4183c9
     agents/scripts/capture-run-telemetry.py: 143da6ec5990b483ce0178c2b42d01a731cba6839ba75a15abb0953421bf6a42
     agents/scripts/gate_runtime.py: 4a152f44b60e7ffe679bc102a6e577fdfe3e800b3e094224f2f158c50fad634e
@@ -202,8 +204,8 @@ summary:
     scripts/kg/tests/fixtures/value-benchmark/src/extension.ts: 9b8b9eca31cfa10d27abd8ba4d61446cf826afd77637663f572f0f6c45365149
   by_language:
     python:
-      files: 192
-      parsed: 192
+      files: 194
+      parsed: 194
       cached: 0
     typescript:
       files: 1
@@ -26613,7 +26615,8 @@ symbols:
   visibility: public
   language: python
   end_line: 115
-  callers: []
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:audit-contract.check-ownership
   - symbol:capability-kg-reliability-and-efficient-retrieval:audit-contract.sweep
@@ -26756,7 +26759,8 @@ symbols:
   visibility: public
   language: python
   end_line: 643
-  callers: []
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.atomic-write
   - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.build-report
@@ -26810,6 +26814,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.main
   - symbol:capability-kg-reliability-and-efficient-retrieval:run-gate.main
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.parse-ts
   node: capability:kg-reliability-and-efficient-retrieval
@@ -27147,6 +27152,16 @@ symbols:
   end_line: 70
   is_test: true
   callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.collect-story-files
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-blueprint
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-story-index
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-reopened-reentry-rule-if-missing
@@ -27230,6 +27245,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.init
   - symbol:capability-kg-reliability-and-efficient-retrieval:gate-runtime-error.init
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-error.init
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.init
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:gate-phase-tests.run-folder
   node: capability:kg-reliability-and-efficient-retrieval
   kind: method
@@ -27317,6 +27333,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.init
   - symbol:capability-kg-reliability-and-efficient-retrieval:gate-driver-error.init
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-error.init
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.init
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:gate-runtime.append-command-log
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
@@ -27675,6 +27692,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.init
   - symbol:capability-kg-reliability-and-efficient-retrieval:gate-driver-error.init
   - symbol:capability-kg-reliability-and-efficient-retrieval:gate-runtime-error.init
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.init
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.auto-resolved
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
@@ -27798,7 +27816,8 @@ symbols:
   visibility: public
   language: python
   end_line: 484
-  callers: []
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.parse-args
   - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.check
@@ -28035,6 +28054,16 @@ symbols:
   container: Result
   end_line: 467
   callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.collect-story-files
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-blueprint
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-story-index
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-reopened-reentry-rule-if-missing
@@ -28096,6 +28125,9 @@ symbols:
   container: Result
   end_line: 470
   callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.apply-validator-defect-downgrades
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
@@ -28356,7 +28388,8 @@ symbols:
   visibility: public
   language: python
   end_line: 707
-  callers: []
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.parse-args
   - symbol:capability-kg-reliability-and-efficient-retrieval:run-gate.attest-checkpoint
@@ -28636,6 +28669,7 @@ symbols:
   end_line: 93
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-section
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:session.start
   node: capability:kg-reliability-and-efficient-retrieval
@@ -28651,6 +28685,7 @@ symbols:
   callers:
   - symbol:capability-kg-reliability-and-efficient-retrieval:audit-contract.sweep
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-section
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
   callees: []
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-capture-run-telemetry.claude-reader-tests
   node: capability:kg-reliability-and-efficient-retrieval
@@ -29882,6 +29917,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.test-write-latest-run-resolves-under-feature-index-root
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.test-wrong-run-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.run
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.invoke-feature-evidence-validator
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:run-gate.run-stage
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.test-attest-missing-output-rejected
@@ -30468,6 +30504,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-action-contract-version-mismatch-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30490,6 +30527,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-active-version-missing-bundle-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30512,6 +30550,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-active-version-not-newest-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30534,6 +30573,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-bundle-effective-from-mismatch-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30556,6 +30596,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-checkpoint-missing-postcondition-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30578,6 +30619,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-cli-resolves-legacy-date
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30642,6 +30684,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-duplicate-operation-id-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30664,6 +30707,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-duplicate-policy-version-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30684,6 +30728,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-fixture-policy-validates
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30700,6 +30745,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-legacy-root-cannot-be-reintroduced-as-an-input
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30722,6 +30768,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-path-escape-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30744,6 +30791,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-plan-g5-refreshes-kg-after-phase-b-approval
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30898,6 +30946,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-undeclared-mutation-class-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30920,6 +30969,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-unknown-placeholder-rejected
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30942,6 +30992,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.make-policy
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.rules
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-validation-is-deterministic
   node: capability:kg-reliability-and-efficient-retrieval
@@ -30986,7 +31037,719 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-undeclared-mutation-class-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-unknown-placeholder-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
   callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: load_validator
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 15
+  signature: def load_validator()
+  visibility: public
+  language: python
+  end_line: 22
+  is_test: true
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-all-feature-evidence-invokes-repo-wide-validation
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-default-validates-trackers-only-without-feature-evidence
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-and-run-id-invokes-scoped-feature-evidence
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-evidence-failure-propagates-after-tracker-pass
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-without-run-id-invokes-scoped-latest-run-validation
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-only-recorded-deferrals-skip-story-signoffs
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-run-id-without-feature-is-usage-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-skip-feature-evidence-validates-trackers-only
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: run_main
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 82
+  signature: 'def run_main(module, monkeypatch: pytest.MonkeyPatch, product_root:
+    Path, *args: str)'
+  visibility: public
+  language: python
+  end_line: 88
+  is_test: true
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-all-feature-evidence-invokes-repo-wide-validation
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-default-validates-trackers-only-without-feature-evidence
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-and-run-id-invokes-scoped-feature-evidence
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-evidence-failure-propagates-after-tracker-pass
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-without-run-id-invokes-scoped-latest-run-validation
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-run-id-without-feature-is-usage-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-skip-feature-evidence-validates-trackers-only
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:audit-contract.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:render-prompts.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:run-gate.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-all-feature-evidence-invokes-repo-wide-validation
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_all_feature_evidence_invokes_repo_wide_validation
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 204
+  signature: 'def test_all_feature_evidence_invokes_repo_wide_validation(tmp_path:
+    Path, monkeypatch: pytest.MonkeyPatch)'
+  visibility: public
+  language: python
+  end_line: 226
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-default-validates-trackers-only-without-feature-evidence
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_default_validates_trackers_only_without_feature_evidence
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 113
+  signature: 'def test_default_validates_trackers_only_without_feature_evidence(tmp_path:
+    Path, monkeypatch: pytest.MonkeyPatch)'
+  visibility: public
+  language: python
+  end_line: 135
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-and-run-id-invokes-scoped-feature-evidence
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_feature_and_run_id_invokes_scoped_feature_evidence
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 138
+  signature: 'def test_feature_and_run_id_invokes_scoped_feature_evidence(tmp_path:
+    Path, monkeypatch: pytest.MonkeyPatch)'
+  visibility: public
+  language: python
+  end_line: 160
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-evidence-failure-propagates-after-tracker-pass
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_feature_evidence_failure_propagates_after_tracker_pass
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 229
+  signature: 'def test_feature_evidence_failure_propagates_after_tracker_pass(tmp_path:
+    Path, monkeypatch: pytest.MonkeyPatch)'
+  visibility: public
+  language: python
+  end_line: 248
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-without-run-id-invokes-scoped-latest-run-validation
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_feature_without_run_id_invokes_scoped_latest_run_validation
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 163
+  signature: 'def test_feature_without_run_id_invokes_scoped_latest_run_validation(tmp_path:
+    Path, monkeypatch: pytest.MonkeyPatch)'
+  visibility: public
+  language: python
+  end_line: 185
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-only-recorded-deferrals-skip-story-signoffs
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_only_recorded_deferrals_skip_story_signoffs
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 266
+  signature: 'def test_only_recorded_deferrals_skip_story_signoffs(tmp_path: Path,
+    status: str, record: str, missing: int)'
+  visibility: public
+  language: python
+  end_line: 303
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.tracker-validator
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-run-id-without-feature-is-usage-error
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_run_id_without_feature_is_usage_error
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 188
+  signature: 'def test_run_id_without_feature_is_usage_error(tmp_path: Path, monkeypatch:
+    pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str])'
+  visibility: public
+  language: python
+  end_line: 201
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-skip-feature-evidence-validates-trackers-only
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: test_skip_feature_evidence_validates_trackers_only
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 91
+  signature: 'def test_skip_feature_evidence_validates_trackers_only(tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch)'
+  visibility: public
+  language: python
+  end_line: 110
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.load-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.write-tracker-product
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: write_tracker_product
+  file: agents/product-manager/scripts/tests/test_validate_trackers.py
+  line: 25
+  signature: 'def write_tracker_product(product_root: Path)'
+  visibility: public
+  language: python
+  end_line: 79
+  is_test: true
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-all-feature-evidence-invokes-repo-wide-validation
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-default-validates-trackers-only-without-feature-evidence
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-and-run-id-invokes-scoped-feature-evidence
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-evidence-failure-propagates-after-tracker-pass
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-feature-without-run-id-invokes-scoped-latest-run-validation
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-run-id-without-feature-is-usage-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-skip-feature-evidence-validates-trackers-only
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: add_error
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 210
+  signature: 'def add_error(self, location: str, message: str)'
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 211
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.collect-story-files
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-blueprint
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-story-index
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-reopened-reentry-rule-if-missing
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.invocation-failure
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-run
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-artifact-reference
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-commands-log
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-contract-version-field
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-coverage-waiver-acceptance
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-coverage-waiver
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-identity
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-recommendations
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-gate-decisions
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-kg-inventory
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-latest-run
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-lifecycle-gates
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-manifest-deep
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-omissions-filesystem
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-phase2b-additional-rules
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-recommendations-in-role-reports
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-required-artifacts
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-role-and-gate-results
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-scm-diff
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-scope-booleans-against-paths
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-signoff-ledger-consistency
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-status-md
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-validator-defect-waiver
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.issue
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: add_warning
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 213
+  signature: 'def add_warning(self, location: str, message: str)'
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 214
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.apply-validator-defect-downgrades
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.governed-rows
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-commands-log
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-kg-inventory
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.issue
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.collect-story-files
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: collect_story_files
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 627
+  signature: def collect_story_files(self)
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 667
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-provenance-rows
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _extract_story_provenance_rows
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 545
+  signature: 'def _extract_story_provenance_rows(self, content: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 551
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-markdown-tables
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _extract_story_status_rows_from_status
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 466
+  signature: 'def _extract_story_status_rows_from_status(self, content: str, status_file:
+    Path)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 488
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-first-section
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-table
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.story-status-row
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.has-deferred-or-rehomed-record
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _has_deferred_or_rehomed_record
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 532
+  signature: 'def _has_deferred_or_rehomed_record(self, content: str, story_id: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 543
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-recorded-deferral
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.init
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: __init__
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 197
+  signature: 'def __init__(self, features_dir: Path, blueprint_path: Path)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 208
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:gate-driver-error.init
+  - symbol:capability-kg-reliability-and-efficient-retrieval:gate-runtime-error.init
+  - symbol:capability-kg-reliability-and-efficient-retrieval:render-error.init
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-completed-story-status
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _is_completed_story_status
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 516
+  signature: 'def _is_completed_story_status(self, value: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 521
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-recorded-deferral
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-deferred-or-rehomed-story-status
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _is_deferred_or_rehomed_story_status
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 523
+  signature: 'def _is_deferred_or_rehomed_story_status(self, value: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 525
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-recorded-deferral
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-recorded-deferral
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _is_recorded_deferral
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 527
+  signature: 'def _is_recorded_deferral(self, content: str, row: StoryStatusRow)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 530
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.has-deferred-or-rehomed-record
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-completed-story-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-deferred-or-rehomed-story-status
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-terminal-status
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _is_terminal_status
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 326
+  signature: 'def _is_terminal_status(self, overall_status: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 337
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: load_registry
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 235
+  signature: def load_registry(self)
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 296
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.resolve-feature-path
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-table
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.registry-entry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.strip-code
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: load_roadmap
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 553
+  signature: def load_roadmap(self)
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 581
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-feature-id
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-link
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-table
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.roadmap-entry
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.print-report
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: print_report
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 785
+  signature: def print_report(self)
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 808
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: read_file
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 216
+  signature: 'def read_file(self, path: Path)'
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 221
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.collect-story-files
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-blueprint
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-story-index
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.requires-done-archive-closeout
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _requires_done_archive_closeout
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 339
+  signature: 'def _requires_done_archive_closeout(self, overall_status: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 341
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.resolve-feature-path
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: resolve_feature_path
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 223
+  signature: 'def resolve_feature_path(self, raw_path: str)'
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 233
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.strip-code
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: validate
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 770
+  signature: def validate(self)
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 783
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-absolute-path-argv-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-action-contract-version-mismatch-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-active-version-missing-bundle-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-active-version-not-newest-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-bundle-effective-from-mismatch-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-checkpoint-missing-postcondition-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-duplicate-gate-id-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-duplicate-operation-id-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-duplicate-policy-version-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-fixture-policy-validates
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-legacy-root-cannot-be-reintroduced-as-an-input
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-path-escape-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-string-form-command-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-undeclared-mutation-class-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-unknown-placeholder-rejected
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.collect-story-files
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.print-report
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-blueprint
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-story-index
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-registry
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-blueprint
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: validate_blueprint
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 715
+  signature: def validate_blueprint(self)
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 768
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _validate_completed_story_statuses
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 490
+  signature: 'def _validate_completed_story_statuses(self, feature_id: str, status_file:
+    Path, content: str, story_rows: Sequence[StoryStatusRow])'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 514
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.has-deferred-or-rehomed-record
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-completed-story-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-deferred-or-rehomed-story-status
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-roadmap-entries
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: validate_roadmap_entries
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 583
+  signature: 'def validate_roadmap_entries(self, entries: Sequence[RoadmapEntry])'
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 625
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.resolve-feature-path
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _validate_signoff_sections
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 343
+  signature: 'def _validate_signoff_sections(self, feature_id: str, status_file: Path,
+    content: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 464
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-only-recorded-deferrals-skip-story-signoffs
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-provenance-rows
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-recorded-deferral
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-completed-story-statuses
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.canonical-role
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-first-section
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.has-meaningful-value
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.is-pass-verdict
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.is-required-flag
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-table
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-status-doc
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: _validate_status_doc
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 298
+  signature: 'def _validate_status_doc(self, feature_id: str, feature_folder: Path,
+    registry_state: str)'
+  visibility: private
+  language: python
+  container: TrackerValidator
+  end_line: 324
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.is-terminal-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.requires-done-archive-closeout
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-story-index
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: method
+  name: validate_story_index
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 669
+  signature: 'def validate_story_index(self, story_files: Sequence[Path], story_ids:
+    Sequence[str])'
+  visibility: public
+  language: python
+  container: TrackerValidator
+  end_line: 713
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.read-file
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:unavailable-field-tests.test-claude-reasoning-is-null-not-zero
   node: capability:kg-reliability-and-efficient-retrieval
   kind: method
@@ -31069,6 +31832,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-warning
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
@@ -31084,6 +31848,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-artifact-reference
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.apply-validator-defect-downgrades
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
@@ -31099,6 +31864,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-governed-row
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-iso-date
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.archived-date
   node: capability:kg-reliability-and-efficient-retrieval
@@ -31361,6 +32127,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-index-root-for
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-reopened-reentry-rule-if-missing
   node: capability:kg-reliability-and-efficient-retrieval
@@ -31379,6 +32146,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-index-root-for
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.evidence-operations-root
   node: capability:kg-reliability-and-efficient-retrieval
@@ -31646,6 +32414,8 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.archived-date
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.classify-retired
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
@@ -31687,6 +32457,7 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:finding.to-json
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.to-json
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.print-human
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.result
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-absolute-reference
@@ -31905,10 +32676,12 @@ symbols:
   language: python
   end_line: 1268
   callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-section
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-table
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.registry-row
@@ -31922,10 +32695,12 @@ symbols:
   visibility: public
   language: python
   end_line: 3964
-  callers: []
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.parse-args
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.build-parser
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.build-secret-scanner
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.invocation-failure
@@ -32346,6 +33121,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-index-root-for
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-reentry-candidate
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.run-folder-for
@@ -32552,11 +33328,15 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-undeclared-mutation-class-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.test-unknown-placeholder-rejected
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.main
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-info
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.archived-date
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.classify-retired
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.emit-malformed-closeout-date-rule-if-missing
@@ -32592,6 +33372,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.add-artifact-resolution-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.resolve-artifact-reference
@@ -32628,6 +33409,8 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.absolute-cwd-justified
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.record-scanning-surface
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.scan-secrets-in-records
@@ -32653,6 +33436,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.contract-version-date
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-iso-date
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.published-policy-versions
@@ -32672,6 +33456,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-pm-acceptance-lines
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.pm-acceptance-for
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.safe-read
@@ -32715,6 +33500,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.safe-read
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-cross-artifact-identity
   node: capability:kg-reliability-and-efficient-retrieval
@@ -32732,6 +33518,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.evidence-runs-root
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-index-root-for
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-json-file
@@ -32751,6 +33538,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-pm-acceptance-lines
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-recommendations
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.safe-read
@@ -32770,6 +33558,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-section
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.kg-reconciliation-required
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-table
@@ -32822,6 +33611,8 @@ symbols:
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-info
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-warning
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.sealed-receipt-errors
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-latest-run
   node: capability:kg-reliability-and-efficient-retrieval
@@ -32839,6 +33630,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.latest-run-resolution
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-json-file
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.relative-json-path
@@ -32858,6 +33650,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.collect-headings
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.normalize-heading
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.safe-read
@@ -32877,6 +33670,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-manifests
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.load-json-file
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-iso-date
@@ -32898,6 +33692,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.contains-parent-reference
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-complete-scan-waiver
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-repo-relative
@@ -32922,6 +33717,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-path-class-extensions
   node: capability:kg-reliability-and-efficient-retrieval
   kind: function
@@ -32956,6 +33752,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.artifact-references
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.evidence-runs-root
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-index-root-for
@@ -32983,6 +33780,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-verdict
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-pm-acceptance-lines
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-recommendations
@@ -33004,6 +33802,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.extract-section
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.headings-present
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.kg-reconciliation-required
@@ -33025,6 +33824,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.contains-parent-reference
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.effective-required-roles
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.gate-required-at-stage
@@ -33048,6 +33848,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.is-covered-by
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-scm-diff-file
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-artifact-reference
@@ -33067,6 +33868,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.forced-booleans-for-paths
 - id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate-secret-patterns
   node: capability:kg-reliability-and-efficient-retrieval
@@ -33098,6 +33900,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-path-for
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.find-signoff-table
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-table
@@ -33119,6 +33922,7 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.effective-required-roles
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.feature-path-for
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.find-signoff-table
@@ -33146,10 +33950,282 @@ symbols:
   callees:
   - symbol:capability-kg-reliability-and-efficient-retrieval:fake-result.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:result.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-iso-date
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.parse-pm-acceptance-lines
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.pm-acceptance-for
   - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.safe-read
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.canonical-role
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _canonical_role
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 62
+  signature: 'def _canonical_role(value: str)'
+  visibility: private
+  language: python
+  end_line: 64
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.normalize-role
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-feature-id
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _extract_feature_id
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 161
+  signature: 'def _extract_feature_id(text: str)'
+  visibility: private
+  language: python
+  end_line: 163
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-first-section
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _extract_first_section
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 67
+  signature: 'def _extract_first_section(content: str, headings: Sequence[str])'
+  visibility: private
+  language: python
+  end_line: 72
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-link
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _extract_link
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 156
+  signature: 'def _extract_link(markdown: str)'
+  visibility: private
+  language: python
+  end_line: 158
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-section
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _extract_section
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 106
+  signature: 'def _extract_section(content: str, heading: str)'
+  visibility: private
+  language: python
+  end_line: 115
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.has-deferred-or-rehomed-record
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.extract-first-section
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:session.end
+  - symbol:capability-kg-reliability-and-efficient-retrieval:session.start
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.has-meaningful-value
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _has_meaningful_value
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 101
+  signature: 'def _has_meaningful_value(value: str)'
+  visibility: private
+  language: python
+  end_line: 103
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.invoke-feature-evidence-validator
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _invoke_feature_evidence_validator
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 811
+  signature: 'def _invoke_feature_evidence_validator(product_root: Path, feature:
+    str | None, run_id: str | None, *, all_feature_evidence: bool=False)'
+  visibility: private
+  language: python
+  end_line: 848
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-run-gate.run
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.is-pass-verdict
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _is_pass_verdict
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 89
+  signature: 'def _is_pass_verdict(value: str)'
+  visibility: private
+  language: python
+  end_line: 98
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.is-required-flag
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _is_required_flag
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 75
+  signature: 'def _is_required_flag(value: str)'
+  visibility: private
+  language: python
+  end_line: 86
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.issue
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: class
+  name: Issue
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 167
+  signature: class Issue
+  visibility: public
+  language: python
+  end_line: 170
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-error
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.add-warning
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: main
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 851
+  signature: def main()
+  visibility: public
+  language: python
+  end_line: 919
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.run-main
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:capture-run-telemetry.parse-args
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-action-specs.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-feature-evidence.validate
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.invoke-feature-evidence-validator
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.tracker-validator
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.normalize-role
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _normalize_role
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 58
+  signature: 'def _normalize_role(value: str)'
+  visibility: private
+  language: python
+  end_line: 59
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.canonical-role
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-markdown-tables
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _parse_markdown_tables
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 135
+  signature: 'def _parse_markdown_tables(content: str)'
+  visibility: private
+  language: python
+  end_line: 153
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-provenance-rows
+  callees:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-table
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-table
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _parse_table
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 118
+  signature: 'def _parse_table(section: str)'
+  visibility: private
+  language: python
+  end_line: 132
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.validate-signoff-sections
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.parse-markdown-tables
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.registry-entry
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: class
+  name: RegistryEntry
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 174
+  signature: class RegistryEntry
+  visibility: public
+  language: python
+  end_line: 179
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.roadmap-entry
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: class
+  name: RoadmapEntry
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 183
+  signature: class RoadmapEntry
+  visibility: public
+  language: python
+  end_line: 187
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-roadmap
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.story-status-row
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: class
+  name: StoryStatusRow
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 191
+  signature: class StoryStatusRow
+  visibility: public
+  language: python
+  end_line: 193
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.extract-story-status-rows-from-status
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.strip-code
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: function
+  name: _strip_code
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 54
+  signature: 'def _strip_code(value: str)'
+  visibility: private
+  language: python
+  end_line: 55
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.load-registry
+  - symbol:capability-kg-reliability-and-efficient-retrieval:tracker-validator.resolve-feature-path
+  callees: []
+- id: symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.tracker-validator
+  node: capability:kg-reliability-and-efficient-retrieval
+  kind: class
+  name: TrackerValidator
+  file: agents/product-manager/scripts/validate-trackers.py
+  line: 196
+  signature: class TrackerValidator
+  visibility: public
+  language: python
+  end_line: 808
+  callers:
+  - symbol:capability-kg-reliability-and-efficient-retrieval:test-validate-trackers.test-only-recorded-deferrals-skip-story-signoffs
+  - symbol:capability-kg-reliability-and-efficient-retrieval:validate-trackers.main
+  callees: []
 - id: symbol:capability-local-run-registry:authorization-service.authorize
   node: capability:local-run-registry
   kind: method

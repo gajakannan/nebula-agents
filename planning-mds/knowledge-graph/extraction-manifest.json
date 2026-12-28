@@ -4,7 +4,9 @@
   "inputs": {
     "agents/product-manager/scripts/tests/test_contract_compat.py": "2ff9d113aea0bbc5f1d054ff800d700fcf4ea7eb0b848e2a22d82c0f60065bac",
     "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": "c7e73b271ed3544941e6500785a76df809cad86c81e7ea5e769d05067ac0af84",
+    "agents/product-manager/scripts/tests/test_validate_trackers.py": "b7a1c2d08f43db230d42ed004d6d2fd7ba664c49510734e63ad737fee0049fa2",
     "agents/product-manager/scripts/validate-feature-evidence.py": "1891bd2af9d32b518e86d4f96f3d4a18c0d62cb8711b20b7a6fd57aba7153ded",
+    "agents/product-manager/scripts/validate-trackers.py": "69713f6643b03310064ba5eed55aa2a52e3302ffc23d4e70171737b2224e6ff7",
     "agents/scripts/audit-contract.py": "57d84f340e56a9fa13a3f43bf49f5b5de0cf4bdcc290e117433cfaa5ed4183c9",
     "agents/scripts/capture-run-telemetry.py": "143da6ec5990b483ce0178c2b42d01a731cba6839ba75a15abb0953421bf6a42",
     "agents/scripts/gate_runtime.py": "4a152f44b60e7ffe679bc102a6e577fdfe3e800b3e094224f2f158c50fad634e",
@@ -125,7 +127,7 @@
     "engine/tests/unit/test_tui_actions.py": "462766293ea35beead2982edb23c4963c4b6c155b0111890b1bb3f9e6d284e6d",
     "engine/tests/unit/test_tui_behavioral_coverage.py": "d88a3a1262f37bbc9548746083c5d51657e92558f393e1e30d6ca792f6276826",
     "engine/tests/unit/test_watcher_validator.py": "d7bf00b122692ed711b47054121d5f67c32d087a6edd92a5a8c07d46a990be64",
-    "planning-mds/knowledge-graph/code-index.yaml": "f5274090c1e4a54258fab5edbaf6920f0fc5e4bf14afb2a1bcc871bd4ca744f1",
+    "planning-mds/knowledge-graph/code-index.yaml": "6165eb83da7887e0eb49b4be756ff3d53370fdc3981adfcc7c4fbf63f0595aa4",
     "scripts/kg/benchmark.py": "5c77c3d434e179d3dd66232f28cfbcf3554d82cd29f8b255ea664fbb3d2a5f26",
     "scripts/kg/blast.py": "20596aab5c5cf06ca2aef57f90b3e3e5a2047624982d2d0ff5e971381ce70bc9",
     "scripts/kg/cochange.py": "1b9e65674d06042c62d5f4e790a8da511d31d76bbadff9fabb81d055db240937",
@@ -234,8 +236,14 @@
     "agents/product-manager/scripts/tests/test_kg_inventory_gate.py": [
       "agents/product-manager/scripts/tests/test_kg_inventory_gate.py"
     ],
+    "agents/product-manager/scripts/tests/test_validate_trackers.py": [
+      "agents/product-manager/scripts/tests/test_validate_trackers.py"
+    ],
     "agents/product-manager/scripts/validate-feature-evidence.py": [
       "agents/product-manager/scripts/validate-feature-evidence.py"
+    ],
+    "agents/product-manager/scripts/validate-trackers.py": [
+      "agents/product-manager/scripts/validate-trackers.py"
     ],
     "agents/scripts/audit-contract.py": [
       "agents/scripts/audit-contract.py"
@@ -891,7 +899,7 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "6d2a7b585220413aeb51bf25c94242716594b3673025b24f2afd15cde8800539",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "5ff19e79b9302cc77b16e71d53c7663d954c12b9962443058e731062e2999820",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",

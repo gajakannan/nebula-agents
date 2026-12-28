@@ -1,6 +1,7 @@
 # F0011 — Engineering Intelligence and Context Retrieval — Status
 
-**Overall Status:** Planned
+**Overall Status:** Archived
+**Archived:** 2026-12-27
 **Last Updated:** 2026-12-27
 **Phase:** MVP
 
@@ -13,8 +14,8 @@
 | Phase A approval | Approved | Operator approval recorded 2026-12-25 at G3 of planning run `2026-12-25-d97a13d5` |
 | Phase B architecture | Approved | [Assembly plan](feature-assembly-plan.md), schema and Accepted ADR-011; planning run `2026-12-25-4457a941` |
 | Phase B approval | Approved | Operator approval recorded 2026-12-25 at G5 of planning run `2026-12-25-4457a941` |
-| Implementation | In Progress | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. Merged as #111 before G3. The three G3 findings are fixed and merged as #112. G3 passed and the operator approved G4 on 2026-12-27. G5 signoffs were given the same day. G6–G8 are outstanding |
-| Rollout / default promotion | Not Started | Independent quality, economics and operator decision required |
+| Implementation | Done | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. Merged as #111 before G3. The three G3 findings are fixed and merged as #112. G3 passed and the operator approved G4 on 2026-12-27. G5 to G8 were completed the same day |
+| Rollout / default promotion | Opt-in only | Off by default in nebula-agents, insurance-crm and insurance-brain. Promotion needs confirmatory economics and an operator decision |
 
 Planning run: `2026-12-25-d97a13d5` (Phase A, base-run-only). This is not a completed-feature evidence package.
 
@@ -28,29 +29,29 @@ Revision checks on 2026-12-25 (before the readiness revision): `validate-stories
 
 | Story | Title | Status |
 |-------|-------|--------|
-| F0011-S0001 | Baseline and evaluation protocol | In Progress |
-| F0011-S0002 | Governing-reference discovery | In Progress |
-| F0011-S0003 | Verified local source snippets | In Progress |
-| F0011-S0004 | Context retrieval with legacy evidence | In Progress |
+| F0011-S0001 | Baseline and evaluation protocol | Done |
+| F0011-S0002 | Governing-reference discovery | Done |
+| F0011-S0003 | Verified local source snippets | Done |
+| F0011-S0004 | Context retrieval with legacy evidence | Done |
 | F0011-S0005 | Bounded responses and continuation | Deferred (not built) |
-| F0011-S0006 | CLI MCP and role integration | In Progress |
-| F0011-S0007 | Accepted-task economics | In Progress |
-| F0011-S0008 | Opt-in rollout and engineering handoff | In Progress |
+| F0011-S0006 | CLI MCP and role integration | Done |
+| F0011-S0007 | Accepted-task economics | Done |
+| F0011-S0008 | Opt-in rollout and engineering handoff | Done |
 
 ## Story × Role Progress
 
-Every story except S0005 is built and self-tested; S0005 closes as not built because model trials were declined; code and security review passed at G3 on 2026-12-27. The operator signed all five roles at G5 the same day. Stories stay In Progress until closeout at G8.
+Every story except S0005 is built and self-tested; S0005 closes as not built because model trials were declined; code and security review passed at G3 on 2026-12-27. The operator signed all five roles at G5 the same day. The seven built stories are Done.
 
 | Story | Backend | Frontend | AI | QA | Code Review | Security | DevOps | Overall |
 |-------|---------|----------|----|----|-------------|----------|--------|---------|
-| F0011-S0001 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
-| F0011-S0002 | Done | — | — | PASS | PASS | PASS | — | In Progress |
-| F0011-S0003 | Done | — | — | PASS | PASS | PASS | — | In Progress |
-| F0011-S0004 | Done | — | — | PASS | PASS | PASS | — | In Progress |
+| F0011-S0001 | Done | — | — | PASS | PASS | PASS | PASS | Done |
+| F0011-S0002 | Done | — | — | PASS | PASS | PASS | — | Done |
+| F0011-S0003 | Done | — | — | PASS | PASS | PASS | — | Done |
+| F0011-S0004 | Done | — | — | PASS | PASS | PASS | — | Done |
 | F0011-S0005 | — | — | — | — | — | — | — | Deferred (not built) |
-| F0011-S0006 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
-| F0011-S0007 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
-| F0011-S0008 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
+| F0011-S0006 | Done | — | — | PASS | PASS | PASS | PASS | Done |
+| F0011-S0007 | Done | — | — | PASS | PASS | PASS | PASS | Done |
+| F0011-S0008 | Done | — | — | PASS | PASS | PASS | PASS | Done |
 
 ## Required Role Matrix
 
@@ -149,7 +150,7 @@ The review supplied by the operator on 2026-12-27 found one High and one Medium 
 - **F0011-R01 (High):** a link inside the private cache could redirect a refresh outside the checkout and delete folders there.
 - **F0011-R02 (Medium):** the answer scorer accepted text where numbers are required, and extra fields.
 - **F0011-R03 (Medium):** replacing the staging folder during extraction could redirect the extractor's output files.
-- insurance-crm and insurance-brain need the same fixes: insurance-crm #84 and insurance-brain #94, open on 2026-12-27. Keep `kg_explore` off there until they merge.
+- insurance-crm and insurance-brain need the same fixes: insurance-crm #84 and insurance-brain #94, both merged 2026-12-27.
 
 ## Deferred Scope
 
@@ -178,4 +179,14 @@ Work packages B–D remain future proposals in [engineering-plan.md](engineering
 
 ## Closeout Summary
 
-Not closed yet: 7 of 8 stories are signed off, and S0005 was not built. Economics are undecided and no closeout date exists.
+| Field | Value |
+|---|---|
+| Implementation completed | 2026-12-25; review fixes 2026-12-27 |
+| Closeout date | 2026-12-27, run `2026-12-25-6a332607` |
+| Stories | 7 of 8 Done; S0005 deferred and not built |
+| Tests on the final code | Graph 562 passed, 1 skipped; framework 581 passed, 1 skipped |
+| Changed-code coverage | 97.83% at G2; not measured again after the review fixes |
+| Review findings | 3 found (1 High, 2 Medium), 3 fixed, 0 open |
+| Economics | Inconclusive: model trials declined, no saving claimed |
+| Residual risks | A secret inside an ordinary bound file would be returned, as any file read would. One reviewer and one signer |
+| Follow-ups | See `pm-closeout.md` in the run |

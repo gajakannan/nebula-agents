@@ -454,7 +454,8 @@ class TrackerValidator:
                     continue
                 passing_pairs[(story_id, canonical)] = True
 
-        for story_id in story_ids:
+        # A recorded deferral delivered nothing to review, so it carries no signoffs.
+        for story_id in (row.story_id for row in story_rows if not self._is_recorded_deferral(content, row)):
             for canonical, display_role in required_roles.items():
                 if not passing_pairs.get((story_id, canonical), False):
                     self.add_error(
@@ -522,6 +523,11 @@ class TrackerValidator:
     def _is_deferred_or_rehomed_story_status(self, value: str) -> bool:
         normalized = value.casefold()
         return any(token in normalized for token in ("deferred", "rehomed", "re-homed", "promoted", "superseded"))
+
+    def _is_recorded_deferral(self, content: str, row: StoryStatusRow) -> bool:
+        return (not self._is_completed_story_status(row.status)
+                and self._is_deferred_or_rehomed_story_status(row.status)
+                and self._has_deferred_or_rehomed_record(content, row.story_id))
 
     def _has_deferred_or_rehomed_record(self, content: str, story_id: str) -> bool:
         sections = [

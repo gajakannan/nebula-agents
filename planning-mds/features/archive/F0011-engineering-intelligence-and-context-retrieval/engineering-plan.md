@@ -68,6 +68,15 @@ These requirement changes address the implementation-readiness review. Requireme
 | P2 Raw token savings can hide task failures | Tokens per accepted task include every failed attempt, retry, fallback and repair; report success/blocked counts | S0001 protocol and S0007 evaluation |
 | P2 RWR is accidentally mandatory in A4 | Exact-symbol retrieval ships first; concept/lexical ranking, RWR and adaptive policies are gated experiments | S0004 thin slice and S0007 pilot |
 
+## Accuracy gaps observed in the first release — 2026-12-27
+
+Packages B–D and the five second-review findings above are still accounted for. These gaps are input to package B:
+
+- **TypeScript call links depend on installed packages.** With `experience/node_modules` present, regeneration in insurance-crm linked calls to Node's `resolve` to an app function with the same name, and insurance-brain lost one link. Clean clones agree with each other. Resolve links by declaration, not by name.
+- **Routing misses files a story needs but does not list.** F0010 routing for F0001-S0004 omits `domain/transitions.py`, because the story does not affect the concept that owns it.
+- **Shared tooling is often ambiguous.** A source-only request on a file used by several features needs an explicit scope. This is the approved behavior.
+- **Follow-up tracking reads Claude Code transcripts only.** Other tools' follow-up reads stay unknown.
+
 ## Follow-on B: identity, evidence and structural coverage
 
 Start with concrete accuracy gaps from F0011 fixtures. Propagate native Roslyn/TypeScript full identifiers and callsites before adding duplicate tooling. Evaluate optional SCIP where it materially improves coverage; validate artifact origin, build/configuration, source membership and freshness. Required compiler coverage must not silently downgrade. Structural extraction, heuristic resolution and compiler bindings remain distinguishable; verified static binding does not establish runtime dispatch.

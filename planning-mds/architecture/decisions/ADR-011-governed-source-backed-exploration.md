@@ -57,6 +57,6 @@ No network, service or new permission. Paths are checked for traversal, symlinks
 
 ## References
 
-- [Requirements](../../features/F0011-engineering-intelligence-and-context-retrieval/PRD.md)
-- [Assembly plan](../../features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md)
+- [Requirements](../../features/archive/F0011-engineering-intelligence-and-context-retrieval/PRD.md)
+- [Assembly plan](../../features/archive/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md)
 - [ADR-010](ADR-010-kg-reliability-and-bounded-retrieval.md)

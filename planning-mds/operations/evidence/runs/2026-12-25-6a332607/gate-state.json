@@ -68,6 +68,119 @@
       "pending_checkpoint": null,
       "project_checks": {},
       "status": "completed"
+    },
+    "G6": {
+      "attestations": [],
+      "completed_operations": [
+        "validate-g6",
+        "validate-trackers-g6"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G7": {
+      "attestations": [],
+      "completed_operations": [
+        "kg-compile",
+        "kg-symbols-decisions",
+        "kg-check-drift"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
+    },
+    "G8": {
+      "attestations": [
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Claude Code / Product Manager",
+          "checkpoint_id": "archive-move",
+          "evidence": [
+            {
+              "path": "pm-closeout.md",
+              "sha256": "9a2e4e721f492de3f53517679415f15d3f16ffefb9f72297109ec7b318f70d60"
+            },
+            {
+              "path": "signoff-ledger.md",
+              "sha256": "2a6078d712b9ba98f47e6b282518c635bc60d4f5afa761ff157c7bcab4567c28"
+            },
+            {
+              "path": "kg-reconciliation.md",
+              "sha256": "af85019b083218ad03c1132dab60e840c9bc554885a8a56d86234ed7d3a14bfb"
+            },
+            {
+              "path": "archived-feature-folder",
+              "sha256": "2d751b1fac5677bdb691dfd3875848bc69d4d4edd55c6bca191679404085c353"
+            }
+          ],
+          "note": "Archive move done under the operator's G4 approval and G5 signoffs",
+          "role": "product-manager",
+          "timestamp": "2026-12-27T20:52:42-05:00"
+        },
+        {
+          "acknowledged_preconditions": [],
+          "actor": "Claude Code / Product Manager",
+          "checkpoint_id": "archive-move",
+          "evidence": [
+            {
+              "path": "pm-closeout.md",
+              "sha256": "2c4f4c46f7ad93a8e48af13d832ab262e049278a12189db28d99d732c7a85414"
+            },
+            {
+              "path": "signoff-ledger.md",
+              "sha256": "2a6078d712b9ba98f47e6b282518c635bc60d4f5afa761ff157c7bcab4567c28"
+            },
+            {
+              "path": "kg-reconciliation.md",
+              "sha256": "b0f2a307864066bba177adce5fdd73a54e93e8da3f1042f625a5cb846fe140e7"
+            },
+            {
+              "path": "archived-feature-folder",
+              "sha256": "2d751b1fac5677bdb691dfd3875848bc69d4d4edd55c6bca191679404085c353"
+            }
+          ],
+          "note": "Records updated for the operator-approved tracker check fix",
+          "role": "product-manager",
+          "supersedes": {
+            "evidence": [
+              {
+                "path": "pm-closeout.md",
+                "sha256": "9a2e4e721f492de3f53517679415f15d3f16ffefb9f72297109ec7b318f70d60"
+              },
+              {
+                "path": "signoff-ledger.md",
+                "sha256": "2a6078d712b9ba98f47e6b282518c635bc60d4f5afa761ff157c7bcab4567c28"
+              },
+              {
+                "path": "kg-reconciliation.md",
+                "sha256": "af85019b083218ad03c1132dab60e840c9bc554885a8a56d86234ed7d3a14bfb"
+              },
+              {
+                "path": "archived-feature-folder",
+                "sha256": "2d751b1fac5677bdb691dfd3875848bc69d4d4edd55c6bca191679404085c353"
+              }
+            ],
+            "timestamp": "2026-12-27T20:52:42-05:00"
+          },
+          "timestamp": "2026-12-27T20:55:59-05:00"
+        }
+      ],
+      "completed_operations": [
+        "checkpoint:archive-move",
+        "kg-compile-closeout",
+        "patch-prior-manifest",
+        "write:latest-run.json",
+        "kg-write-coverage",
+        "kg-check-drift-closeout",
+        "capture-run-telemetry",
+        "validate-closeout",
+        "validate-trackers-closeout",
+        "kg-validate-closeout"
+      ],
+      "pending_checkpoint": null,
+      "project_checks": {},
+      "status": "completed"
     }
   }
 }

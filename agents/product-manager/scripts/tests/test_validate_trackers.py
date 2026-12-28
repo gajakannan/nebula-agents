@@ -246,3 +246,58 @@ def test_feature_evidence_failure_propagates_after_tracker_pass(
     monkeypatch.setattr(module, "_invoke_feature_evidence_validator", fake_invoke)
 
     assert run_main(module, monkeypatch, product, "--feature", "F0038", "--run-id", RUN_ID) == 1
+
+
+DEFERRAL_RECORD = "| F0038-S0002 | Not built | No evidence of need | Plan a new story |"
+
+
+@pytest.mark.parametrize(
+    ("status", "record", "missing"),
+    [
+        ("Deferred (not built)", DEFERRAL_RECORD, 0),
+        ("Rehomed to F0040", DEFERRAL_RECORD, 0),
+        ("Done", DEFERRAL_RECORD, 2),
+        ("Done; telemetry deferred", DEFERRAL_RECORD, 2),
+        ("In Progress", DEFERRAL_RECORD, 2),
+        ("Deferred", "", 2),
+        ("Deferred", "| F0038-S0009 | Not built | Another story | F0040 |", 2),
+    ],
+)
+def test_only_recorded_deferrals_skip_story_signoffs(tmp_path: Path, status: str, record: str, missing: int) -> None:
+    module = load_validator()
+    validator = module.TrackerValidator(tmp_path / "features", tmp_path / "BLUEPRINT.md")
+    signed = "\n".join(
+        f"| F0038-S0001 | {role} | reviewer | PASS | report.md | 2026-12-27 | - |"
+        for role in ("Quality Engineer", "Code Reviewer")
+    )
+    validator._validate_signoff_sections("F0038", tmp_path / "STATUS.md", f"""# F0038
+
+## Story Checklist
+
+| Story | Title | Status |
+|-------|-------|--------|
+| F0038-S0001 | Built | Done |
+| F0038-S0002 | Other | {status} |
+
+## Required Role Matrix
+
+| Role | Required |
+|------|----------|
+| Quality Engineer | Yes |
+| Code Reviewer | Yes |
+
+## Story Signoff Provenance
+
+| Story | Role | Reviewer | Verdict | Evidence | Date | Notes |
+|-------|------|----------|---------|----------|------|-------|
+{signed}
+
+## Deferred Scope
+
+| Story | Decision | Why | Follow-up |
+|-------|----------|-----|-----------|
+{record}
+""")
+    errors = [issue.message for issue in validator.issues if "missing PASS/APPROVED provenance" in issue.message]
+    assert len(errors) == missing
+    assert all("F0038-S0002" in message for message in errors)

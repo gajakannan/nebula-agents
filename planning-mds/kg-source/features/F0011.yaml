@@ -1,10 +1,10 @@
 id: feature:F0011
 name: Engineering Intelligence and Context Retrieval
-path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval
-status: planned
-registry_section: Planned
+path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval
+status: archived-done
+registry_section: Archived
 phase: Context Engineering
-roadmap_section: Next
+roadmap_section: Completed
 roadmap_order: 11
 rationale: >-
   Deliver opt-in source-backed context over F0010 with governing-reference completeness,
@@ -26,11 +26,11 @@ governed_by:
 - adr:010-kg-reliability-and-bounded-retrieval
 - adr:011-governed-source-backed-exploration
 notes: >-
-  Requirements approved 2026-12-25; architecture approved 2026-12-25. Not implemented.
+  Delivered opt-in and off by default. S0005 was not built because model trials were declined.
   Work packages B-D and RWR/adaptive experiments are not first-release stories.
 story_mappings:
 - id: story:F0011-S0001
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
   affects:
   - capability:governed-context-exploration
   - capability:kg-reliability-and-efficient-retrieval
@@ -38,7 +38,7 @@ story_mappings:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0002
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
   affects:
   - capability:governed-context-exploration
   - capability:compiled-kg-projection
@@ -46,7 +46,7 @@ story_mappings:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0003
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
   affects:
   - capability:governed-context-exploration
   - capability:kg-reliability-and-efficient-retrieval
@@ -54,21 +54,21 @@ story_mappings:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0004
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
   affects:
   - capability:governed-context-exploration
   governed_by:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0005
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
   affects:
   - capability:governed-context-exploration
   governed_by:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0006
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
   affects:
   - capability:governed-context-exploration
   - capability:kg-reliability-and-efficient-retrieval
@@ -76,7 +76,7 @@ story_mappings:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0007
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
   affects:
   - capability:governed-context-exploration
   - capability:kg-reliability-and-efficient-retrieval
@@ -84,9 +84,15 @@ story_mappings:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
 - id: story:F0011-S0008
-  path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+  path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
   affects:
   - capability:governed-context-exploration
   governed_by:
   - adr:010-kg-reliability-and-bounded-retrieval
   - adr:011-governed-source-backed-exploration
+archived_date: '2026-12-27'
+evidence_reentry_date: '2026-12-27'
+completed_date: '2026-12-27'
+completion_state: >-
+  7 of 8 stories Done and S0005 deferred, not built. Operator approved G4 and signed G5.
+  Three review findings fixed. Economics inconclusive because model trials were declined.

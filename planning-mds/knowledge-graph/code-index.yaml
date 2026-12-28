@@ -90,6 +90,7 @@ node_bindings:
       tests:
         - agents/product-manager/scripts/tests/test_contract_compat.py
         - agents/product-manager/scripts/tests/test_kg_inventory_gate.py
+        - agents/product-manager/scripts/tests/test_validate_trackers.py
         - agents/scripts/tests/test_capture_run_telemetry.py
         - agents/scripts/tests/test_contract_conformance.py
         - agents/scripts/tests/test_init_run.py
@@ -98,6 +99,7 @@ node_bindings:
         - agents/scripts/tests/test_validate_action_specs.py
       tooling:
         - agents/product-manager/scripts/validate-feature-evidence.py
+        - agents/product-manager/scripts/validate-trackers.py
         - agents/scripts/audit-contract.py
         - agents/scripts/capture-run-telemetry.py
         - agents/scripts/gate_runtime.py

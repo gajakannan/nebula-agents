@@ -9,6 +9,7 @@ node_bindings:
     - agents/scripts/render-prompts.py
     - agents/scripts/audit-contract.py
     - agents/product-manager/scripts/validate-feature-evidence.py
+    - agents/product-manager/scripts/validate-trackers.py
     contracts:
     - agents/actions/spec/plan.yaml
     - agents/actions/spec/feature.yaml
@@ -23,3 +24,4 @@ node_bindings:
     - agents/scripts/tests/test_validate_action_specs.py
     - agents/product-manager/scripts/tests/test_contract_compat.py
     - agents/product-manager/scripts/tests/test_kg_inventory_gate.py
+    - agents/product-manager/scripts/tests/test_validate_trackers.py

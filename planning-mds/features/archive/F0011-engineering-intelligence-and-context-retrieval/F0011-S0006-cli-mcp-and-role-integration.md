@@ -7,7 +7,7 @@
 **Title:** CLI MCP and role integration
 **Priority:** High
 **Phase:** MVP
-**Status:** Not Started
+**Status:** Done
 
 ## User Story
 
@@ -21,14 +21,14 @@ The proposed explore.py/kg_explore surfaces share an implementation. Existing kg
 
 ## Acceptance Criteria
 
-- [ ] **AC01:** Expose the S0004 contract through a local CLI and the existing MCP server using one implementation; equivalent requests have identical normalized results and diagnostics.
-- [ ] **AC02:** Validate independent task scope and source selectors, limits and product identity. CLI/MCP parity fixtures cover feature/story plus symbol/path, feature-only discovery, source-only scope inference, shared-source ambiguity and scope/source mismatch under S0002/S0004. A mismatched ambient product root is rejected or deliberately overridden through the existing explicit selection contract, never silently redirected.
-- [ ] **AC03:** Existing lookup/hint/blast and legacy routing response shapes/defaults remain compatible, proven by regression fixtures. New fields/tools are additive and versioned.
-- [ ] **AC04:** Integrate opt-in planning/implementation/review instructions at their authoritative policy/template sources. Regenerated prompts pass drift checks; no parallel copy of lifecycle rules is introduced.
-- [ ] **AC05:** Receipts preserve run/feature identity, requested/effective scope and its resolution basis, returned paths/ranges, graph/source/policy fingerprints, authored-reference input identity/freshness, extraction/range provenance, completeness, omissions and exceptions. Relevant source, authored-reference membership/edges, governing document, extractor implementation/contract, binding or policy changes invalidate affected reuse; first-request reference freshness follows S0002 as well.
-- [ ] **AC06:** Correlate observable follow-up retrieval/raw-read events with their originating exploration receipt in the trial's session evidence, including calls made after the initial response. Record the S0001 follow-up classification and task cohort so S0007 distinguishes normal feature-first source selection and required document reads from unmet continuation/path/test needs. Raw reads outside supported observation remain explicitly unknown; an initial receipt cannot claim to contain future events or complete visibility into arbitrary shell reads. No source bodies are copied into this event metadata.
-- [ ] **AC07:** Reviewers make independent scope and verification decisions. Snippet verification follows S0003; stale or insufficient context requires raw checks.
-- [ ] **AC08:** Unauthorized paths and malformed requests return the same safe errors across transports. Audit receipts do not preauthorize edits, approvals, network access or source upload.
+- [x] **AC01:** Expose the S0004 contract through a local CLI and the existing MCP server using one implementation; equivalent requests have identical normalized results and diagnostics.
+- [x] **AC02:** Validate independent task scope and source selectors, limits and product identity. CLI/MCP parity fixtures cover feature/story plus symbol/path, feature-only discovery, source-only scope inference, shared-source ambiguity and scope/source mismatch under S0002/S0004. A mismatched ambient product root is rejected or deliberately overridden through the existing explicit selection contract, never silently redirected.
+- [x] **AC03:** Existing lookup/hint/blast and legacy routing response shapes/defaults remain compatible, proven by regression fixtures. New fields/tools are additive and versioned.
+- [x] **AC04:** Integrate opt-in planning/implementation/review instructions at their authoritative policy/template sources. Regenerated prompts pass drift checks; no parallel copy of lifecycle rules is introduced.
+- [x] **AC05:** Receipts preserve run/feature identity, requested/effective scope and its resolution basis, returned paths/ranges, graph/source/policy fingerprints, authored-reference input identity/freshness, extraction/range provenance, completeness, omissions and exceptions. Relevant source, authored-reference membership/edges, governing document, extractor implementation/contract, binding or policy changes invalidate affected reuse; first-request reference freshness follows S0002 as well.
+- [x] **AC06:** Correlate observable follow-up retrieval/raw-read events with their originating exploration receipt in the trial's session evidence, including calls made after the initial response. Record the S0001 follow-up classification and task cohort so S0007 distinguishes normal feature-first source selection and required document reads from unmet continuation/path/test needs. Raw reads outside supported observation remain explicitly unknown; an initial receipt cannot claim to contain future events or complete visibility into arbitrary shell reads. No source bodies are copied into this event metadata.
+- [x] **AC07:** Reviewers make independent scope and verification decisions. Snippet verification follows S0003; stale or insufficient context requires raw checks.
+- [x] **AC08:** Unauthorized paths and malformed requests return the same safe errors across transports. Audit receipts do not preauthorize edits, approvals, network access or source upload.
 
 ## Interaction Contract
 
@@ -76,8 +76,8 @@ Approval state and open Phase B inputs follow the [PRD shared story terms](PRD.m
 
 ## Definition of Done
 
-- [ ] All acceptance criteria above pass, together with the shared Definition of Done in the [PRD shared story terms](PRD.md#shared-story-terms).
+- [x] All acceptance criteria above pass, together with the shared Definition of Done in the [PRD shared story terms](PRD.md#shared-story-terms).
 
 ## Review Provenance
 
-No implementation signoffs exist. Record actual story-level review provenance in the parent [STATUS.md](STATUS.md); this planning document is not evidence of delivered behavior.
+The operator signed all five roles on 2026-12-27; see the parent [STATUS.md](STATUS.md) and `signoff-ledger.md` in run `2026-12-25-6a332607`.

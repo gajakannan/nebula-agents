@@ -34,7 +34,6 @@ Replaces the legacy `Abandoned Features` section. Retired features are registry 
 | F0004 | Reflective Learning Loop and Strategy Playbook | Planned | Context Engineering | `F0004-reflective-learning-loop/` |
 | F0008 | Agent Cockpit Landing Shell | Planned | Operator Experience | `F0008-agent-cockpit-landing-shell/` |
 | F0009 | Project-owned instructions and required checks | Planned | Framework Extensions | `F0009-project-owned-instructions-and-checks/` |
-| F0011 | Engineering Intelligence and Context Retrieval | Planned | Context Engineering | `F0011-engineering-intelligence-and-context-retrieval/` |
 <!-- generated:end registry:planned -->
 
 ## Archived Features
@@ -42,6 +41,7 @@ Replaces the legacy `Abandoned Features` section. Retired features are registry 
 <!-- generated:begin registry:archived -->
 | Feature ID | Name | Archived Date | Evidence Reentry Date | Folder |
 |------------|------|---------------|-----------------------|--------|
+| F0011 | Engineering Intelligence and Context Retrieval | 2026-12-27 | 2026-12-27 | `archive/F0011-engineering-intelligence-and-context-retrieval/` |
 | F0010 | Knowledge Graph Reliability and Efficient Retrieval | 2026-12-06 | 2026-12-06 | `archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/` |
 | F0003 | Local Agent Runtime Control Plane | 2026-08-30 | 2026-08-30 | `archive/F0003-local-agent-runtime-control-plane/` |
 | F0001 | Tmux-Native Agent Cockpit | 2026-07-15 | 2026-07-15 | `archive/F0001-tmux-native-agent-cockpit/` |

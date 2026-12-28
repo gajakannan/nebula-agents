@@ -122,7 +122,7 @@ Listed in delivery order; story IDs are unchanged.
 
 ## Phase B Design Inputs
 
-Settled in the approved [assembly plan](feature-assembly-plan.md) and [ADR-011](../../architecture/decisions/ADR-011-governed-source-backed-exploration.md).
+Settled in the approved [assembly plan](feature-assembly-plan.md) and [ADR-011](../../../architecture/decisions/ADR-011-governed-source-backed-exploration.md).
 
 Phase B settles how to meet the criteria above; these items are not acceptance criteria:
 
