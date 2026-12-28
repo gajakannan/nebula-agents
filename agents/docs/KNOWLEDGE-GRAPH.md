@@ -76,7 +76,7 @@ exact piece of source. It is off by default and set per checkout: `python3 scrip
 | Request | Returns |
 |---------|---------|
 | `--scope F0011` | Governing decisions and routed files. No source: choosing a file is the next step |
-| `--scope F0011-S0004 --symbol verify_generation` | Decisions plus that symbol's exact lines |
+| `--scope F0011 --symbol verify_generation` | Decisions plus that symbol's exact lines |
 | `--path scripts/kg/routing.py:47-54` | Those lines, and the owning scope if there is only one |
 
 **Decisions.** `mandatory` comes from `governed_by`; `related` is background from concept `rationale`. Only the verdict
@@ -374,8 +374,11 @@ and the fallback for non-MCP harnesses.
 
 - Session launched **from `{NEBULA_PRODUCT_ROOT}`** → the committed `{NEBULA_PRODUCT_ROOT}/.mcp.json`:
   ```json
-  { "mcpServers": { "kg": { "command": "python3", "args": ["scripts/kg/mcp_server.py"] } } }
+  { "mcpServers": { "kg": { "command": "python3", "args": ["scripts/kg/mcp_server.py"],
+      "env": { "NEBULA_PRODUCT_ROOT": "." } } } }
   ```
+  The `env` entry selects this product even when the shell's `NEBULA_PRODUCT_ROOT` names another one. Without it the
+  server refuses to start in that case.
 - Session launched **from the `nebula-agents` framework cwd** → the relative path won't
   resolve, so point at the product copy via `NEBULA_PRODUCT_ROOT` (the same env the
   framework already uses to locate the product repo — see AGENT-USE.md §resolution):
@@ -384,8 +387,10 @@ and the fallback for non-MCP harnesses.
       "args": ["${NEBULA_PRODUCT_ROOT}/scripts/kg/mcp_server.py"] } } }
   ```
 
-The server self-locates the KG from its own file path, so no `NEBULA_PRODUCT_ROOT` env is needed
-at runtime — only the launch path must resolve. MCP-capable harnesses should prefer the
+  The `nebula-agents` repository's own `.mcp.json` registers `nebula-agents-kg`, which always serves the framework's
+  own graph, never the selected product's.
+
+The server finds the KG from its own file path. An ambient `NEBULA_PRODUCT_ROOT` must be unset or name the same product. MCP-capable harnesses should prefer the
 `kg_*` tools; the CLIs above are the fallback for harnesses without MCP.
 
 ### Other CLIs
