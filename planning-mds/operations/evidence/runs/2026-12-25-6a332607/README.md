@@ -15,6 +15,8 @@ Feature action for F0011, started 2026-12-25 on branch `feature/F0011-engineerin
 - `artifacts/s0001/` — S0001 baseline manifest, tasks, answer key, hidden tests and frozen protocol
 
 - `g3-review-2026-12-27.md` — review supplied by the operator: changes required, two findings
+- `code-review-report.md`, `security-review-report.md` — formal G3 reports transcribed from the supplied reviews
+- `signoff-ledger.md` — G5 signoffs
 - `g3-remediation-2026-12-27.md` — fixes and checks for all three findings
 - `g3-recheck-2026-12-27.md` — recheck supplied by the operator: R01 and R02 resolved, R03 found
 - `g3-r03-final-recheck-2026-12-27.md` — second recheck supplied by the operator: R03 resolved, no finding open
@@ -25,4 +27,5 @@ See `lifecycle-gates.log` and `gate-state.json`.
 
 ## Open Follow-ups
 
-- No model trials are authorized. S0007 AC11 needs an operator decision.
+- Model trials are declined for now; S0007 economics stay inconclusive.
+- G6 to G8 are outstanding.

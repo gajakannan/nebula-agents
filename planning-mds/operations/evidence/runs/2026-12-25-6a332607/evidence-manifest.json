@@ -85,6 +85,8 @@
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dependency-pnpm.stderr",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dependency-python.json",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dependency-python.stderr",
+    "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/g3-final/sast.json",
+    "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/g3-final/secrets.json",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/sast.json",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/sast.stderr",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/scan-summary.json",
@@ -110,6 +112,7 @@
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/s0002-host1.txt",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/s0002-host2.txt",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/s0002-host3.txt",
+    "planning-mds/operations/evidence/runs/2026-12-25-6a332607/code-review-report.md",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/commands.log",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/coverage-report.md",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/deployability-check.md",
@@ -124,6 +127,8 @@
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/gate-decisions.md",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/gate-state.json",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/lifecycle-gates.log",
+    "planning-mds/operations/evidence/runs/2026-12-25-6a332607/security-review-report.md",
+    "planning-mds/operations/evidence/runs/2026-12-25-6a332607/signoff-ledger.md",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/test-execution-report.md",
     "planning-mds/operations/evidence/runs/2026-12-25-6a332607/test-plan.md",
     "planning-mds/schemas/kg-explore-v1.schema.json",
@@ -224,6 +229,11 @@
       "required": true,
       "result": "PASS",
       "artifact": "deployability-check.md"
+    },
+    "signoff": {
+      "required": true,
+      "result": "PASS",
+      "artifact": "signoff-ledger.md"
     }
   },
   "files": {
@@ -238,7 +248,10 @@
     "test_execution": "test-execution-report.md",
     "coverage": "coverage-report.md",
     "self_review": "g2-self-review.md",
-    "deployability": "deployability-check.md"
+    "deployability": "deployability-check.md",
+    "code_review": "code-review-report.md",
+    "security_review": "security-review-report.md",
+    "signoff_ledger": "signoff-ledger.md"
   },
   "role_results": {
     "Architect": {
@@ -271,6 +284,26 @@
       "reviewed_on": "2026-12-25",
       "required_artifacts": [
         "deployability-check.md"
+      ]
+    },
+    "Code Reviewer": {
+      "required": true,
+      "result": "APPROVED",
+      "artifact": "code-review-report.md",
+      "reviewer": "Codex assistant session, requested by the operator",
+      "reviewed_on": "2026-12-27",
+      "required_artifacts": [
+        "code-review-report.md"
+      ]
+    },
+    "Security Reviewer": {
+      "required": true,
+      "result": "PASS",
+      "artifact": "security-review-report.md",
+      "reviewer": "Codex assistant session, requested by the operator",
+      "reviewed_on": "2026-12-27",
+      "required_artifacts": [
+        "security-review-report.md"
       ]
     }
   },
