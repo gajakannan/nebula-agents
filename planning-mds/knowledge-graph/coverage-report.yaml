@@ -610,8 +610,8 @@ freshness:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md
       source_count: 18
-      last_modified: '2026-12-27'
-      source_hash: 2b21a65166501936
+      last_modified: '2026-12-28'
+      source_hash: 4b5cafef1b1d4b0b
     story:F0001-S0001:
       source_paths:
       - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0001-provider-auth-and-environment-preflight.md
@@ -991,7 +991,7 @@ freshness:
       - scripts/kg/tests/test_workstate_digest.py
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
       source_count: 147
-      last_modified: '2026-12-27'
+      last_modified: '2026-12-28'
       source_hash: fd2472981647a47f
     capability:deterministic-evidence-summaries:
       source_paths:
@@ -1047,7 +1047,7 @@ freshness:
       - scripts/kg/tests/test_references.py
       - scripts/kg/tests/test_source_snippets.py
       source_count: 14
-      last_modified: '2026-12-27'
+      last_modified: '2026-12-28'
       source_hash: 4593b029162232fc
     capability:kg-reliability-and-efficient-retrieval:
       source_paths:

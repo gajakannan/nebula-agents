@@ -71,6 +71,8 @@ planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dep
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dependency-pnpm.stderr
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dependency-python.json
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/dependency-python.stderr
+planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/g3-final/sast.json
+planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/g3-final/secrets.json
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/sast.json
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/sast.stderr
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/security/scan-summary.json
@@ -96,6 +98,7 @@ planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/s0002-host1.txt
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/s0002-host2.txt
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/artifacts/test-results/s0002-host3.txt
+planning-mds/operations/evidence/runs/2026-12-25-6a332607/code-review-report.md
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/commands.log
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/coverage-report.md
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/deployability-check.md
@@ -110,6 +113,8 @@ planning-mds/operations/evidence/runs/2026-12-25-6a332607/g3-review-2026-12-27.m
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/gate-decisions.md
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/gate-state.json
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/lifecycle-gates.log
+planning-mds/operations/evidence/runs/2026-12-25-6a332607/security-review-report.md
+planning-mds/operations/evidence/runs/2026-12-25-6a332607/signoff-ledger.md
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/test-execution-report.md
 planning-mds/operations/evidence/runs/2026-12-25-6a332607/test-plan.md
 planning-mds/schemas/kg-explore-v1.schema.json

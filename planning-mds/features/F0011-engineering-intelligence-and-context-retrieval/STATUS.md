@@ -13,7 +13,7 @@
 | Phase A approval | Approved | Operator approval recorded 2026-12-25 at G3 of planning run `2026-12-25-d97a13d5` |
 | Phase B architecture | Approved | [Assembly plan](feature-assembly-plan.md), schema and Accepted ADR-011; planning run `2026-12-25-4457a941` |
 | Phase B approval | Approved | Operator approval recorded 2026-12-25 at G5 of planning run `2026-12-25-4457a941` |
-| Implementation | In Progress | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. Merged as #111 before G3. The three G3 findings of 2026-12-27 are fixed and rechecked; G3 is not formally recorded. G4 approval is outstanding |
+| Implementation | In Progress | Feature run `2026-12-25-6a332607`; S0001–S0004 and S0006 built; S0007 scoring and S0008 rollout material built. Model trials declined and S0005 not built, by operator decision. Merged as #111 before G3. The three G3 findings are fixed and merged as #112. G3 passed and the operator approved G4 on 2026-12-27. G5 signoffs were given the same day. G6–G8 are outstanding |
 | Rollout / default promotion | Not Started | Independent quality, economics and operator decision required |
 
 Planning run: `2026-12-25-d97a13d5` (Phase A, base-run-only). This is not a completed-feature evidence package.
@@ -39,18 +39,18 @@ Revision checks on 2026-12-25 (before the readiness revision): `validate-stories
 
 ## Story × Role Progress
 
-Every story except S0005 is built and self-tested; S0005 closes as not built because model trials were declined; every review role is unstarted. Phase B confirms the proposed role scope; no independent review is claimed by the planning author.
+Every story except S0005 is built and self-tested; S0005 closes as not built because model trials were declined; code and security review passed at G3 on 2026-12-27. The operator signed all five roles at G5 the same day. Stories stay In Progress until closeout at G8.
 
 | Story | Backend | Frontend | AI | QA | Code Review | Security | DevOps | Overall |
 |-------|---------|----------|----|----|-------------|----------|--------|---------|
-| F0011-S0001 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
-| F0011-S0002 | Done | — | — | In Progress | Not Started | Not Started | — | In Progress |
-| F0011-S0003 | Done | — | — | In Progress | Not Started | Not Started | — | In Progress |
-| F0011-S0004 | Done | — | — | In Progress | Not Started | Not Started | — | In Progress |
+| F0011-S0001 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
+| F0011-S0002 | Done | — | — | PASS | PASS | PASS | — | In Progress |
+| F0011-S0003 | Done | — | — | PASS | PASS | PASS | — | In Progress |
+| F0011-S0004 | Done | — | — | PASS | PASS | PASS | — | In Progress |
 | F0011-S0005 | — | — | — | — | — | — | — | Deferred (not built) |
-| F0011-S0006 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
-| F0011-S0007 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
-| F0011-S0008 | Done | — | — | In Progress | Not Started | Not Started | Not Started | In Progress |
+| F0011-S0006 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
+| F0011-S0007 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
+| F0011-S0008 | Done | — | — | PASS | PASS | PASS | PASS | In Progress |
 
 ## Required Role Matrix
 
@@ -66,10 +66,45 @@ Proposed by PM and confirmed by the Architect on 2026-12-25; in effect since Pha
 
 ## Story Signoff Provenance
 
+The operator signed all five roles for the seven built stories; see the independence note in the run's `signoff-ledger.md`. S0005 was not built and has no signoff.
+
 | Story | Role | Reviewer | Verdict | Evidence | Date | Notes |
 |-------|------|----------|---------|----------|------|-------|
-
-No story signoffs exist. Append actual independent evidence during implementation; this empty table is not approval.
+| F0011-S0001 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | - |
+| F0011-S0001 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | - |
+| F0011-S0001 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | - |
+| F0011-S0001 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | - |
+| F0011-S0001 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | - |
+| F0011-S0002 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | - |
+| F0011-S0002 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | - |
+| F0011-S0002 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | - |
+| F0011-S0002 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | - |
+| F0011-S0002 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | - |
+| F0011-S0003 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | - |
+| F0011-S0003 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | - |
+| F0011-S0003 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | - |
+| F0011-S0003 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | - |
+| F0011-S0003 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | - |
+| F0011-S0004 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | - |
+| F0011-S0004 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | - |
+| F0011-S0004 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | - |
+| F0011-S0004 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | - |
+| F0011-S0004 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | - |
+| F0011-S0006 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | - |
+| F0011-S0006 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | - |
+| F0011-S0006 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | - |
+| F0011-S0006 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | - |
+| F0011-S0006 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | - |
+| F0011-S0007 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | Economics inconclusive; trials declined |
+| F0011-S0007 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | Economics inconclusive; trials declined |
+| F0011-S0007 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | Economics inconclusive; trials declined |
+| F0011-S0007 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | Economics inconclusive; trials declined |
+| F0011-S0007 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | Economics inconclusive; trials declined |
+| F0011-S0008 | Quality Engineer | gajakannan | PASS | test-execution-report.md | 2026-12-27 | - |
+| F0011-S0008 | Code Reviewer | gajakannan | APPROVED | code-review-report.md | 2026-12-27 | - |
+| F0011-S0008 | Security Reviewer | gajakannan | PASS | security-review-report.md | 2026-12-27 | - |
+| F0011-S0008 | DevOps | gajakannan | PASS | deployability-check.md | 2026-12-27 | - |
+| F0011-S0008 | Architect | gajakannan | PASS | g0-assembly-plan-validation.md | 2026-12-27 | - |
 
 ## S0001 baseline and protocol
 
@@ -109,12 +144,12 @@ Built 2026-12-25 in `scripts/kg/references.py`.
 
 ## G3 review
 
-The review supplied by the operator on 2026-12-27 found one High and one Medium defect and no wrong frozen answer. The recheck the same day confirmed both fixes and found one more Medium defect; a second recheck confirmed that fix, so no finding is open. The formal G3 record is still outstanding. Evidence is in run `2026-12-25-6a332607`: `g3-review-2026-12-27.md`, `g3-recheck-2026-12-27.md`, `g3-r03-final-recheck-2026-12-27.md` and `g3-remediation-2026-12-27.md`.
+The review supplied by the operator on 2026-12-27 found one High and one Medium defect and no wrong frozen answer. The recheck the same day confirmed both fixes and found one more Medium defect; a second recheck confirmed that fix, so no finding is open. G3 is recorded as passed in `code-review-report.md` and `security-review-report.md`. Evidence is in run `2026-12-25-6a332607`: `g3-review-2026-12-27.md`, `g3-recheck-2026-12-27.md`, `g3-r03-final-recheck-2026-12-27.md` and `g3-remediation-2026-12-27.md`.
 
 - **F0011-R01 (High):** a link inside the private cache could redirect a refresh outside the checkout and delete folders there.
 - **F0011-R02 (Medium):** the answer scorer accepted text where numbers are required, and extra fields.
 - **F0011-R03 (Medium):** replacing the staging folder during extraction could redirect the extractor's output files.
-- insurance-crm and insurance-brain need the same fixes after they merge.
+- insurance-crm and insurance-brain need the same fixes: insurance-crm #84 and insurance-brain #94, open on 2026-12-27. Keep `kg_explore` off there until they merge.
 
 ## Deferred Scope
 
@@ -143,4 +178,4 @@ Work packages B–D remain future proposals in [engineering-plan.md](engineering
 
 ## Closeout Summary
 
-Not applicable yet: 0 / 8 stories are signed off. Economics are undecided and no closeout date exists.
+Not closed yet: 7 of 8 stories are signed off, and S0005 was not built. Economics are undecided and no closeout date exists.
