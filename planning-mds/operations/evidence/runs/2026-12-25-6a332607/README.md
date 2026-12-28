@@ -14,6 +14,11 @@ Feature action for F0011, started 2026-12-25 on branch `feature/F0011-engineerin
 - `g0-assembly-plan-validation.md` — plan validation and one file-table amendment
 - `artifacts/s0001/` — S0001 baseline manifest, tasks, answer key, hidden tests and frozen protocol
 
+- `g3-review-2026-12-27.md` — review supplied by the operator: changes required, two findings
+- `g3-remediation-2026-12-27.md` — fixes and checks for all three findings
+- `g3-recheck-2026-12-27.md` — recheck supplied by the operator: R01 and R02 resolved, R03 found
+- `g3-r03-final-recheck-2026-12-27.md` — second recheck supplied by the operator: R03 resolved, no finding open
+
 ## Validation Summary
 
 See `lifecycle-gates.log` and `gate-state.json`.

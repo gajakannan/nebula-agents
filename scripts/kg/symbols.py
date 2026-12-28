@@ -19,14 +19,15 @@ import argparse
 import ast
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from extraction_contract import (atomic_write, CONTRACT_VERSION, ExtractionError, ExtractionResult, cache_identity,
+from extraction_contract import (CONTRACT_VERSION, ExtractionError, ExtractionResult, cache_identity,
                                  digest, publication_lock, publish_generation, recover_generation, mark_stale, implementation_identity,
-                                 git_visible_files, is_visible, membership, toolchain_version)
+                                 git_visible_files, is_visible, membership, open_folder, read_file, toolchain_version, write_new)
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -418,6 +419,29 @@ class SubprocessExtractor(BaseExtractor):
     def is_available(self) -> bool:
         return bool(self.command)
 
+    def _run(self, cli: list[str], payload: list[str], passed: list[int]) -> subprocess.CompletedProcess:
+        try:
+            return subprocess.run(
+                cli,
+                input=json.dumps(payload),
+                capture_output=True,
+                text=True,
+                cwd=str(REPO_ROOT),
+                timeout=self.timeout_seconds,
+                pass_fds=passed,
+            )
+        except subprocess.TimeoutExpired:
+            print(
+                f"[symbols] {self.language} extractor timed out", file=sys.stderr
+            )
+            raise ExtractionError(f"{self.language} extractor timed out")
+        except FileNotFoundError as exc:
+            print(
+                f"[symbols] {self.language} extractor not invokable: {exc}",
+                file=sys.stderr,
+            )
+            raise ExtractionError(f"{self.language} extractor cannot execute") from exc
+
     def extract(
         self, files: list[Path], file_to_node: dict[str, str]
     ) -> list[SymbolRecord]:
@@ -435,40 +459,19 @@ class SubprocessExtractor(BaseExtractor):
         payload = [p.relative_to(REPO_ROOT).as_posix() for p in files]
 
         cli = list(self.command)
-        receipt_path = CACHE_DIR / f"parse-receipt-{self.language}.json"
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        receipt_path.unlink(missing_ok=True)
-        cli.extend(["--receipt", str(receipt_path)])
         for root in self.compilation_roots:
             cli.extend(["--compilation-root", root])
-        sidecar_path: Path | None = None
-        if self.supports_sidecar:
-            CACHE_DIR.mkdir(parents=True, exist_ok=True)
-            sidecar_path = CACHE_DIR / f"sidecar-{self.language}.json"
-            if sidecar_path.exists():
-                sidecar_path.unlink()
-            cli.extend(["--sidecar", str(sidecar_path)])
-
-        try:
-            result = subprocess.run(
-                cli,
-                input=json.dumps(payload),
-                capture_output=True,
-                text=True,
-                cwd=str(REPO_ROOT),
-                timeout=self.timeout_seconds,
-            )
-        except subprocess.TimeoutExpired:
-            print(
-                f"[symbols] {self.language} extractor timed out", file=sys.stderr
-            )
-            raise ExtractionError(f"{self.language} extractor timed out")
-        except FileNotFoundError as exc:
-            print(
-                f"[symbols] {self.language} extractor not invokable: {exc}",
-                file=sys.stderr,
-            )
-            raise ExtractionError(f"{self.language} extractor cannot execute") from exc
+        # The extractor writes to open, unnamed files: there is no path that could be redirected.
+        with tempfile.TemporaryFile() as receipt_file, tempfile.TemporaryFile() as sidecar_file:
+            passed = [receipt_file.fileno()]
+            cli.extend(["--receipt", f"/dev/fd/{receipt_file.fileno()}"])
+            if self.supports_sidecar:
+                passed.append(sidecar_file.fileno())
+                cli.extend(["--sidecar", f"/dev/fd/{sidecar_file.fileno()}"])
+            result = self._run(cli, payload, passed)
+            receipt_file.seek(0)
+            sidecar_file.seek(0)
+            receipt_data, sidecar_data = receipt_file.read(), sidecar_file.read()
 
         if result.stderr:
             # Tool diagnostics can contain source text; preserve only bounded metadata.
@@ -490,15 +493,13 @@ class SubprocessExtractor(BaseExtractor):
             raise ExtractionError(f"{self.language} extractor returned invalid JSON") from exc
 
         try:
-            receipt = json.loads(receipt_path.read_text())
+            receipt = json.loads(receipt_data)
             if receipt.get("contract_version") != 1 or not isinstance(receipt.get("parsed_files"), list):
                 raise ValueError("invalid parse receipt version/shape")
             self.parsed_files = receipt["parsed_files"]
             ExtractionResult(self.language, "success", tuple(payload), tuple(self.parsed_files), ()).require_complete()
-        except (OSError, ValueError, KeyError, TypeError) as exc:
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
             raise ExtractionError(f"{self.language} missing/invalid parse completeness receipt") from exc
-        finally:
-            receipt_path.unlink(missing_ok=True)
         if not isinstance(raw_items, list):
             raise ExtractionError(f"{self.language} extractor records must be a list")
 
@@ -552,19 +553,17 @@ class SubprocessExtractor(BaseExtractor):
                 raw_type_refs=raw_type_refs,
             ))
 
-        if sidecar_path is not None:
+        if self.supports_sidecar:
             try:
-                loaded = json.loads(sidecar_path.read_text(encoding="utf-8") or "[]")
+                loaded = json.loads(sidecar_data)  # Empty means it was never written, which is an error.
                 if not isinstance(loaded, list) or any(not isinstance(x, dict) or
                         not isinstance(x.get("source_file"), str) or not isinstance(x.get("target"), dict)
                         or not isinstance(x["target"].get("name"), str) or not x["target"]["name"]
                         for x in loaded):
                     raise ValueError("invalid sidecar shape")
                 self.last_sidecar = loaded
-            except (OSError, ValueError) as exc:
+            except ValueError as exc:
                 raise ExtractionError(f"{self.language} missing/invalid required sidecar") from exc
-            finally:
-                sidecar_path.unlink(missing_ok=True)
         # Subprocess completed (with or without sidecar entries); the current
         # state is authoritative for this language.
         self.last_sidecar_authoritative = self.supports_sidecar
@@ -1706,15 +1705,23 @@ def _source_inputs(records: list[SymbolRecord]) -> dict[str, str]:
 
 def _generate_staged(staging: Path) -> int:
     """Full extraction for index_cache. Exit 3 means a required extractor is unavailable."""
-    global CACHE_DIR
     staging = staging.absolute()
-    allowed = REPO_ROOT / ".kg-state/explore"
-    if staging == allowed or not staging.resolve().is_relative_to(allowed) or staging.resolve() != staging:
-        print("[symbols] staging directory must be under .kg-state/explore", file=sys.stderr)
-        return 2
-    CACHE_DIR = staging  # Extractors put their temporary receipts here.
+    folder = None
     try:
-        bindings = (staging / "code-index.json").read_bytes()
+        if staging.parent != REPO_ROOT / ".kg-state/explore" or staging.name in ("", ".."):
+            raise ValueError("outside the cache")
+        # Opened one component at a time; from here on only the descriptor is used, never the path.
+        folder = open_folder(REPO_ROOT)
+        for part in (".kg-state", "explore", staging.name):
+            outer, folder = folder, open_folder(part, folder)
+            os.close(outer)
+    except (OSError, ValueError):
+        if folder is not None:
+            os.close(folder)
+        print("[symbols] staging directory must be a real folder under .kg-state/explore", file=sys.stderr)
+        return 2
+    try:
+        bindings = read_file("code-index.json", folder)
         code_index = json.loads(bindings)
         records, summary, *_ = build_symbol_bundle(
             {"code_index": code_index, "bindings": build_binding_index(code_index)},
@@ -1722,8 +1729,8 @@ def _generate_staged(staging: Path) -> int:
         payload = symbol_index_payload(records, summary)
         payload.pop("generated_at")
         index = json.dumps(payload, sort_keys=True).encode()
-        atomic_write(staging / "symbol-index.json", index)
-        atomic_write(staging / "receipt.json", json.dumps({
+        write_new("symbol-index.json", folder, index)
+        write_new("receipt.json", folder, json.dumps({  # Last: it vouches for the rest.
             "contract_version": 1, "status": "complete", "scope": "full",
             "outputs": {"code-index.json": hashlib.sha256(bindings).hexdigest(),
                         "symbol-index.json": hashlib.sha256(index).hexdigest()},
@@ -1734,6 +1741,8 @@ def _generate_staged(staging: Path) -> int:
         unavailable = "unavailable" in str(exc).casefold()
         print(f"[symbols] staged extraction {'unavailable' if unavailable else 'failed'} ({type(exc).__name__})", file=sys.stderr)
         return 3 if unavailable else 1
+    finally:
+        os.close(folder)
     return 0
 
 

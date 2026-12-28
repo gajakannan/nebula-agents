@@ -1,0 +1,122 @@
+{
+ "scope": "local CLI and stdio MCP; no HTTP service in scope",
+ "passed": 23,
+ "failed": 0,
+ "results": [
+  {
+   "probe": "disabled by default",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "enable works in the clone",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "parent traversal",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "nested traversal",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "absolute path",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "file symlink",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "directory symlink",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "git internals",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "dotenv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "dotenv variant",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "private key",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "pem file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "agentignored file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "backslash traversal",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "option-like path",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "git pathspec magic",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "shell text in symbol",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "substitution in scope",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "no injected command ran",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "server survives malformed input",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "malformed input leaks nothing",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "no canary in the audit log",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "probe": "symlinked state folder is not written through",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "passed": 12,
+ "total": 12,
+ "steps": [
+  {
+   "step": "off by default",
+   "pass": true,
+   "detail": {
+    "contract_version": 1,
+    "enabled": false
+   }
+  },
+  {
+   "step": "tool absent and call refused before opt-in",
+   "pass": true,
+   "detail": [
+    "kg_context",
+    "kg_hint",
+    "kg_blast",
+    "kg_validate",
+    "kg_workstate"
+   ]
+  },
+  {
+   "step": "enable",
+   "pass": true,
+   "detail": {
+    "contract_version": 1,
+    "enabled": true
+   }
+  },
+  {
+   "step": "setting survives a new process",
+   "pass": true,
+   "detail": {
+    "contract_version": 1,
+    "enabled": true
+   }
+  },
+  {
+   "step": "tool present after server restart",
+   "pass": true,
+   "detail": [
+    "kg_context",
+    "kg_hint",
+    "kg_blast",
+    "kg_validate",
+    "kg_workstate",
+    "kg_explore"
+   ]
+  },
+  {
+   "step": "one scoped request",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "step": "disable",
+   "pass": true,
+   "detail": {
+    "contract_version": 1,
+    "enabled": false
+   }
+  },
+  {
+   "step": "tool absent after disable and restart",
+   "pass": true,
+   "detail": [
+    "kg_context",
+    "kg_hint",
+    "kg_blast",
+    "kg_validate",
+    "kg_workstate"
+   ]
+  },
+  {
+   "step": "existing retrieval still works",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "step": "rollback by deleting local state",
+   "pass": true,
+   "detail": {
+    "contract_version": 1,
+    "enabled": false
+   }
+  },
+  {
+   "step": "no tracked or authored file changed",
+   "pass": true,
+   "detail": "git status is identical before and after"
+  },
+  {
+   "step": "both setting changes are in the audit log",
+   "pass": true,
+   "detail": "telemetry.jsonl"
+  }
+ ]
+}

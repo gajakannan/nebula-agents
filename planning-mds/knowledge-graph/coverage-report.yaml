@@ -6,8 +6,8 @@ summary:
   features_excluded: 6
   features_uncovered: 0
   code_bindings: 15
-  symbol_count: 2888
-  bound_symbol_count: 2888
+  symbol_count: 2905
+  bound_symbol_count: 2905
   decision_count: 0
   why_count: 0
 coverage:
@@ -164,7 +164,7 @@ freshness:
       - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/F0006-S0008-reproducibility-ci-and-git-policy.md
       - planning-mds/features/archive/F0006-compiled-kg-projection-and-integration/README.md
       source_count: 3
-      last_modified: '2026-12-25'
+      last_modified: '2026-12-27'
       source_hash: 4b72a3326240a6c3
       hotspot_rank: 1
       hotspot_score: 1.0
@@ -212,7 +212,7 @@ freshness:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-26'
+      last_modified: '2026-12-27'
       source_hash: c3b63f7a18091e04
       hotspot_rank: 4
       hotspot_score: 0.01
@@ -224,7 +224,7 @@ freshness:
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/PRD.md
       - planning-mds/features/archive/F0010-knowledge-graph-reliability-and-efficient-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-25'
+      last_modified: '2026-12-26'
       source_hash: 44873ddb66c56f6a
       hotspot_rank: 2
       hotspot_score: 0.06
@@ -336,7 +336,7 @@ freshness:
       last_modified: '2026-09-28'
       source_hash: 97f51f1ed7d75c61
       hotspot_rank: 6
-      hotspot_score: 0.01
+      hotspot_score: 0.0
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -610,8 +610,8 @@ freshness:
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
       - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md
       source_count: 18
-      last_modified: '2026-12-26'
-      source_hash: 62eb12c71896e2c6
+      last_modified: '2026-12-27'
+      source_hash: 2b21a65166501936
     story:F0001-S0001:
       source_paths:
       - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0001-provider-auth-and-environment-preflight.md
@@ -991,8 +991,8 @@ freshness:
       - scripts/kg/tests/test_workstate_digest.py
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
       source_count: 147
-      last_modified: '2026-12-26'
-      source_hash: 21096ab51ea9b525
+      last_modified: '2026-12-27'
+      source_hash: fd2472981647a47f
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -1047,8 +1047,8 @@ freshness:
       - scripts/kg/tests/test_references.py
       - scripts/kg/tests/test_source_snippets.py
       source_count: 14
-      last_modified: '2026-12-26'
-      source_hash: 92e3bf402b28e772
+      last_modified: '2026-12-27'
+      source_hash: 4593b029162232fc
     capability:kg-reliability-and-efficient-retrieval:
       source_paths:
       - agents/actions/spec/feature.yaml
@@ -1203,10 +1203,10 @@ freshness:
       last_modified: '2026-09-29'
       source_hash: 81a3fddbcf713226
 symbols:
-  symbol_count: 2888
-  bound_symbol_count: 2888
+  symbol_count: 2905
+  bound_symbol_count: 2905
   by_language:
-    python: 2859
+    python: 2876
     csharp: 28
     typescript: 1
 decisions:

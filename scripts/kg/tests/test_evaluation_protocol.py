@@ -154,9 +154,13 @@ def test_answer_anchors_are_checked_against_the_pinned_revision(tmp_path):
 def test_scoring_is_strict_about_types_and_ignores_list_order():
     entry = {"checks": [{"field": "ids", "expected": [1, 2]}, {"field": "ok", "expected": True}]}
     assert ep.score(entry, {"ids": [2, 1], "ok": True})["accepted"]
-    for answer in [{"ids": [1], "ok": True}, {"ids": [1, 2], "ok": 1}, {"ids": [1, 2]}, {}, None, []]:
+    for answer in [{"ids": [1], "ok": True}, {"ids": [1, 2], "ok": 1}, {"ids": [1, 2]}, {}, None, [],
+                   {"ids": ["1", "2"], "ok": True}, {"ids": [1, "2"], "ok": True}, {"ids": [1, 2, "2"], "ok": True},
+                   {"ids": [1.0, 2], "ok": True}, {"ids": [True, 2], "ok": True}, {"ids": "[1, 2]", "ok": True},
+                   {"ids": [1, 2], "ok": True, "note": "extra"}]:
         assert not ep.score(entry, answer)["accepted"]
     assert not ep.score({"checks": []}, {})["accepted"]
+    assert ep.score(entry, {"ids": [1, 2], "ok": True, "note": 1})["unexpected_fields"] == ["note"]
 
 
 def test_usage_keeps_unlabelled_and_unattributed_calls_visible(tmp_path):

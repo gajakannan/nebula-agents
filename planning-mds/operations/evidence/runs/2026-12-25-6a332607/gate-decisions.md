@@ -14,3 +14,6 @@
 |----------|---------|-----------|--------|
 | Decline paid model trials for now (S0007 AC11) | Operator | 2026-12-25T20:45:58-05:00 | S0007 economics inconclusive; S0005 not built; `kg_explore` ships opt-in only, off by default |
 | Review F0011 later, without reviewer agents | Operator | 2026-12-25T20:45:58-05:00 | G3 stays open; the branch is committed and pushed for review at the operator's request |
+| G3 review supplied: changes required (F0011-R01 High, F0011-R02 Medium) | Operator | 2026-12-27 | Both fixed in `g3-remediation-2026-12-27.md`; G3 stays open and G4 is not approved |
+| G3 recheck supplied: R01 and R02 resolved, F0011-R03 (Medium) found | Operator | 2026-12-27 | R03 fixed, same record |
+| Second G3 recheck supplied: R03 resolved, no finding open | Operator | 2026-12-27 | `g3-r03-final-recheck-2026-12-27.md`. The formal G3 record, G4 approval and G5 signoffs are still outstanding |

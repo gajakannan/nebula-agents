@@ -93,6 +93,27 @@ def test_parse_failure_and_valid_empty_are_distinct(tmp_path, monkeypatch):
         extractor.extract([source], {"empty.py": "entity:x"})
 
 
+def test_helper_receipts_use_open_files_and_missing_ones_are_errors(tmp_path, monkeypatch):
+    (tmp_path / "a.ts").write_text("export const a = 1;\n")
+    monkeypatch.setattr(symbols, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(symbols, "CACHE_DIR", tmp_path / "state")
+    helper = ("import json, sys\nfiles, options = json.load(sys.stdin), dict(zip(sys.argv[2::2], sys.argv[3::2]))\n"
+              "if 'receipt' in sys.argv[1]: open(options['--receipt'], 'w').write(json.dumps({'contract_version': 1, 'parsed_files': files}))\n"
+              "if 'sidecar' in sys.argv[1]: open(options['--sidecar'], 'w').write('[]' + ' ' * 200_000)\nprint('[]')\n")
+
+    def extract(written):
+        extractor = symbols.SubprocessExtractor()
+        extractor.language, extractor.supports_sidecar = "typescript", True
+        extractor.command = [sys.executable, "-c", helper, written]
+        return extractor.extract([tmp_path / "a.ts"], {"a.ts": "entity:x"}), extractor
+    records, extractor = extract("receipt sidecar")
+    assert records == [] and extractor.parsed_files == ["a.ts"] and extractor.last_sidecar == []
+    for written, missing in [("sidecar", "receipt"), ("receipt", "sidecar")]:
+        with pytest.raises(contract.ExtractionError, match=missing):
+            extract(written)
+    assert [p.name for p in tmp_path.iterdir()] == ["a.ts"]
+
+
 def test_missing_toolchain_is_checked_before_warm_cache(tmp_path, monkeypatch):
     source = tmp_path / "bound.ts"
     source.write_text("export function f() {}")

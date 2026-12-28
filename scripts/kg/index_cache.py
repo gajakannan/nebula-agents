@@ -6,7 +6,7 @@ range is reused only if `prove_range` shows nothing it depends on has changed.
 """
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass, field
 import fcntl
 import hashlib
@@ -14,11 +14,11 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import signal
 import subprocess
 import sys
-import tempfile
 import time
 from typing import Iterator, Literal
 
@@ -112,6 +112,8 @@ def local_generation(root: Path) -> Generation | None:
             if pointer["contract_version"] != 1 or not _KEY.fullmatch(key):
                 return None
             folder = state / "generations" / key
+            if any(p.is_symlink() for p in (state.parent, state, folder.parent, folder)):
+                return None
             try:
                 receipt = json.loads((folder / "receipt.json").read_bytes())
                 if not contract.complete_receipt(receipt, LOCAL_OUTPUTS) or _key(receipt) != key:
@@ -149,20 +151,43 @@ def _without_projection(receipt: dict) -> dict:
 
 # --------------------------------------------------------------------------- refresh
 
-def state_folder(root: Path) -> Path:
-    """`.kg-state/explore`, created privately and never through a symlink."""
-    folder = root
-    for part in STATE.split("/"):
-        folder = folder / part
-        folder.mkdir(mode=0o700, exist_ok=True)
-        if folder.is_symlink():
-            raise SourceProblem("refresh_failed", f"{STATE} must not be a symlink")
-    return folder
+@contextmanager
+def _opened(name: str | Path, parent: int | None = None) -> Iterator[int]:
+    """A real folder held open: replacing its name with a link cannot redirect work done through it."""
+    try:
+        descriptor = contract.open_folder(name, parent)
+    except OSError as exc:
+        raise SourceProblem("refresh_failed", f"{STATE} and its folders must be real folders, not links") from exc
+    try:
+        yield descriptor
+    finally:
+        os.close(descriptor)
 
 
 @contextmanager
-def _locked(state: Path, deadline: float) -> Iterator[None]:
-    descriptor = os.open(state / "lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+def _created(name: str, parent: int) -> Iterator[int]:
+    with suppress(FileExistsError):
+        os.mkdir(name, 0o700, dir_fd=parent)
+    with _opened(name, parent) as descriptor:
+        yield descriptor
+
+
+@contextmanager
+def _cache(root: Path) -> Iterator[int]:
+    """`.kg-state/explore`, created privately and held open. No component may be a link."""
+    outer, inner = STATE.split("/")
+    with _opened(root) as product, _created(outer, product) as state, _created(inner, state) as cache:
+        yield cache
+
+
+def state_folder(root: Path) -> Path:
+    with _cache(root):
+        return root / STATE
+
+
+@contextmanager
+def _locked(cache: int, deadline: float) -> Iterator[None]:
+    descriptor = os.open("lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600, dir_fd=cache)
     try:
         while True:
             try:
@@ -199,33 +224,48 @@ def _extract(root: Path, staging: Path, deadline: float) -> None:
         raise SourceProblem("refresh_failed", "the index refresh failed; bound source may not parse")
 
 
-def _refresh(root: Path, state: Path, snapshot: AuthoredSnapshot, deadline: float) -> None:
-    """Build, verify and publish one generation. The caller holds the lock."""
-    for leftover in state.glob("staging-*"):
-        shutil.rmtree(leftover, ignore_errors=True)
-    generations = state / "generations"
-    generations.mkdir(mode=0o700, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix="staging-", dir=state))
-    try:
-        # Same order as the compiler: the first binding in ID order names a shared file's symbols.
-        records = [{"id": node, "paths": snapshot.bindings[node].get("paths", {})} for node in sorted(snapshot.bindings)]
-        (staging / "code-index.json").write_text(json.dumps({"node_bindings": records}), encoding="utf-8")
-        _extract(root, staging, deadline)
-        receipt = json.loads((staging / "receipt.json").read_bytes())
-        if not contract.complete_receipt(receipt, LOCAL_OUTPUTS) or contract.changed_inputs(receipt, root):
-            raise SourceProblem("refresh_failed", "source changed while the index was being refreshed")
-        key = _key(receipt)
-        target = generations / key
-        if target.exists():  # Same inputs as before, so it was judged damaged.
-            shutil.rmtree(target)
-        os.rename(staging, target)
-        contract.atomic_write(state / "current.json",
-                              json.dumps({"contract_version": 1, "generation": key}).encode())
-        others = sorted((p for p in generations.iterdir() if p != target), key=lambda p: p.stat().st_mtime, reverse=True)
-        for old in others[KEEP - 1:]:
-            shutil.rmtree(old, ignore_errors=True)
-    finally:
-        shutil.rmtree(staging, ignore_errors=True)
+def _retire(generations: int, keep: str) -> None:
+    """Delete old generations only: real folders named by a generation key. Anything else is left alone."""
+    with os.scandir(generations) as entries:
+        old = [(entry.stat(follow_symlinks=False).st_mtime, entry.name) for entry in entries
+               if entry.name != keep and _KEY.fullmatch(entry.name) and entry.is_dir(follow_symlinks=False)]
+    for _modified, name in sorted(old, reverse=True)[KEEP - 1:]:
+        shutil.rmtree(name, ignore_errors=True, dir_fd=generations)
+
+
+def _refresh(root: Path, cache: int, snapshot: AuthoredSnapshot, deadline: float) -> None:
+    """Build, verify and publish one generation. The caller holds the lock.
+
+    Every write, rename and deletion goes through an open folder, and rmtree refuses links. The
+    extractor opens the staging folder the same way; if that is not this one, no receipt appears here.
+    """
+    with _created("generations", cache) as generations:
+        for name in os.listdir(cache):
+            if name.startswith("staging-"):
+                shutil.rmtree(name, ignore_errors=True, dir_fd=cache)
+        staging = f"staging-{secrets.token_hex(8)}"
+        os.mkdir(staging, 0o700, dir_fd=cache)
+        try:
+            with _opened(staging, cache) as work:
+                # Same order as the compiler: the first binding in ID order names a shared file's symbols.
+                records = [{"id": node, "paths": snapshot.bindings[node].get("paths", {})}
+                           for node in sorted(snapshot.bindings)]
+                contract.write_new("code-index.json", work, json.dumps({"node_bindings": records}).encode())
+                _extract(root, root / STATE / staging, deadline)
+                receipt = json.loads(contract.read_file("receipt.json", work))
+            if not contract.complete_receipt(receipt, LOCAL_OUTPUTS) or contract.changed_inputs(receipt, root):
+                raise SourceProblem("refresh_failed", "source changed while the index was being refreshed")
+            key = _key(receipt)
+            with suppress(FileNotFoundError):  # Present with the same inputs, so it was judged damaged.
+                shutil.rmtree(key, dir_fd=generations)
+            os.rename(staging, key, src_dir_fd=cache, dst_dir_fd=generations)
+            with suppress(FileNotFoundError):  # Left by a crash; the lock makes one name enough.
+                os.unlink("current.tmp", dir_fd=cache)
+            contract.write_new("current.tmp", cache, json.dumps({"contract_version": 1, "generation": key}).encode())
+            os.replace("current.tmp", "current.json", src_dir_fd=cache, dst_dir_fd=cache)
+            _retire(generations, key)
+        finally:
+            shutil.rmtree(staging, ignore_errors=True, dir_fd=cache)
 
 
 def current_generation(root: Path, snapshot: AuthoredSnapshot, *, seconds: float = DEFAULT_SECONDS) -> GenerationResult:
@@ -238,11 +278,10 @@ def current_generation(root: Path, snapshot: AuthoredSnapshot, *, seconds: float
     if local and is_current(local, snapshot, root):
         return GenerationResult("current", local)
     try:
-        state = state_folder(root)
-        with _locked(state, deadline):
+        with _cache(root) as cache, _locked(cache, deadline):
             local = local_generation(root)  # Another caller may have refreshed while this one waited.
             if not (local and is_current(local, snapshot, root)):
-                _refresh(root, state, snapshot, deadline)
+                _refresh(root, cache, snapshot, deadline)
                 local = local_generation(root)
         if local and is_current(local, snapshot, root):
             return GenerationResult("current", local)
