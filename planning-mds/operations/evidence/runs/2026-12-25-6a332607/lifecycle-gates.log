@@ -86,3 +86,123 @@ Exit Code: 0
 Result: PASS
 Output References: -
 Skipped Gates: -
+
+### G6
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --run-id 2026-12-25-6a332607 --stage G6
+Stage: G6
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G6
+Command: python3 agents/product-manager/scripts/validate-trackers.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --run-id 2026-12-25-6a332607
+Stage: G6
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G7
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/compile.py
+Stage: G7
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G7
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py --regenerate-symbols --check-symbols --regenerate-decisions --check-decisions
+Stage: G7
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G7
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py --check-drift
+Stage: G7
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/compile.py
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 agents/product-manager/scripts/patch-prior-manifest.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --new-run-id 2026-12-25-6a332607
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py --write-coverage-report
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py --check-drift
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 agents/scripts/capture-run-telemetry.py --product-root {NEBULA_PRODUCT_ROOT} --run-id 2026-12-25-6a332607
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --stage closeout
+Stage: G8
+Exit Code: 1
+Result: FAIL
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 agents/product-manager/scripts/validate-feature-evidence.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --stage closeout
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 agents/product-manager/scripts/validate-trackers.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --run-id 2026-12-25-6a332607
+Stage: G8
+Exit Code: 1
+Result: FAIL
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 agents/product-manager/scripts/validate-trackers.py --product-root {NEBULA_PRODUCT_ROOT} --feature F0011 --run-id 2026-12-25-6a332607
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -
+
+### G8
+Command: python3 {NEBULA_PRODUCT_ROOT}/scripts/kg/validate.py
+Stage: G8
+Exit Code: 0
+Result: PASS
+Output References: -
+Skipped Gates: -

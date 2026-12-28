@@ -124,8 +124,8 @@ capabilities:
       - adr:011-governed-source-backed-exploration
       - capability:kg-reliability-and-efficient-retrieval
     source_docs:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/PRD.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
   - id: capability:kg-reliability-and-efficient-retrieval
     label: Knowledge Graph Reliability and Efficient Retrieval
     notes: F0010 implemented and independently reviewed; user approved implementation at G4 on 2026-12-06.

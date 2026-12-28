@@ -74,6 +74,8 @@ Before marking a feature `Done` or moving to `Archived`, the PM must verify that
 1. **Explicitly deferred** in `STATUS.md` `Deferred Non-Blocking Follow-ups` with a tracking link to a new or existing feature, or
 2. **Promoted** to a new feature ID in `REGISTRY.md` if the scope warrants standalone tracking.
 
+A story deferred or promoted this way needs no role signoffs, because nothing was delivered. Every delivered story does.
+
 No story file may be archived in a `Not Started` or `In Progress` state without a rehoming decision recorded in the closeout. This prevents future work from being silently buried in the archive.
 
 ## Story File Rules

@@ -6,10 +6,10 @@ summary:
   features_excluded: 6
   features_uncovered: 0
   code_bindings: 15
-  symbol_count: 2905
-  bound_symbol_count: 2905
-  decision_count: 0
-  why_count: 0
+  symbol_count: 2959
+  bound_symbol_count: 2959
+  decision_count: 1
+  why_count: 1
 coverage:
   mapped_feature_ids:
   - feature:F0001
@@ -209,11 +209,11 @@ freshness:
       bus_factor_flag: true
     capability:governed-context-exploration:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/PRD.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
       source_count: 2
-      last_modified: '2026-12-27'
-      source_hash: c3b63f7a18091e04
+      last_modified: '2026-12-28'
+      source_hash: 8d68f4b3a59584af
       hotspot_rank: 4
       hotspot_score: 0.01
       primary_owner: gajapathi.kannan@live.com
@@ -227,7 +227,7 @@ freshness:
       last_modified: '2026-12-26'
       source_hash: 44873ddb66c56f6a
       hotspot_rank: 2
-      hotspot_score: 0.06
+      hotspot_score: 0.07
       primary_owner: gajapathi.kannan@live.com
       primary_owner_pct: 100
       bus_factor_flag: true
@@ -440,8 +440,8 @@ freshness:
       source_paths:
       - planning-mds/architecture/decisions/ADR-011-governed-source-backed-exploration.md
       source_count: 1
-      last_modified: '2026-12-26'
-      source_hash: a8e40ca98d3a4a38
+      last_modified: '2026-12-28'
+      source_hash: 4f18fac2e93f23e4
     schema:f0001-launch-descriptor:
       source_paths:
       - planning-mds/schemas/f0001-launch-descriptor.schema.json
@@ -591,27 +591,27 @@ freshness:
       source_hash: 3217ec0cc12cc1f6
     feature:F0011:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/GETTING-STARTED.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/PRD.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/README.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/STATUS.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/acceptance-criteria-checklist.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-examples.json
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-v1.schema.json
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/engineering-plan.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/GETTING-STARTED.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/PRD.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/README.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/STATUS.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/acceptance-criteria-checklist.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-examples.json
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/contracts/kg-explore-v1.schema.json
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/engineering-plan.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/feature-assembly-plan.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/nebula-spannercg-engineering-intelligence-handoff.md
       source_count: 18
       last_modified: '2026-12-28'
-      source_hash: 4b5cafef1b1d4b0b
+      source_hash: fed81d935fcb6467
     story:F0001-S0001:
       source_paths:
       - planning-mds/features/archive/F0001-tmux-native-agent-cockpit/F0001-S0001-provider-auth-and-environment-preflight.md
@@ -794,52 +794,52 @@ freshness:
       source_hash: 2088767cc6d2070a
     story:F0011-S0001:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
       source_count: 1
-      last_modified: '2026-12-26'
-      source_hash: d137b23a68c4ad03
+      last_modified: '2026-12-28'
+      source_hash: 7fdb1a8be8c0da4a
     story:F0011-S0002:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
       source_count: 1
-      last_modified: '2026-12-25'
-      source_hash: 4db60cd9d5154f97
+      last_modified: '2026-12-28'
+      source_hash: f31b3ffa695c62ef
     story:F0011-S0003:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
       source_count: 1
-      last_modified: '2026-12-26'
-      source_hash: 2babe67f9144a5fa
+      last_modified: '2026-12-28'
+      source_hash: ddd48b501b1b8e61
     story:F0011-S0004:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
       source_count: 1
-      last_modified: '2026-12-25'
-      source_hash: 5d0d2fc92693c416
+      last_modified: '2026-12-28'
+      source_hash: 09c0e88e6a1ece97
     story:F0011-S0005:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
       source_count: 1
       last_modified: '2026-12-26'
-      source_hash: fc83483a8315bf96
+      source_hash: 0c1a299231c15c36
     story:F0011-S0006:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
       source_count: 1
-      last_modified: '2026-12-25'
-      source_hash: b6ba343fb6fa826a
+      last_modified: '2026-12-28'
+      source_hash: 23bc7cbe5b2361c2
     story:F0011-S0007:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
       source_count: 1
-      last_modified: '2026-12-26'
-      source_hash: 78e14008bf9a4130
+      last_modified: '2026-12-28'
+      source_hash: 538cb96f523c5f5e
     story:F0011-S0008:
       source_paths:
-      - planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+      - planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
       source_count: 1
-      last_modified: '2026-12-25'
-      source_hash: 6a66c30e5994186c
+      last_modified: '2026-12-28'
+      source_hash: d7eafb63156149b5
   code_bindings:
     capability:compiled-kg-projection:
       source_paths:
@@ -992,7 +992,7 @@ freshness:
       - scripts/kg/tests/fixtures/value-benchmark/src/extension.ts
       source_count: 147
       last_modified: '2026-12-28'
-      source_hash: fd2472981647a47f
+      source_hash: 85323a0d9a5b54db
     capability:deterministic-evidence-summaries:
       source_paths:
       - engine/src/nebula_agents/domain/summaries.py
@@ -1057,6 +1057,7 @@ freshness:
       - planning-mds/schemas/kg-routing-v1.schema.json
       - agents/product-manager/scripts/tests/test_contract_compat.py
       - agents/product-manager/scripts/tests/test_kg_inventory_gate.py
+      - agents/product-manager/scripts/tests/test_validate_trackers.py
       - agents/scripts/tests/test_capture_run_telemetry.py
       - agents/scripts/tests/test_contract_conformance.py
       - agents/scripts/tests/test_init_run.py
@@ -1065,15 +1066,16 @@ freshness:
       - agents/scripts/tests/test_run_gate.py
       - agents/scripts/tests/test_validate_action_specs.py
       - agents/product-manager/scripts/validate-feature-evidence.py
+      - agents/product-manager/scripts/validate-trackers.py
       - agents/scripts/audit-contract.py
       - agents/scripts/capture-run-telemetry.py
       - agents/scripts/gate_runtime.py
       - agents/scripts/kg_generation_receipts.py
       - agents/scripts/render-prompts.py
       - agents/scripts/run-gate.py
-      source_count: 20
-      last_modified: '2026-12-26'
-      source_hash: 17f75a0dd5e16321
+      source_count: 22
+      last_modified: '2026-12-28'
+      source_hash: 45b8265ba47d409d
     capability:local-run-registry:
       source_paths:
       - engine/src/nebula_agents/application/authorization.py
@@ -1203,13 +1205,14 @@ freshness:
       last_modified: '2026-09-29'
       source_hash: 81a3fddbcf713226
 symbols:
-  symbol_count: 2905
-  bound_symbol_count: 2905
+  symbol_count: 2959
+  bound_symbol_count: 2959
   by_language:
-    python: 2876
+    python: 2930
     csharp: 28
     typescript: 1
 decisions:
-  decision_count: 0
-  why_count: 0
-  by_kind: {}
+  decision_count: 1
+  why_count: 1
+  by_kind:
+    WHY: 1

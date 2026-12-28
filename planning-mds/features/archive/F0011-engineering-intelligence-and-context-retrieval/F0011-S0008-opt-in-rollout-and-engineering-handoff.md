@@ -7,7 +7,7 @@
 **Title:** Opt-in rollout and engineering handoff
 **Priority:** High
 **Phase:** MVP
-**Status:** Not Started
+**Status:** Done
 
 ## User Story
 
@@ -21,11 +21,11 @@ This story makes the first release reversible and records the promotion decision
 
 ## Acceptance Criteria
 
-- [ ] **AC01:** Document local opt-in, prerequisites, verification, known limitations and rollback to existing retrieval without losing authored facts or tracked projections. Rehearse enable/disable and confirm the setting after reload.
-- [ ] **AC02:** Publish framework changes before any approved consumer adoption/pin change; dogfood nebula-agents first. Consumer policy/data stay product-owned, with migration and rollback instructions for CRM/brain pilots.
-- [ ] **AC03:** Record the independent quality/economics verdict by feature-first and known-source cohort and the operator decision to adopt, iterate or reject default promotion. Describe feature-only discovery versus combined scoped source retrieval and state which workflows benefit. Both cohorts must meet their frozen confirmatory thresholds for default promotion; a cohort regression, inconclusive economics or a pilot alone keeps the mode opt-in.
-- [ ] **AC04:** Confirm that [engineering-plan.md](engineering-plan.md) still accounts for packages B-D and all five second-review findings, and add any accuracy gaps observed in this release. No future feature IDs are allocated.
-- [ ] **AC05:** Unauthorized rollout/configuration changes are rejected. Persist audit evidence of opt-in, rollback and any promotion decision; independent signoffs, reconciliation and existing closeout gates remain required.
+- [x] **AC01:** Document local opt-in, prerequisites, verification, known limitations and rollback to existing retrieval without losing authored facts or tracked projections. Rehearse enable/disable and confirm the setting after reload.
+- [x] **AC02:** Publish framework changes before any approved consumer adoption/pin change; dogfood nebula-agents first. Consumer policy/data stay product-owned, with migration and rollback instructions for CRM/brain pilots.
+- [x] **AC03:** Record the independent quality/economics verdict by feature-first and known-source cohort and the operator decision to adopt, iterate or reject default promotion. Describe feature-only discovery versus combined scoped source retrieval and state which workflows benefit. Both cohorts must meet their frozen confirmatory thresholds for default promotion; a cohort regression, inconclusive economics or a pilot alone keeps the mode opt-in.
+- [x] **AC04:** Confirm that [engineering-plan.md](engineering-plan.md) still accounts for packages B-D and all five second-review findings, and add any accuracy gaps observed in this release. No future feature IDs are allocated.
+- [x] **AC05:** Unauthorized rollout/configuration changes are rejected. Persist audit evidence of opt-in, rollback and any promotion decision; independent signoffs, reconciliation and existing closeout gates remain required.
 
 ## Interaction Contract
 
@@ -74,8 +74,8 @@ Approval state and open Phase B inputs follow the [PRD shared story terms](PRD.m
 
 ## Definition of Done
 
-- [ ] All acceptance criteria above pass, together with the shared Definition of Done in the [PRD shared story terms](PRD.md#shared-story-terms).
+- [x] All acceptance criteria above pass, together with the shared Definition of Done in the [PRD shared story terms](PRD.md#shared-story-terms).
 
 ## Review Provenance
 
-No implementation signoffs exist. Record actual story-level review provenance in the parent [STATUS.md](STATUS.md); this planning document is not evidence of delivered behavior.
+The operator signed all five roles on 2026-12-27; see the parent [STATUS.md](STATUS.md) and `signoff-ledger.md` in run `2026-12-25-6a332607`.

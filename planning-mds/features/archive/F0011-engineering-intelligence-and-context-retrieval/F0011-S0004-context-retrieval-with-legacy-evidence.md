@@ -7,7 +7,7 @@
 **Title:** Context retrieval with legacy evidence
 **Priority:** High
 **Phase:** MVP
-**Status:** Not Started
+**Status:** Done
 
 ## User Story
 
@@ -21,17 +21,17 @@ This is the thin first slice. It tests whether returning references and explicit
 
 ## Acceptance Criteria
 
-- [ ] **AC01:** One local request combining a feature/story scope with an exact symbol or path selector returns S0002 scoped references and S0003 verified source, subject to completeness and budget limits. Existing narrow tools remain available and unchanged.
-- [ ] **AC02:** Requests have an optional feature/story task scope and an optional source selector: one exact symbol or one path with an optional line range. At least one is required; scope and source may be combined. A scope-only request returns references and F0010 routed file paths in their existing order, without automatically selected snippets. A source-only request follows S0002's ownership-resolution rules. An ambiguous symbol returns its alternatives without selecting one by name alone. Conflicting source selectors, ambiguous scope, unbound source and scope/source mismatches return explicit diagnostics; none can claim a complete mandatory-reference verdict.
-- [ ] **AC03:** Default hard limits are 16,384 UTF-8 bytes and 100 items for the whole serialized response, including diagnostics. Each reference, scope alternative, routed path, symbol and snippet counts as one item, wherever it is nested. The response is always valid JSON.
-- [ ] **AC04:** References are returned as metadata and paths, never document bodies. Reserve space in this order: status and snapshot, mandatory references, omissions and receipt, requested symbols and snippets, related decisions, then routed paths.
-- [ ] **AC05:** If mandatory reference metadata alone exceeds a limit, return a blocked result with the total count and the limit required. If even the minimum envelope does not fit, return the bounded error.
-- [ ] **AC06:** A symbol larger than the remaining budget returns its leading whole lines, the exact returned range and the omitted range. The caller can request the omitted range by path and lines. A single line that cannot fit returns a diagnostic, never a partial line.
-- [ ] **AC07:** Overlapping snippets are coalesced without duplicate bytes. Ordering is deterministic with stated tie-breaking, and every omission reports a count and reason.
-- [ ] **AC08:** Report mandatory-reference, extraction and output completeness separately, with reference freshness independent of extraction freshness and content verification independent of indexed symbol-range trust. Report traversal as `not_performed`. This slice returns no call paths, impact or test candidates and makes no claim about their absence.
-- [ ] **AC09:** Any legacy symbol evidence is labeled unverified, with callsite and dispatch unknown. Do not infer compiler verification from language or invent evidence IDs, locations or confidence.
-- [ ] **AC10:** Unsupported, stale, unmapped and unauthorized inputs return scoped diagnostics. The audit receipt records requested/effective task scope, its resolution basis, source selector, separate reference/extraction identities, range origin/trust, returned scope and omissions without source bodies.
-- [ ] **AC11:** Fixtures exercise feature-only discovery, feature-plus-symbol and story-plus-path retrieval, and source-only unique/ambiguous ownership. The combined requests return the selected scope's references and requested source in one bounded packet. Feature-only packets identify that source selection remains a follow-up, and cannot be counted as successful source retrieval merely because routes were returned.
+- [x] **AC01:** One local request combining a feature/story scope with an exact symbol or path selector returns S0002 scoped references and S0003 verified source, subject to completeness and budget limits. Existing narrow tools remain available and unchanged.
+- [x] **AC02:** Requests have an optional feature/story task scope and an optional source selector: one exact symbol or one path with an optional line range. At least one is required; scope and source may be combined. A scope-only request returns references and F0010 routed file paths in their existing order, without automatically selected snippets. A source-only request follows S0002's ownership-resolution rules. An ambiguous symbol returns its alternatives without selecting one by name alone. Conflicting source selectors, ambiguous scope, unbound source and scope/source mismatches return explicit diagnostics; none can claim a complete mandatory-reference verdict.
+- [x] **AC03:** Default hard limits are 16,384 UTF-8 bytes and 100 items for the whole serialized response, including diagnostics. Each reference, scope alternative, routed path, symbol and snippet counts as one item, wherever it is nested. The response is always valid JSON.
+- [x] **AC04:** References are returned as metadata and paths, never document bodies. Reserve space in this order: status and snapshot, mandatory references, omissions and receipt, requested symbols and snippets, related decisions, then routed paths.
+- [x] **AC05:** If mandatory reference metadata alone exceeds a limit, return a blocked result with the total count and the limit required. If even the minimum envelope does not fit, return the bounded error.
+- [x] **AC06:** A symbol larger than the remaining budget returns its leading whole lines, the exact returned range and the omitted range. The caller can request the omitted range by path and lines. A single line that cannot fit returns a diagnostic, never a partial line.
+- [x] **AC07:** Overlapping snippets are coalesced without duplicate bytes. Ordering is deterministic with stated tie-breaking, and every omission reports a count and reason.
+- [x] **AC08:** Report mandatory-reference, extraction and output completeness separately, with reference freshness independent of extraction freshness and content verification independent of indexed symbol-range trust. Report traversal as `not_performed`. This slice returns no call paths, impact or test candidates and makes no claim about their absence.
+- [x] **AC09:** Any legacy symbol evidence is labeled unverified, with callsite and dispatch unknown. Do not infer compiler verification from language or invent evidence IDs, locations or confidence.
+- [x] **AC10:** Unsupported, stale, unmapped and unauthorized inputs return scoped diagnostics. The audit receipt records requested/effective task scope, its resolution basis, source selector, separate reference/extraction identities, range origin/trust, returned scope and omissions without source bodies.
+- [x] **AC11:** Fixtures exercise feature-only discovery, feature-plus-symbol and story-plus-path retrieval, and source-only unique/ambiguous ownership. The combined requests return the selected scope's references and requested source in one bounded packet. Feature-only packets identify that source selection remains a follow-up, and cannot be counted as successful source retrieval merely because routes were returned.
 
 ## Interaction Contract
 
@@ -80,8 +80,8 @@ Approval state and open Phase B inputs follow the [PRD shared story terms](PRD.m
 
 ## Definition of Done
 
-- [ ] All acceptance criteria above pass, together with the shared Definition of Done in the [PRD shared story terms](PRD.md#shared-story-terms).
+- [x] All acceptance criteria above pass, together with the shared Definition of Done in the [PRD shared story terms](PRD.md#shared-story-terms).
 
 ## Review Provenance
 
-No implementation signoffs exist. Record actual story-level review provenance in the parent [STATUS.md](STATUS.md); this planning document is not evidence of delivered behavior.
+The operator signed all five roles on 2026-12-27; see the parent [STATUS.md](STATUS.md) and `signoff-ledger.md` in run `2026-12-25-6a332607`.

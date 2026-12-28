@@ -2,13 +2,13 @@
 
 **Created:** 2026-12-25
 **Author:** Architect role
-**Status:** Approved 2026-12-25. Implemented through S0006 in run `2026-12-25-6a332607`; amendments are marked below.
+**Status:** Approved 2026-12-25. Implemented, except S0005, and closed 2026-12-27 in run `2026-12-25-6a332607`; amendments are marked below.
 
 ## Overview
 
 Add `kg_explore`, one opt-in local read operation that returns governing references and verified source in a bounded packet. It is a Python addition to `scripts/kg` with a CLI and an MCP adapter. There is no HTTP endpoint, database, UI, application entity or model call.
 
-Decisions are in [ADR-011](../../architecture/decisions/ADR-011-governed-source-backed-exploration.md). The wire contract is [`contracts/kg-explore-v1.schema.json`](contracts/kg-explore-v1.schema.json) with [examples](contracts/kg-explore-examples.json); where prose and schema differ, the schema wins.
+Decisions are in [ADR-011](../../../architecture/decisions/ADR-011-governed-source-backed-exploration.md). The wire contract is [`contracts/kg-explore-v1.schema.json`](contracts/kg-explore-v1.schema.json) with [examples](contracts/kg-explore-examples.json); where prose and schema differ, the schema wins.
 
 ```mermaid
 flowchart LR

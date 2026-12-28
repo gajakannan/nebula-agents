@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-25-6a332607",
+  "captured_on": "2026-12-28T01:52:58+00:00",
+  "agent_tool": "codex",
+  "session_file": "rollout-2026-12-27T16-00-22-01a2b94d-f085-7bc3-8304-7da28cb02ebf.jsonl",
+  "models": [
+    "gpt-6.1-sol",
+    "gpt-6-sol"
+  ],
+  "run_window": {
+    "start": "2026-12-26T00:24:57+00:00",
+    "end": "2026-12-28T01:52:56+00:00"
+  },
+  "session_window": {
+    "start": "2026-12-27T21:01:10.453000+00:00",
+    "end": "2026-12-27T21:34:59.412000+00:00"
+  },
+  "compactions": 0,
+  "totals": {
+    "turns": 227,
+    "context_tokens": 40673223,
+    "uncached_input_tokens": 385077,
+    "cached_input_tokens": 39092644,
+    "cache_creation_input_tokens": 1195502,
+    "cache_creation_1h_input_tokens": 1195502,
+    "cache_creation_5m_input_tokens": 0,
+    "output_tokens": 406029,
+    "reasoning_output_tokens": 11027,
+    "cache_hit_ratio": 0.9611,
+    "avg_context_tokens": 179177,
+    "max_context_tokens": 364595
+  },
+  "session_totals": {
+    "turns": 50,
+    "context_tokens": 6877064,
+    "uncached_input_tokens": 384695,
+    "cached_input_tokens": 6492369,
+    "cache_creation_input_tokens": null,
+    "cache_creation_1h_input_tokens": null,
+    "cache_creation_5m_input_tokens": null,
+    "output_tokens": 34243,
+    "reasoning_output_tokens": 11027,
+    "cache_hit_ratio": 0.9441,
+    "avg_context_tokens": 137541,
+    "max_context_tokens": 208889
+  },
+  "session_context": [
+    {
+      "tool": "codex",
+      "file": "rollout-2026-12-27T16-00-22-01a2b94d-f085-7bc3-8304-7da28cb02ebf.jsonl",
+      "totals": {
+        "turns": 50,
+        "context_tokens": 6877064,
+        "uncached_input_tokens": 384695,
+        "cached_input_tokens": 6492369,
+        "cache_creation_input_tokens": null,
+        "cache_creation_1h_input_tokens": null,
+        "cache_creation_5m_input_tokens": null,
+        "output_tokens": 34243,
+        "reasoning_output_tokens": 11027,
+        "cache_hit_ratio": 0.9441,
+        "avg_context_tokens": 137541,
+        "max_context_tokens": 208889
+      }
+    },
+    {
+      "tool": "claude-code",
+      "file": "3ce5304c-4a7f-4165-80eb-4b456b45f852.jsonl",
+      "totals": {
+        "turns": 193,
+        "context_tokens": 35581906,
+        "uncached_input_tokens": 416,
+        "cached_input_tokens": 34190882,
+        "cache_creation_input_tokens": 1390608,
+        "cache_creation_1h_input_tokens": 1390608,
+        "cache_creation_5m_input_tokens": 0,
+        "output_tokens": 392760,
+        "reasoning_output_tokens": null,
+        "cache_hit_ratio": 0.9609,
+        "avg_context_tokens": 184362,
+        "max_context_tokens": 364595
+      }
+    }
+  ],
+  "attribution": {
+    "method": "closed-window-without-turn-identity",
+    "selected_turns": 227,
+    "excluded": {
+      "outside_window": 16,
+      "unknown_identity": 227,
+      "different_run": 0,
+      "duplicate": 0
+    },
+    "complete": false,
+    "economics": "window-estimate",
+    "assumption": "one Nebula run active per session during the run window",
+    "source_coverage": "all-discovered-overlapping-sessions"
+  }
+}

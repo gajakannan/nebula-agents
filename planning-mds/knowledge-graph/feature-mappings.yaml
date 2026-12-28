@@ -112,9 +112,9 @@ features:
       - feature:F0007
     governed_by:
       - adr:010-kg-reliability-and-bounded-retrieval
-  - status: planned
+  - status: archived-done
     id: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval
     affects:
       - capability:compiled-kg-projection
       - capability:governed-context-exploration
@@ -126,8 +126,8 @@ features:
     governed_by:
       - adr:010-kg-reliability-and-bounded-retrieval
       - adr:011-governed-source-backed-exploration
-    notes: Requirements approved 2026-12-25; architecture approved 2026-12-25. Not implemented. Work packages
-      B-D and RWR/adaptive experiments are not first-release stories.
+    notes: Delivered opt-in and off by default. S0005 was not built because model trials were declined.
+      Work packages B-D and RWR/adaptive experiments are not first-release stories.
 rules:
   - Mappings must reference canonical IDs declared in canonical-nodes.yaml.
   - Product Manager owns feature and story mapping freshness.
@@ -378,7 +378,7 @@ stories:
       - adr:010-kg-reliability-and-bounded-retrieval
   - id: story:F0011-S0001
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0001-baseline-and-evaluation-protocol.md
     affects:
       - capability:governed-context-exploration
       - capability:kg-reliability-and-efficient-retrieval
@@ -387,7 +387,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0002
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0002-governing-reference-discovery.md
     affects:
       - capability:compiled-kg-projection
       - capability:governed-context-exploration
@@ -396,7 +396,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0003
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0003-verified-local-source-snippets.md
     affects:
       - capability:governed-context-exploration
       - capability:kg-reliability-and-efficient-retrieval
@@ -405,7 +405,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0004
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0004-context-retrieval-with-legacy-evidence.md
     affects:
       - capability:governed-context-exploration
     governed_by:
@@ -413,7 +413,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0005
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0005-bounded-responses-and-continuation.md
     affects:
       - capability:governed-context-exploration
     governed_by:
@@ -421,7 +421,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0006
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0006-cli-mcp-and-role-integration.md
     affects:
       - capability:governed-context-exploration
       - capability:kg-reliability-and-efficient-retrieval
@@ -430,7 +430,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0007
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0007-accepted-task-economics.md
     affects:
       - capability:governed-context-exploration
       - capability:kg-reliability-and-efficient-retrieval
@@ -439,7 +439,7 @@ stories:
       - adr:011-governed-source-backed-exploration
   - id: story:F0011-S0008
     feature: feature:F0011
-    path: planning-mds/features/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
+    path: planning-mds/features/archive/F0011-engineering-intelligence-and-context-retrieval/F0011-S0008-opt-in-rollout-and-engineering-handoff.md
     affects:
       - capability:governed-context-exploration
     governed_by:
