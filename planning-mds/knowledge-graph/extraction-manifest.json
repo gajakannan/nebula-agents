@@ -151,7 +151,7 @@
     "scripts/kg/kg_common.py": "18ef3f7af76f550e40fdafef2034c5265eebf795c9628b0f6ce64dc604c3b534",
     "scripts/kg/kg_usage.py": "f56af92cca64018435bdc99145eed87bc344acfc8546e05f25bf1721dd6781df",
     "scripts/kg/lookup.py": "5648ab75dc6d80ec2efa515d22ec629a84627c3df3cce838dabde3d373004905",
-    "scripts/kg/mcp_server.py": "5cd78d52896deab178a4f35dd5d3474ec0eab23840078cc45a322965d9e3273f",
+    "scripts/kg/mcp_server.py": "5e4249f5cc14e8e3c09dbf8da6731fb7ca855f7607bd7cbe4b6c77eb3c78ccaa",
     "scripts/kg/merge3.py": "36c66e50b68c3f7d48d3e42118ef1a134c4863556cd2fdeb5ddba4e3b7505abb",
     "scripts/kg/pagerank.py": "dd9eee782a259454119dce477fe70750da7f04ab463937d9d725b1777d64d3df",
     "scripts/kg/portable.py": "82864560d85d0d75799e5a2c343b30ab13a340095e9dc369ac9228ac973bfd75",
@@ -192,13 +192,13 @@
     "scripts/kg/tests/test_eval_source.py": "697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153",
     "scripts/kg/tests/test_evaluation_protocol.py": "4e8c39b09c6941cb63968209e00d600c181c238ee752f5053da745d8169106f7",
     "scripts/kg/tests/test_exploration_events.py": "877fa6669ae8f6b352a96594638acaad31e71bc06844949c2c0bd420c183b801",
-    "scripts/kg/tests/test_explore.py": "7af4e11f1445b28b56183486274547cad2d23fc785adf1c7e834bbc949dc9577",
+    "scripts/kg/tests/test_explore.py": "187bf9e044de4e12f5c27963f1818bcb06188a30666fbedf4859b607df9ca669",
     "scripts/kg/tests/test_extraction_contract.py": "3301389e66fcf8e7d52cf75ec0a598ef184c82c2f087a0cfda936bcffb8a061a",
     "scripts/kg/tests/test_f0010_review_fixes.py": "911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e",
     "scripts/kg/tests/test_index_cache.py": "35eee42c65f20afa2880dd53430eec66b2bbe7a593e8a365f97e52115d440bf6",
     "scripts/kg/tests/test_kg_usage.py": "fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5",
     "scripts/kg/tests/test_lookup_tier.py": "74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14",
-    "scripts/kg/tests/test_mcp_server.py": "b6f44b2d8349e0010f873270fa61454e7b4a706a032e8e4c46d8c65fb99745a5",
+    "scripts/kg/tests/test_mcp_server.py": "7b279c10ee2a9d4df8f4315f4dc4b715cbdce6b4a3d36cd0344cfe39468cbaa1",
     "scripts/kg/tests/test_merge3.py": "1eb968e71bc112cedd803a5a3699057fd7741877f9939e892b73fad89f592f62",
     "scripts/kg/tests/test_portable.py": "f152a771c822dcd11489881a0442e249ab669a8135185d8ae162ce664868100a",
     "scripts/kg/tests/test_real_extractors.py": "3aa6f2e7f672381b3dc655c8ff21138bfead4776331380f77f10415c7750675f",
@@ -899,7 +899,7 @@
     ]
   },
   "outputs": {
-    "planning-mds/knowledge-graph/symbol-index.yaml": "5ff19e79b9302cc77b16e71d53c7663d954c12b9962443058e731062e2999820",
+    "planning-mds/knowledge-graph/symbol-index.yaml": "01fae7af85fbeda879baf3a63b8fdee24285aa089708b5d3cf6af236b94f4b2a",
     "planning-mds/knowledge-graph/unbound-but-referenced.yaml": "37262b16d61b03e005bac6e9020b4dd6b84e3852bb8e3323318edef9d2ef1fc7"
   },
   "scope": "full",

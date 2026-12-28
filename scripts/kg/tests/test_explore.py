@@ -380,8 +380,8 @@ def cli(root, *args, cwd=None, env=None):
 
 def mcp(root, *messages):
     lines = "".join(json.dumps({"jsonrpc": "2.0", "id": n, **m}) + "\n" for n, m in enumerate(messages))
-    done = subprocess.run([sys.executable, str(REPO / "scripts/kg/mcp_server.py")], cwd=root, capture_output=True, text=True,
-                          input=lines, env={**os.environ, "NEBULA_PRODUCT_ROOT": str(root)})
+    done = subprocess.run([sys.executable, str(REPO / "scripts/kg/mcp_server.py"), "--product-root", str(root)], cwd=root,
+                          capture_output=True, text=True, input=lines)
     assert done.returncode == 0, done.stderr
     return [json.loads(line)["result"] for line in done.stdout.splitlines()]
 

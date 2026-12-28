@@ -76,7 +76,7 @@ exact piece of source. It is off by default and set per checkout: `python3 scrip
 | Request | Returns |
 |---------|---------|
 | `--scope F0011` | Governing decisions and routed files. No source: choosing a file is the next step |
-| `--scope F0011-S0004 --symbol verify_generation` | Decisions plus that symbol's exact lines |
+| `--scope F0011 --symbol verify_generation` | Decisions plus that symbol's exact lines |
 | `--path scripts/kg/routing.py:47-54` | Those lines, and the owning scope if there is only one |
 
 **Decisions.** `mandatory` comes from `governed_by`; `related` is background from concept `rationale`. Only the verdict
@@ -357,8 +357,8 @@ know what else moves with you.
 ### MCP server (same retrieval, structured transport)
 
 For harnesses that speak MCP, the same retrieval is exposed as local stdio tools by
-`{NEBULA_PRODUCT_ROOT}/scripts/kg/mcp_server.py` (committed `{NEBULA_PRODUCT_ROOT}/.mcp.json` launches
-it). It is a thin adapter over the **same** CLI builders — identical semantics, minified
+`{NEBULA_PRODUCT_ROOT}/scripts/kg/mcp_server.py` (see
+Launch below). It is a thin adapter over the **same** CLI builders — identical semantics, minified
 JSON payloads, telemetry tagged `source="mcp"`. The CLIs above remain the implementation
 and the fallback for non-MCP harnesses.
 
@@ -370,23 +370,18 @@ and the fallback for non-MCP harnesses.
 | `kg_validate` | `validate.py` (read-only modes) | `check-drift\|check-symbols\|check-orphans\|check-coverage-gaps` → `{ok, errors, warnings}`; never mutates |
 | `kg_workstate` | `workstate.py` | the only writer; actions init/decision/escalate/dump/digest; writes **only** under `{NEBULA_PRODUCT_ROOT}/.kg-state/workstate/<session>.yaml` (traversal/KG-dir writes rejected) |
 
-**Launch config — two cases:**
+**Launch.** The server is a plain stdio process, so any MCP-capable harness can start it with one command:
 
-- Session launched **from `{NEBULA_PRODUCT_ROOT}`** → the committed `{NEBULA_PRODUCT_ROOT}/.mcp.json`:
-  ```json
-  { "mcpServers": { "kg": { "command": "python3", "args": ["scripts/kg/mcp_server.py"] } } }
-  ```
-- Session launched **from the `nebula-agents` framework cwd** → the relative path won't
-  resolve, so point at the product copy via `NEBULA_PRODUCT_ROOT` (the same env the
-  framework already uses to locate the product repo — see AGENT-USE.md §resolution):
-  ```json
-  { "mcpServers": { "kg": { "command": "python3",
-      "args": ["${NEBULA_PRODUCT_ROOT}/scripts/kg/mcp_server.py"] } } }
-  ```
+```bash
+python3 /absolute/path/to/product/scripts/kg/mcp_server.py
+```
 
-The server self-locates the KG from its own file path, so no `NEBULA_PRODUCT_ROOT` env is needed
-at runtime — only the launch path must resolve. MCP-capable harnesses should prefer the
-`kg_*` tools; the CLIs above are the fallback for harnesses without MCP.
+Register that command in your harness's own MCP settings; the file and format differ between harnesses. No environment
+variable or working directory is needed. The server serves the product its file belongs to and ignores the shell's
+`NEBULA_PRODUCT_ROOT`. To serve another product, add `--product-root /path/to/product`. When working on several
+products, register each one's own copy under its own name.
+
+MCP-capable harnesses should prefer the `kg_*` tools; the CLIs above are the fallback for harnesses without MCP.
 
 ### Other CLIs
 

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -212,7 +214,8 @@ def test_stdio_protocol_roundtrip():
 
     assert by_id[1]["result"]["serverInfo"]["name"] == "kg"
     assert by_id[1]["result"]["protocolVersion"]
-    assert {t["name"] for t in by_id[2]["result"]["tools"]} == {
+    # kg_explore is listed only where this checkout has opted in.
+    assert {t["name"] for t in by_id[2]["result"]["tools"]} - {"kg_explore"} == {
         "kg_context", "kg_hint", "kg_blast", "kg_validate", "kg_workstate"}
 
     call = by_id[3]["result"]
@@ -243,3 +246,45 @@ def test_a_malformed_message_does_not_end_the_server(line, code):
     *errors, last = [json.loads(reply) for reply in done.stdout.splitlines()]
     assert done.returncode == 0 and last == {"jsonrpc": "2.0", "id": 2, "result": {}}
     assert [reply["error"]["code"] for reply in errors] == ([code] if code else [])
+
+
+def _other_product(tmp_path: Path) -> Path:
+    other = tmp_path / "other"
+    shutil.copytree(REPO_ROOT / "planning-mds" / "knowledge-graph", other / "planning-mds" / "knowledge-graph")
+    return other
+
+
+def _served_product(cwd: Path, ambient: Path | None, *arguments: str) -> tuple[Path, str]:
+    """The product a server started this way serves, and what it wrote to stderr."""
+    env = {k: v for k, v in os.environ.items() if k != "NEBULA_PRODUCT_ROOT"}
+    if ambient:
+        env["NEBULA_PRODUCT_ROOT"] = str(ambient)
+    code = ("import runpy, sys; sys.argv = sys.argv[1:]; sys.stdin = open('/dev/null')\n"
+            "try: runpy.run_path(sys.argv[0], run_name='__main__')\n"
+            "except SystemExit as stop:\n"
+            "    if stop.code: raise\n"
+            "import kg_common; print(kg_common.REPO_ROOT)")
+    done = subprocess.run([sys.executable, "-c", code, str(KG / "mcp_server.py"), *arguments],
+                          cwd=str(cwd), env=env, text=True, capture_output=True)
+    assert done.returncode == 0, done.stderr
+    return Path(done.stdout.strip()), done.stderr
+
+
+@pytest.mark.parametrize("inside", [True, False], ids=["from the product", "from elsewhere"])
+@pytest.mark.parametrize("ambient", [True, False], ids=["other product in shell", "no product in shell"])
+def test_server_serves_its_own_product_however_it_is_started(tmp_path, inside, ambient):
+    other = _other_product(tmp_path) if ambient else None
+    served, notes = _served_product(REPO_ROOT if inside else tmp_path, other)
+    assert served == REPO_ROOT
+    assert ("ignoring NEBULA_PRODUCT_ROOT" in notes) == ambient
+
+
+def test_server_serves_another_product_only_when_told_to(tmp_path):
+    other = _other_product(tmp_path)
+    assert _served_product(REPO_ROOT, None, "--product-root", str(other))[0] == other.resolve()
+
+
+def test_server_refuses_a_folder_that_is_not_a_product(tmp_path):
+    done = subprocess.run([sys.executable, str(KG / "mcp_server.py"), "--product-root", str(tmp_path)],
+                          text=True, capture_output=True, input="")
+    assert done.returncode == 2 and "has no planning-mds folder" in done.stderr and not done.stdout

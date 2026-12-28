@@ -32,6 +32,27 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+
+def _select_product(argv: list[str]) -> None:
+    """Serve the product this file belongs to, whatever harness, folder or shell started it.
+
+    Harnesses pass on the shell's NEBULA_PRODUCT_ROOT, which may name another product, so it is
+    ignored here; only an explicit --product-root selects another one. The CLIs keep their guard."""
+    parser = argparse.ArgumentParser(description="KG retrieval MCP server (stdio)")
+    parser.add_argument("--product-root", type=Path, help="Serve this product instead of the server's own")
+    chosen = parser.parse_args(argv).product_root
+    root = (chosen.expanduser() if chosen else Path(__file__).resolve().parents[2]).resolve()
+    if not (root / "planning-mds").is_dir():
+        parser.error(f"{root} has no planning-mds folder")
+    ambient = os.environ.get("NEBULA_PRODUCT_ROOT")
+    if ambient and Path(ambient).expanduser().resolve() != root:
+        print(f"[kg] serving {root}; ignoring NEBULA_PRODUCT_ROOT={ambient}", file=sys.stderr)
+    os.environ["NEBULA_PRODUCT_ROOT"] = str(root)
+
+
+if __name__ == "__main__":  # Before the imports below, which read the selected product.
+    _select_product(sys.argv[1:])
+
 import blast  # noqa: E402
 import explore  # noqa: E402
 import hint  # noqa: E402

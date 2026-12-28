@@ -1,7 +1,7 @@
 version: 0
-generated_at: '2026-12-28T01:55:50+00:00'
+generated_at: '2026-12-28T02:14:58+00:00'
 summary:
-  total_symbols: 2959
+  total_symbols: 2965
   extraction_contract_version: 1
   extraction_status: complete
   file_hashes:
@@ -25,7 +25,7 @@ summary:
     scripts/kg/kg_common.py: 18ef3f7af76f550e40fdafef2034c5265eebf795c9628b0f6ce64dc604c3b534
     scripts/kg/kg_usage.py: f56af92cca64018435bdc99145eed87bc344acfc8546e05f25bf1721dd6781df
     scripts/kg/lookup.py: 5648ab75dc6d80ec2efa515d22ec629a84627c3df3cce838dabde3d373004905
-    scripts/kg/mcp_server.py: 5cd78d52896deab178a4f35dd5d3474ec0eab23840078cc45a322965d9e3273f
+    scripts/kg/mcp_server.py: 5e4249f5cc14e8e3c09dbf8da6731fb7ca855f7607bd7cbe4b6c77eb3c78ccaa
     scripts/kg/merge3.py: 36c66e50b68c3f7d48d3e42118ef1a134c4863556cd2fdeb5ddba4e3b7505abb
     scripts/kg/pagerank.py: dd9eee782a259454119dce477fe70750da7f04ab463937d9d725b1777d64d3df
     scripts/kg/portable.py: 82864560d85d0d75799e5a2c343b30ab13a340095e9dc369ac9228ac973bfd75
@@ -68,13 +68,13 @@ summary:
     scripts/kg/tests/test_eval_source.py: 697bbf27dfe7752a05a7c23fce4cf98f0f91839524c691c902140085b3b8d153
     scripts/kg/tests/test_evaluation_protocol.py: 4e8c39b09c6941cb63968209e00d600c181c238ee752f5053da745d8169106f7
     scripts/kg/tests/test_exploration_events.py: 877fa6669ae8f6b352a96594638acaad31e71bc06844949c2c0bd420c183b801
-    scripts/kg/tests/test_explore.py: 7af4e11f1445b28b56183486274547cad2d23fc785adf1c7e834bbc949dc9577
+    scripts/kg/tests/test_explore.py: 187bf9e044de4e12f5c27963f1818bcb06188a30666fbedf4859b607df9ca669
     scripts/kg/tests/test_extraction_contract.py: 3301389e66fcf8e7d52cf75ec0a598ef184c82c2f087a0cfda936bcffb8a061a
     scripts/kg/tests/test_f0010_review_fixes.py: 911db499aec3fd9fa9e7cc44b3ad20c14785921366fa7f474db4fcbf9694ee9e
     scripts/kg/tests/test_index_cache.py: 35eee42c65f20afa2880dd53430eec66b2bbe7a593e8a365f97e52115d440bf6
     scripts/kg/tests/test_kg_usage.py: fda24697fe200dfcc552cc1f64defc7fdd57dc0b0f111f21be497f3a2f49fae5
     scripts/kg/tests/test_lookup_tier.py: 74a6d62f753e6ce0c3624f5afe9060f67468a6ad523e88a46134b041b9570f14
-    scripts/kg/tests/test_mcp_server.py: b6f44b2d8349e0010f873270fa61454e7b4a706a032e8e4c46d8c65fb99745a5
+    scripts/kg/tests/test_mcp_server.py: 7b279c10ee2a9d4df8f4315f4dc4b715cbdce6b4a3d36cd0344cfe39468cbaa1
     scripts/kg/tests/test_merge3.py: 1eb968e71bc112cedd803a5a3699057fd7741877f9939e892b73fad89f592f62
     scripts/kg/tests/test_portable.py: f152a771c822dcd11489881a0442e249ab669a8135185d8ae162ce664868100a
     scripts/kg/tests/test_real_extractors.py: 3aa6f2e7f672381b3dc655c8ff21138bfead4776331380f77f10415c7750675f
@@ -209,12 +209,12 @@ summary:
       cached: 0
     typescript:
       files: 1
-      parsed: 1
-      cached: 0
+      parsed: 0
+      cached: 1
     csharp:
       files: 2
-      parsed: 2
-      cached: 0
+      parsed: 0
+      cached: 2
   disambiguated_ids: 11
   compilation_roots_by_language:
     python: []
@@ -449,7 +449,9 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-returns-unmapped-payload
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-unset-preserves-legacy-error
   - symbol:capability-compiled-kg-projection:test-mcp-server.run-cli
+  - symbol:capability-compiled-kg-projection:test-mcp-server.served-product
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-a-malformed-message-does-not-end-the-server
+  - symbol:capability-compiled-kg-projection:test-mcp-server.test-server-refuses-a-folder-that-is-not-a-product
   - symbol:capability-compiled-kg-projection:test-portable.test-cold-cli-all-launch-contexts-and-malformed-binding-privacy
   - symbol:capability-compiled-kg-projection:test-real-extractors.test-real-valid-empty-missing-and-syntax-receipts
   - symbol:capability-compiled-kg-projection:test-references.product
@@ -1341,6 +1343,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-explore.test-item-limits-count-everything-and-name-the-reason
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-complete-generation-empty-sidecar-warm-cache-and-failed-repair
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.ranked
+  - symbol:capability-compiled-kg-projection:test-mcp-server.served-product
   - symbol:capability-compiled-kg-projection:test-tracker-gen.test-every-feature-in-exactly-one-registry-table-and-roadmap-section
   - symbol:capability-compiled-kg-projection:test-tracker-gen.test-prose-outside-regions-untouched
   - symbol:capability-compiled-kg-projection:tracker-gen.check
@@ -6537,11 +6540,11 @@ symbols:
   kind: function
   name: build_blast
   file: scripts/kg/mcp_server.py
-  line: 181
+  line: 202
   signature: 'def build_blast(args: dict[str, Any], bundle: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 192
+  end_line: 213
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-bad-args-raise-tool-error
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-blast-parity
@@ -6555,11 +6558,11 @@ symbols:
   kind: function
   name: _build_blast_legacy
   file: scripts/kg/mcp_server.py
-  line: 195
+  line: 216
   signature: 'def _build_blast_legacy(args: dict[str, Any], bundle: dict[str, Any])'
   visibility: private
   language: python
-  end_line: 236
+  end_line: 257
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-blast
   callees:
@@ -6577,11 +6580,11 @@ symbols:
   kind: function
   name: build_context
   file: scripts/kg/mcp_server.py
-  line: 95
+  line: 116
   signature: 'def build_context(args: dict[str, Any], bundle: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 124
+  end_line: 145
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-bad-args-raise-tool-error
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-include-projection-is-top-level-only
@@ -6602,11 +6605,11 @@ symbols:
   kind: function
   name: build_hint
   file: scripts/kg/mcp_server.py
-  line: 127
+  line: 148
   signature: 'def build_hint(args: dict[str, Any], bundle: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 178
+  end_line: 199
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.hint-matching-path
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-hint-empty-returns-payload
@@ -6629,11 +6632,11 @@ symbols:
   kind: function
   name: build_validate
   file: scripts/kg/mcp_server.py
-  line: 239
+  line: 260
   signature: 'def build_validate(args: dict[str, Any], bundle: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 267
+  end_line: 288
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-validate-never-mutates
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-validate-rejects-mutating-mode
@@ -6651,11 +6654,11 @@ symbols:
   kind: function
   name: build_workstate
   file: scripts/kg/mcp_server.py
-  line: 304
+  line: 325
   signature: 'def build_workstate(args: dict[str, Any], bundle: dict[str, Any])'
   visibility: public
   language: python
-  end_line: 360
+  end_line: 381
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-workstate-bad-action-and-missing-args
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-workstate-init-decision-dump-roundtrip
@@ -6670,11 +6673,11 @@ symbols:
   kind: function
   name: _bundle
   file: scripts/kg/mcp_server.py
-  line: 66
+  line: 87
   signature: def _bundle()
   visibility: private
   language: python
-  end_line: 72
+  end_line: 93
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.call-tool
   callees:
@@ -6685,11 +6688,11 @@ symbols:
   kind: function
   name: call_tool
   file: scripts/kg/mcp_server.py
-  line: 497
+  line: 518
   signature: 'def call_tool(name: str, args: dict[str, Any], *, run_id: str | None=None)'
   visibility: public
   language: python
-  end_line: 508
+  end_line: 529
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.handle-message
   callees:
@@ -6702,11 +6705,11 @@ symbols:
   kind: function
   name: _error
   file: scripts/kg/mcp_server.py
-  line: 517
+  line: 538
   signature: 'def _error(mid: Any, code: int, message: str)'
   visibility: private
   language: python
-  end_line: 518
+  end_line: 539
   callers:
   - symbol:capability-compiled-kg-projection:explore.explore
   - symbol:capability-compiled-kg-projection:explore.main
@@ -6718,11 +6721,11 @@ symbols:
   kind: function
   name: handle_message
   file: scripts/kg/mcp_server.py
-  line: 521
+  line: 542
   signature: 'def handle_message(msg: Any)'
   visibility: public
   language: python
-  end_line: 567
+  end_line: 588
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.serve
   callees:
@@ -6741,11 +6744,11 @@ symbols:
   kind: function
   name: _kg_mtime
   file: scripts/kg/mcp_server.py
-  line: 58
+  line: 79
   signature: def _kg_mtime()
   visibility: private
   language: python
-  end_line: 63
+  end_line: 84
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.bundle
   callees: []
@@ -6754,11 +6757,11 @@ symbols:
   kind: class
   name: McpToolError
   file: scripts/kg/mcp_server.py
-  line: 54
+  line: 75
   signature: class McpToolError
   visibility: public
   language: python
-  end_line: 55
+  end_line: 76
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-blast
   - symbol:capability-compiled-kg-projection:mcp-server.build-blast-legacy
@@ -6776,11 +6779,11 @@ symbols:
   kind: function
   name: _project
   file: scripts/kg/mcp_server.py
-  line: 82
+  line: 103
   signature: 'def _project(payload: Any, include: Any)'
   visibility: private
   language: python
-  end_line: 90
+  end_line: 111
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-context
   callees:
@@ -6790,11 +6793,11 @@ symbols:
   kind: function
   name: _require_one
   file: scripts/kg/mcp_server.py
-  line: 75
+  line: 96
   signature: 'def _require_one(args: dict[str, Any], keys: tuple[str, ...])'
   visibility: private
   language: python
-  end_line: 79
+  end_line: 100
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-context
   - symbol:capability-compiled-kg-projection:mcp-server.build-hint
@@ -6805,11 +6808,11 @@ symbols:
   kind: function
   name: _result
   file: scripts/kg/mcp_server.py
-  line: 513
+  line: 534
   signature: 'def _result(mid: Any, result: Any)'
   visibility: private
   language: python
-  end_line: 514
+  end_line: 535
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.handle-message
   callees: []
@@ -6818,11 +6821,11 @@ symbols:
   kind: function
   name: _run_workstate
   file: scripts/kg/mcp_server.py
-  line: 295
+  line: 316
   signature: 'def _run_workstate(fn, ns: argparse.Namespace)'
   visibility: private
   language: python
-  end_line: 301
+  end_line: 322
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-workstate
   callees: []
@@ -6831,11 +6834,11 @@ symbols:
   kind: function
   name: _safe_state_file
   file: scripts/kg/mcp_server.py
-  line: 276
+  line: 297
   signature: 'def _safe_state_file(session_id: Any)'
   visibility: private
   language: python
-  end_line: 292
+  end_line: 313
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.build-workstate
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-workstate-init-decision-dump-roundtrip
@@ -6843,16 +6846,31 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-workstate-safe-path-under-workstate-dir
   callees:
   - symbol:capability-compiled-kg-projection:mcp-server.mcp-tool-error
+- id: symbol:capability-compiled-kg-projection:mcp-server.select-product
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _select_product
+  file: scripts/kg/mcp_server.py
+  line: 36
+  signature: 'def _select_product(argv: list[str])'
+  visibility: private
+  language: python
+  end_line: 50
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:parser.error
+  - symbol:capability-compiled-kg-projection:report.error
+  - symbol:capability-compiled-kg-projection:validation-report.error
 - id: symbol:capability-compiled-kg-projection:mcp-server.serve
   node: capability:compiled-kg-projection
   kind: function
   name: serve
   file: scripts/kg/mcp_server.py
-  line: 570
+  line: 591
   signature: 'def serve(stdin: Any=None, stdout: Any=None)'
   visibility: public
   language: python
-  end_line: 587
+  end_line: 608
   callers:
   - symbol:capability-compiled-kg-projection:explore.main
   - symbol:capability-compiled-kg-projection:mcp-server.handle-message
@@ -6864,11 +6882,11 @@ symbols:
   kind: function
   name: _summary_for_telemetry
   file: scripts/kg/mcp_server.py
-  line: 493
+  line: 514
   signature: 'def _summary_for_telemetry(name: str, payload: Any)'
   visibility: private
   language: python
-  end_line: 494
+  end_line: 515
   callers:
   - symbol:capability-compiled-kg-projection:mcp-server.call-tool
   callees:
@@ -7538,6 +7556,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:diff-impact.main
   - symbol:capability-compiled-kg-projection:hint.main
   - symbol:capability-compiled-kg-projection:lookup.main
+  - symbol:capability-compiled-kg-projection:mcp-server.select-product
   - symbol:capability-compiled-kg-projection:reconcile.main
   - symbol:capability-compiled-kg-projection:risk.main
   - symbol:capability-compiled-kg-projection:shard-validate.check-binding-paths
@@ -8765,6 +8784,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:diff-impact.main
   - symbol:capability-compiled-kg-projection:hint.main
   - symbol:capability-compiled-kg-projection:lookup.main
+  - symbol:capability-compiled-kg-projection:mcp-server.select-product
   - symbol:capability-compiled-kg-projection:reconcile.main
   - symbol:capability-compiled-kg-projection:risk.main
   - symbol:capability-compiled-kg-projection:shard-validate.check-binding-paths
@@ -12400,7 +12420,9 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-returns-unmapped-payload
   - symbol:capability-compiled-kg-projection:test-lookup-tier.test-allow-missing-unset-preserves-legacy-error
   - symbol:capability-compiled-kg-projection:test-mcp-server.run-cli
+  - symbol:capability-compiled-kg-projection:test-mcp-server.served-product
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-a-malformed-message-does-not-end-the-server
+  - symbol:capability-compiled-kg-projection:test-mcp-server.test-server-refuses-a-folder-that-is-not-a-product
   - symbol:capability-compiled-kg-projection:test-portable.test-cold-cli-all-launch-contexts-and-malformed-binding-privacy
   - symbol:capability-compiled-kg-projection:test-real-extractors.test-real-valid-empty-missing-and-syntax-receipts
   - symbol:capability-compiled-kg-projection:test-references.product
@@ -12837,6 +12859,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:test-explore.test-item-limits-count-everything-and-name-the-reason
   - symbol:capability-compiled-kg-projection:test-extraction-contract.test-complete-generation-empty-sidecar-warm-cache-and-failed-repair
   - symbol:capability-compiled-kg-projection:test-f0010-review-fixes.ranked
+  - symbol:capability-compiled-kg-projection:test-mcp-server.served-product
   - symbol:capability-compiled-kg-projection:test-tracker-gen.test-every-feature-in-exactly-one-registry-table-and-roadmap-section
   - symbol:capability-compiled-kg-projection:test-tracker-gen.test-prose-outside-regions-untouched
   - symbol:capability-compiled-kg-projection:tracker-gen.check
@@ -15175,11 +15198,11 @@ symbols:
   kind: function
   name: bundle
   file: scripts/kg/tests/test_mcp_server.py
-  line: 23
+  line: 25
   signature: def bundle()
   visibility: public
   language: python
-  end_line: 24
+  end_line: 26
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-reconciliation.test-completed-feature-needs-discoverable-mapping-or-migration-approval
@@ -15196,11 +15219,11 @@ symbols:
   kind: function
   name: _drive_server
   file: scripts/kg/tests/test_mcp_server.py
-  line: 191
+  line: 193
   signature: 'def _drive_server(requests: list[dict])'
   visibility: private
   language: python
-  end_line: 198
+  end_line: 200
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-stdio-protocol-roundtrip
@@ -15211,26 +15234,41 @@ symbols:
   kind: function
   name: _hint_matching_path
   file: scripts/kg/tests/test_mcp_server.py
-  line: 57
+  line: 59
   signature: 'def _hint_matching_path(slice_: dict, bundle: dict)'
   visibility: private
   language: python
-  end_line: 73
+  end_line: 75
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-hint-parity
   callees:
   - symbol:capability-compiled-kg-projection:mcp-server.build-hint
+- id: symbol:capability-compiled-kg-projection:test-mcp-server.other-product
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _other_product
+  file: scripts/kg/tests/test_mcp_server.py
+  line: 251
+  signature: 'def _other_product(tmp_path: Path)'
+  visibility: private
+  language: python
+  end_line: 254
+  is_test: true
+  callers:
+  - symbol:capability-compiled-kg-projection:test-mcp-server.test-server-serves-another-product-only-when-told-to
+  - symbol:capability-compiled-kg-projection:test-mcp-server.test-server-serves-its-own-product-however-it-is-started
+  callees: []
 - id: symbol:capability-compiled-kg-projection:test-mcp-server.run-cli
   node: capability:compiled-kg-projection
   kind: function
   name: _run_cli
   file: scripts/kg/tests/test_mcp_server.py
-  line: 27
+  line: 29
   signature: 'def _run_cli(script: str, *args: str)'
   visibility: private
   language: python
-  end_line: 35
+  end_line: 37
   is_test: true
   callers:
   - symbol:capability-compiled-kg-projection:test-mcp-server.test-kg-blast-parity
@@ -15240,16 +15278,35 @@ symbols:
   callees:
   - symbol:capability-compiled-kg-projection:benchmark.run
   - symbol:capability-compiled-kg-projection:test-exploration-events.run
+- id: symbol:capability-compiled-kg-projection:test-mcp-server.served-product
+  node: capability:compiled-kg-projection
+  kind: function
+  name: _served_product
+  file: scripts/kg/tests/test_mcp_server.py
+  line: 257
+  signature: 'def _served_product(cwd: Path, ambient: Path | None, *arguments: str)'
+  visibility: private
+  language: python
+  end_line: 270
+  is_test: true
+  callers:
+  - symbol:capability-compiled-kg-projection:test-mcp-server.test-server-serves-another-product-only-when-told-to
+  - symbol:capability-compiled-kg-projection:test-mcp-server.test-server-serves-its-own-product-however-it-is-started
+  callees:
+  - symbol:capability-compiled-kg-projection:benchmark.run
+  - symbol:capability-compiled-kg-projection:composer.items
+  - symbol:capability-compiled-kg-projection:test-exploration-events.run
+  - symbol:capability-compiled-kg-projection:test-explore.items
 - id: symbol:capability-compiled-kg-projection:test-mcp-server.test-a-malformed-message-does-not-end-the-server
   node: capability:compiled-kg-projection
   kind: function
   name: test_a_malformed_message_does_not_end_the_server
   file: scripts/kg/tests/test_mcp_server.py
-  line: 240
+  line: 243
   signature: def test_a_malformed_message_does_not_end_the_server(line, code)
   visibility: public
   language: python
-  end_line: 245
+  end_line: 248
   is_test: true
   callers: []
   callees:
@@ -15260,11 +15317,11 @@ symbols:
   kind: function
   name: test_bad_args_raise_tool_error
   file: scripts/kg/tests/test_mcp_server.py
-  line: 100
+  line: 102
   signature: def test_bad_args_raise_tool_error(bundle)
   visibility: public
   language: python
-  end_line: 106
+  end_line: 108
   is_test: true
   callers: []
   callees:
@@ -15275,11 +15332,11 @@ symbols:
   kind: function
   name: test_include_projection_is_top_level_only
   file: scripts/kg/tests/test_mcp_server.py
-  line: 92
+  line: 94
   signature: def test_include_projection_is_top_level_only(bundle)
   visibility: public
   language: python
-  end_line: 97
+  end_line: 99
   is_test: true
   callers: []
   callees:
@@ -15289,11 +15346,11 @@ symbols:
   kind: function
   name: test_kg_blast_parity
   file: scripts/kg/tests/test_mcp_server.py
-  line: 53
+  line: 55
   signature: def test_kg_blast_parity(bundle, args, cli)
   visibility: public
   language: python
-  end_line: 54
+  end_line: 56
   is_test: true
   callers: []
   callees:
@@ -15304,11 +15361,11 @@ symbols:
   kind: function
   name: test_kg_context_parity
   file: scripts/kg/tests/test_mcp_server.py
-  line: 45
+  line: 47
   signature: def test_kg_context_parity(bundle, args, cli)
   visibility: public
   language: python
-  end_line: 46
+  end_line: 48
   is_test: true
   callers: []
   callees:
@@ -15319,11 +15376,11 @@ symbols:
   kind: function
   name: test_kg_hint_empty_returns_payload
   file: scripts/kg/tests/test_mcp_server.py
-  line: 85
+  line: 87
   signature: def test_kg_hint_empty_returns_payload(bundle)
   visibility: public
   language: python
-  end_line: 89
+  end_line: 91
   is_test: true
   callers: []
   callees:
@@ -15333,11 +15390,11 @@ symbols:
   kind: function
   name: test_kg_hint_parity
   file: scripts/kg/tests/test_mcp_server.py
-  line: 76
+  line: 78
   signature: def test_kg_hint_parity(bundle)
   visibility: public
   language: python
-  end_line: 82
+  end_line: 84
   is_test: true
   callers: []
   callees:
@@ -15350,11 +15407,11 @@ symbols:
   kind: function
   name: test_kg_validate_never_mutates
   file: scripts/kg/tests/test_mcp_server.py
-  line: 137
+  line: 139
   signature: def test_kg_validate_never_mutates(bundle)
   visibility: public
   language: python
-  end_line: 142
+  end_line: 144
   is_test: true
   callers: []
   callees:
@@ -15364,11 +15421,11 @@ symbols:
   kind: function
   name: test_kg_validate_rejects_mutating_mode
   file: scripts/kg/tests/test_mcp_server.py
-  line: 131
+  line: 133
   signature: def test_kg_validate_rejects_mutating_mode(bundle)
   visibility: public
   language: python
-  end_line: 134
+  end_line: 136
   is_test: true
   callers: []
   callees:
@@ -15378,11 +15435,11 @@ symbols:
   kind: function
   name: test_kg_validate_shape
   file: scripts/kg/tests/test_mcp_server.py
-  line: 124
+  line: 126
   signature: def test_kg_validate_shape(bundle, mode)
   visibility: public
   language: python
-  end_line: 128
+  end_line: 130
   is_test: true
   callers: []
   callees:
@@ -15392,11 +15449,11 @@ symbols:
   kind: function
   name: test_kg_workstate_bad_action_and_missing_args
   file: scripts/kg/tests/test_mcp_server.py
-  line: 182
+  line: 184
   signature: def test_kg_workstate_bad_action_and_missing_args(bundle)
   visibility: public
   language: python
-  end_line: 186
+  end_line: 188
   is_test: true
   callers: []
   callees:
@@ -15406,11 +15463,11 @@ symbols:
   kind: function
   name: test_kg_workstate_init_decision_dump_roundtrip
   file: scripts/kg/tests/test_mcp_server.py
-  line: 159
+  line: 161
   signature: def test_kg_workstate_init_decision_dump_roundtrip(bundle)
   visibility: public
   language: python
-  end_line: 179
+  end_line: 181
   is_test: true
   callers: []
   callees:
@@ -15421,11 +15478,11 @@ symbols:
   kind: function
   name: test_kg_workstate_rejects_unsafe_session
   file: scripts/kg/tests/test_mcp_server.py
-  line: 148
+  line: 150
   signature: def test_kg_workstate_rejects_unsafe_session(bad)
   visibility: public
   language: python
-  end_line: 150
+  end_line: 152
   is_test: true
   callers: []
   callees:
@@ -15435,11 +15492,11 @@ symbols:
   kind: function
   name: test_kg_workstate_safe_path_under_workstate_dir
   file: scripts/kg/tests/test_mcp_server.py
-  line: 153
+  line: 155
   signature: def test_kg_workstate_safe_path_under_workstate_dir()
   visibility: public
   language: python
-  end_line: 156
+  end_line: 158
   is_test: true
   callers: []
   callees:
@@ -15449,26 +15506,72 @@ symbols:
   kind: function
   name: test_result_is_minified
   file: scripts/kg/tests/test_mcp_server.py
-  line: 111
+  line: 113
   signature: def test_result_is_minified(bundle)
   visibility: public
   language: python
-  end_line: 118
+  end_line: 120
   is_test: true
   callers: []
   callees:
   - symbol:capability-compiled-kg-projection:mcp-server.build-context
   - symbol:capability-compiled-kg-projection:test-mcp-server.run-cli
+- id: symbol:capability-compiled-kg-projection:test-mcp-server.test-server-refuses-a-folder-that-is-not-a-product
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_server_refuses_a_folder_that_is_not_a_product
+  file: scripts/kg/tests/test_mcp_server.py
+  line: 287
+  signature: def test_server_refuses_a_folder_that_is_not_a_product(tmp_path)
+  visibility: public
+  language: python
+  end_line: 290
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:benchmark.run
+  - symbol:capability-compiled-kg-projection:test-exploration-events.run
+- id: symbol:capability-compiled-kg-projection:test-mcp-server.test-server-serves-another-product-only-when-told-to
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_server_serves_another_product_only_when_told_to
+  file: scripts/kg/tests/test_mcp_server.py
+  line: 282
+  signature: def test_server_serves_another_product_only_when_told_to(tmp_path)
+  visibility: public
+  language: python
+  end_line: 284
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:test-mcp-server.other-product
+  - symbol:capability-compiled-kg-projection:test-mcp-server.served-product
+- id: symbol:capability-compiled-kg-projection:test-mcp-server.test-server-serves-its-own-product-however-it-is-started
+  node: capability:compiled-kg-projection
+  kind: function
+  name: test_server_serves_its_own_product_however_it_is_started
+  file: scripts/kg/tests/test_mcp_server.py
+  line: 275
+  signature: def test_server_serves_its_own_product_however_it_is_started(tmp_path,
+    inside, ambient)
+  visibility: public
+  language: python
+  end_line: 279
+  is_test: true
+  callers: []
+  callees:
+  - symbol:capability-compiled-kg-projection:test-mcp-server.other-product
+  - symbol:capability-compiled-kg-projection:test-mcp-server.served-product
 - id: symbol:capability-compiled-kg-projection:test-mcp-server.test-stdio-protocol-roundtrip
   node: capability:compiled-kg-projection
   kind: function
   name: test_stdio_protocol_roundtrip
   file: scripts/kg/tests/test_mcp_server.py
-  line: 201
+  line: 203
   signature: def test_stdio_protocol_roundtrip()
   visibility: public
   language: python
-  end_line: 221
+  end_line: 224
   is_test: true
   callers: []
   callees:
@@ -15478,11 +15581,11 @@ symbols:
   kind: function
   name: test_stdio_tool_error_is_isError
   file: scripts/kg/tests/test_mcp_server.py
-  line: 224
+  line: 227
   signature: def test_stdio_tool_error_is_isError()
   visibility: public
   language: python
-  end_line: 231
+  end_line: 234
   is_test: true
   callers: []
   callees:
@@ -19838,6 +19941,7 @@ symbols:
   - symbol:capability-compiled-kg-projection:diff-impact.main
   - symbol:capability-compiled-kg-projection:hint.main
   - symbol:capability-compiled-kg-projection:lookup.main
+  - symbol:capability-compiled-kg-projection:mcp-server.select-product
   - symbol:capability-compiled-kg-projection:reconcile.main
   - symbol:capability-compiled-kg-projection:risk.main
   - symbol:capability-compiled-kg-projection:shard-validate.check-binding-paths
