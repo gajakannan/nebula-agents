@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "nebula-agents-kg": {
-      "command": "python3",
-      "args": ["scripts/kg/mcp_server.py"],
-      "env": { "NEBULA_PRODUCT_ROOT": "." }
-    }
-  }
-}
